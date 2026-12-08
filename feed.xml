@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ko">
+  <title>AGKUN Official Blog</title>
+  <link href="https://kddo32453245-source.github.io/"/>
+  <link rel="self" href="https://kddo32453245-source.github.io/feed.xml"/>
+  <id>https://kddo32453245-source.github.io/</id>
+  <updated>2026-12-08T21:00:00+09:00</updated>
+  <author><name>AGKUN</name></author>
+  <entry>
+    <title>「쓰다가 지운 말」 &amp; 「초록불이 켜지기 전에」 작업 노트</title>
+    <link href="https://kddo32453245-source.github.io/posts/worknote-ssudaga-chorokbul/"/>
+    <id>https://kddo32453245-source.github.io/posts/worknote-ssudaga-chorokbul/</id>
+    <updated>2026-12-08T12:00:00+09:00</updated>
+    <summary>12월 15일 발매 「초록불이 켜지기 전에」, 12월 16일 발매 「쓰다가 지운 말」. 108 BPM의 앞으로 걷는 곡과 90 BPM의 멈춰 선 곡, 두 곡의 가사와 사운드, 그리고 톤을 찾는 동안 버린 것들에 대한 작업 노트.</summary>
+  </entry>
+  <entry>
+    <title>『Dark Room』 &amp; 『Rain Drop - EP』 곡별 한 줄 해설</title>
+    <link href="https://kddo32453245-source.github.io/posts/darkroom-raindrop-liner-notes/"/>
+    <id>https://kddo32453245-source.github.io/posts/darkroom-raindrop-liner-notes/</id>
+    <updated>2026-12-08T12:00:00+09:00</updated>
+    <summary>AGKUN의 『Dark Room』(7곡)과 『Rain Drop - EP』(5곡) 곡별 한 줄 해설. 4:17, 새벽의 잔상, 조용한 빈칸, 비가 머문 자리 등 열두 곡의 자리와, 싱글 「아직 그대로」·「내가 할게」까지 한 번에 정리했습니다.</summary>
+  </entry>
+  <entry>
+    <title>방구석에서 Suno AI와 함께 만드는 인디 힙합 작업기</title>
+    <link href="https://kddo32453245-source.github.io/posts/suno-indie-hiphop-workflow/"/>
+    <id>https://kddo32453245-source.github.io/posts/suno-indie-hiphop-workflow/</id>
+    <updated>2026-12-08T12:00:00+09:00</updated>
+    <summary>Suno AI로 인디 힙합을 만드는 실제 작업 순서. 목소리 페르소나 고정, 4층 스타일 프롬프트, 구간 태그로 곡 구조 설계, 가사 쓰기 원칙, 테이크 고르는 지표, -14 LUFS 마스터, DistroKid 유통과 AI 고지까지.</summary>
+  </entry>
+</feed>

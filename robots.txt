@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kddo32453245-source.github.io/sitemap.xml

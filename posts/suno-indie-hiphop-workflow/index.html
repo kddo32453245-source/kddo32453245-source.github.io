@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>방구석에서 Suno AI와 함께 만드는 인디 힙합 작업기 — AGKUN</title>
+<meta name="description" content="Suno AI로 인디 힙합을 만드는 실제 작업 순서. 목소리 페르소나 고정, 4층 스타일 프롬프트, 구간 태그로 곡 구조 설계, 가사 쓰기 원칙, 테이크 고르는 지표, -14 LUFS 마스터, DistroKid 유통과 AI 고지까지.">
+<meta name="author" content="AGKUN">
+<meta name="theme-color" content="#06070a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://kddo32453245-source.github.io/posts/suno-indie-hiphop-workflow/">
+<link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="AGKUN 블로그" href="../../feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AGKUN Official Blog">
+<meta property="og:title" content="방구석에서 Suno AI와 함께 만드는 인디 힙합 작업기">
+<meta property="og:description" content="Suno AI로 인디 힙합을 만드는 실제 작업 순서. 목소리 페르소나 고정, 4층 스타일 프롬프트, 구간 태그로 곡 구조 설계, 가사 쓰기 원칙, 테이크 고르는 지표, -14 LUFS 마스터, DistroKid 유통과 AI 고지까지.">
+<meta property="og:url" content="https://kddo32453245-source.github.io/posts/suno-indie-hiphop-workflow/">
+<meta property="og:image" content="https://kddo32453245-source.github.io/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="방구석에서 Suno AI와 함께 만드는 인디 힙합 작업기">
+<meta name="twitter:description" content="Suno AI로 인디 힙합을 만드는 실제 작업 순서. 목소리 페르소나 고정, 4층 스타일 프롬프트, 구간 태그로 곡 구조 설계, 가사 쓰기 원칙, 테이크 고르는 지표, -14 LUFS 마스터, DistroKid 유통과 AI 고지까지.">
+<meta name="twitter:image" content="https://kddo32453245-source.github.io/assets/img/og-default.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "방구석에서 Suno AI와 함께 만드는 인디 힙합 작업기",
+  "description": "Suno AI로 인디 힙합을 만드는 실제 작업 순서. 목소리 페르소나 고정, 4층 스타일 프롬프트, 구간 태그로 곡 구조 설계, 가사 쓰기 원칙, 테이크 고르는 지표, -14 LUFS 마스터, DistroKid 유통과 AI 고지까지.",
+  "datePublished": "2026-12-08T21:00:00+09:00",
+  "dateModified": "2026-12-08T21:00:00+09:00",
+  "inLanguage": "ko",
+  "author": {
+    "@type": "Person",
+    "name": "AGKUN",
+    "url": "https://kddo32453245-source.github.io/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AGKUN_MUSIC"
+  },
+  "image": "https://kddo32453245-source.github.io/assets/img/og-default.jpg",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kddo32453245-source.github.io/posts/suno-indie-hiphop-workflow/"
+  },
+  "keywords": "Suno, AI 음악, 인디 힙합, 작업기, 프롬프트, DistroKid",
+  "articleSection": "작업기"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../../" aria-label="AGKUN 공식 블로그 홈">
+      <img src="../../assets/img/avatar-512.jpg" alt="AGKUN 프로필" width="34" height="34">
+      <span>
+        <span class="brand-name">AGKUN</span>
+        <span class="brand-sub">Official Blog · Music Notes</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../../posts/" aria-current="page">글</a>
+      <a href="../../music/">음반</a>
+      <a href="../../about/">소개</a>
+      <a class="ext" href="https://www.youtube.com/@Agku_Kim" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </nav>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+<div class="article-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="위치"><a href="../../">홈</a><span>/</span><a href="../">글</a><span>/</span><span>작업기</span></nav>
+    <h1>방구석에서 Suno AI와 함께 만드는 인디 힙합 작업기</h1>
+    <p class="standfirst">스튜디오도, 세션도, 마이크도 없습니다. 노트북 한 대와 Suno, 그리고 유통 계정 하나로 한 달도 안 되는 사이에 여섯 장을 냈습니다. 실제로 쓴 프롬프트와 실패한 지점까지 그대로 적어 둡니다.</p>
+    <div class="article-meta"><span>2026.12.08</span><span class="sep"></span><span>작업기</span><span class="sep"></span><span>읽는 데 10분</span><span class="sep"></span><span>AGKUN</span></div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="article-body">
+    <article class="prose" id="article">
+<p class="kicker">Studio Note · 방구석 작업기</p>
+<p>이 블로그에 오는 질문 중 제일 많은 게 "그거 어떻게 만드냐"입니다. 결론부터 말하면 <strong>특별한 장비는 없습니다.</strong> 노트북, Suno 구독, 유통 계정. 그게 전부입니다. 대신 순서와 언어를 정확하게 쓰는 데 시간이 다 들어갑니다. 이 글은 지금까지 쓴 곡들을 만들면서 실제로 쓰고 있는 순서를 그대로 정리한 것입니다.</p>
+
+<h2 id="setup">준비물 — 네 가지</h2>
+<ul>
+  <li><strong>Suno</strong> (유료 플랜) — 곡 생성. 무료 플랜은 상업 이용 권리가 제한되니 유료로 씁니다.</li>
+  <li><strong>유통 계정</strong> — 저는 DistroKid를 씁니다. 한 번 결제하면 곡 수 제한 없이 올릴 수 있고, AI 제작 고지 항목이 따로 있습니다.</li>
+  <li><strong>커버 이미지 도구</strong> — 3000×3000 픽셀, RGB, JPG. 이 규격만 맞추면 나머지는 취향입니다.</li>
+  <li><strong>음량 확인 도구</strong> — ffmpeg 한 줄이면 됩니다. 이건 뒤에서 설명합니다.</li>
+</ul>
+<p>마이크, 오디오 인터페이스, 모니터링 스피커는 없습니다. 대신 <em>판단 기준</em>이 필요합니다. 어떤 소리가 내 앨범의 소리인지 정해 두지 않으면, 스무 개의 테이크 중에 아무거나 고르게 됩니다.</p>
+
+<h2 id="persona">1단계 — 목소리를 하나로 고정한다</h2>
+<p>여러 곡을 내다 보면 제일 먼저 무너지는 게 목소리입니다. 곡마다 다른 목소리가 나오면 앨범이 아니라 컴필레이션이 됩니다. 그래서 <strong>보컬 페르소나를 하나 만들어 모든 곡에 고정</strong>합니다. 제 카탈로그는 전부 같은 페르소나로 만들어져 있어서, 『Rain Drop - EP』와 『Dark Room』을 이어 들으면 같은 사람이 계속 노래하는 것처럼 들립니다.</p>
+<p>페르소나를 만들 때 정한 건 세 가지입니다. 성별과 음역대(낮은 남성 톤), 전달 방식(말하듯, 힘 빼고), 그리고 하지 않을 것(벨팅, 바이브라토, 펄세토). 마지막 항목이 제일 중요합니다. AI 보컬은 가만히 두면 자꾸 감정을 더하려고 하기 때문에, <em>하지 말 것</em>을 먼저 정해 두어야 톤이 유지됩니다.</p>
+
+<h2 id="prompt">2단계 — 스타일 프롬프트를 네 층으로 쓴다</h2>
+<p>스타일 칸에 "감성 힙합"이라고 쓰면 감성 힙합이 나오지 않습니다. 나오는 건 AI가 생각하는 평균값입니다. 그래서 저는 항상 네 층으로 나눠 씁니다.</p>
+<ol>
+  <li><strong>장르 · 템포 · 키</strong> — Korean alternative hip-hop / alt-R&amp;B, 90 BPM, F# minor</li>
+  <li><strong>보컬</strong> — 음역, 전달, 하지 않을 것</li>
+  <li><strong>프로덕션</strong> — 악기, 질감, 믹스 감각</li>
+  <li><strong>무드 + 금지어</strong> — 정서 한 줄, 그리고 절대 나오면 안 되는 것</li>
+</ol>
+<p>실제로 「쓰다가 지운 말」에 넣은 프롬프트입니다. 길지만, 이 정도로 구체적으로 써야 테이크 편차가 줄어듭니다.</p>
+<pre class="code">Korean alternative hip-hop / alt-R&amp;B, 90 BPM, F# minor, modern 2026 production.
+VOCALS: solo male Korean low register, calm conversational monotone rap,
+restrained dry effortless delivery, near-spoken verses, natural speech-like
+phrasing, loose offbeat timing, minimal pitch movement; the hook is quiet
+rhythmic rap, not sung, never belted; no vibrato, no runs, no falsetto,
+no adlibs, no theatrical emotion.
+PRODUCTION: warm Rhodes and electric piano, hazy analog synth pads, muted
+punchy kick, dry snare, crisp minimal trap hi-hats, deep warm sub bass,
+subtle clean electric guitar, soft tape saturation, spacious airy mix,
+close dry intimate vocal.
+MOOD: quiet, honest, bittersweet, understated. Arrangement thickens slightly
+in the final hook; no big chorus lift, no key change.
+NO 2000S PIANO BALLAD, NO ORCHESTRAL STRINGS, NO BELTING, NO SINGING CHORUS,
+NO VOCAL RUNS, NO FALSETTO, NO AUTOTUNE, NO BRIGHT POP.</pre>
+<p>그리고 금지어 칸(Exclude styles)은 따로 채웁니다. 같은 말을 두 번 쓰는 것 같지만 효과가 다릅니다. 본문은 "이걸 해라", 금지어는 "이건 빼라"입니다.</p>
+<pre class="code">2000s pop ballad, piano ballad, orchestral strings, belting, vocal runs,
+falsetto, vibrato, autotune, karaoke, female vocals, EDM, dance drop,
+rock guitar solo</pre>
+<p>빠르게 가는 곡은 프롬프트가 조금 달라집니다. 「초록불이 켜지기 전에」는 같은 골격에 템포와 그루브만 바꿨습니다.</p>
+<pre class="code">Korean alt-hiphop, 2020s modern production, bouncy 108 BPM off-beat groove,
+Jersey club and UK garage shuffle, punchy 808 bass, crisp syncopated drums,
+double-time hi-hat rolls, filtered synth stabs, plucked digital keys,
+airy vocal chops, low calm Korean male rap vocal, short punchy phrasing,
+off-beat vocal cadence, hard beat switch in hook, half-time breakdown in
+bridge, tempo lift in final hook, no old-school boom-bap, no retro</pre>
+
+<h2 id="structure">3단계 — 곡 구조를 태그로 설계한다</h2>
+<p>가사 칸에 구간 태그를 붙이면 곡의 뼈대가 됩니다. 태그는 소리 지시이기도 해서, "[Hook - hard beat switch, double-time hi-hats]"처럼 그 구간에서 할 일을 적으면 실제로 그렇게 바뀝니다. 이 방식으로 <strong>한 곡 안에서 비트가 두세 번 갈아끼워지는 구성</strong>을 만들 수 있습니다.</p>
+<pre class="code">[Intro - filtered synth, sparse 808, off-beat clicks]
+[Verse 1 - bouncy 108 BPM off-beat groove, tight kick]
+[Pre-Chorus - drum drop, tension build]
+[Hook - hard beat switch, double-time hi-hats, heavy 808]
+[Verse 2 - half-time groove, darker filtered keys]
+[Bridge - half-time breakdown, filtered, near whisper]
+[Final Hook - tempo lift, double-time drums, syncopated ad-libs]
+[Outro - beat cut, one synth note]</pre>
+<p>제가 자주 쓰는 공식은 이렇습니다. 인트로에서 답을 흘리고 → 1절에서 상황을 깔고 → 프리코러스에서 숨을 끊고 → 후렴에서 비트를 갈고 → 2절에서 관점을 바꾸고 → 브리지에서 소리를 벗기고 → 마지막 후렴에서 조금 올리고 → 아웃트로에서 문장 하나만 남깁니다. 3분 안에 이걸 다 하려면 구간마다 뭘 할지 미리 정해 두는 수밖에 없습니다.</p>
+
+<h2 id="lyrics">4단계 — 가사는 장면으로 쓴다</h2>
+<p>AI 곡이 제일 쉽게 망가지는 지점이 가사입니다. "아픔", "그리움", "눈물" 같은 단어를 쓰면 AI도 평균적인 슬픔을 부릅니다. 그래서 저는 감정어를 거의 쓰지 않고, 대신 <strong>손에 잡히는 것</strong>을 씁니다. 새로 생긴 가게, 아껴 둔 장소, 지우지 않은 번호, 식은 커피, 영수증.</p>
+<p>지금까지 지킨 원칙은 다섯 개입니다.</p>
+<ol>
+  <li><strong>감정 대신 사물</strong> — "보고 싶었다"보다 "지우지 않은 번호".</li>
+  <li><strong>호흡을 짧게</strong> — 엇박에 실리도록 한 줄을 8~12음절로 끊습니다.</li>
+  <li><strong>훅은 한 문장</strong> — 반복해도 이상하지 않은 문장 하나를 곡 전체의 제목으로 삼습니다.</li>
+  <li><strong>설명 대신 행동</strong> — "슬펐다" 대신 "발이 조금 느려져".</li>
+  <li><strong>결론을 내지 않기</strong> — 마지막은 정리된 문장이 아니라 남은 문장으로 끝냅니다.</li>
+</ol>
+<p>그리고 한 가지 더. <strong>기존 곡 가사를 섞지 않습니다.</strong> 이미 낸 곡의 훅을 붙여 새 곡을 만드는 방식은 빨라 보이지만, 결과물이 짬뽕처럼 들립니다. 새 곡은 새로 씁니다.</p>
+
+<h2 id="pick">5단계 — 테이크는 지표로 고른다</h2>
+<p>한 번에 두 개에서 네 개를 뽑습니다. 귀로만 고르면 컨디션에 따라 판단이 흔들리니, 숫자를 같이 봅니다.</p>
+<ul>
+  <li><strong>길이</strong> — 2분 30초에서 3분 30초. 그 밖이면 구조가 헐거워졌다는 신호입니다.</li>
+  <li><strong>LUFS</strong> — 곡 전체 음량. 같은 앨범이면 테이크끼리 1 dB 안에 있어야 합니다.</li>
+  <li><strong>True peak</strong> — 0 dB에 붙어 있으면 클리핑입니다. −1 dB 아래로.</li>
+  <li><strong>LRA</strong> — 음량의 기복. 낮으면 평평한 곡, 높으면 기복이 큰 곡입니다. 새벽 톤을 원할 때는 낮은 쪽을 고릅니다.</li>
+  <li><strong>무음 구간</strong> — 중간에 0.5초 이상 빈 곳이 있으면 버립니다.</li>
+</ul>
+<p>실제로 「쓰다가 지운 말」 두 테이크를 비교했을 때 이렇게 갈렸습니다. v1은 157.33초 · −15.9 LUFS · LRA 3.9, v2는 162.48초 · −16.3 LUFS · LRA 6.5. 기복이 더 큰 v2를 골랐는데, 마지막 후렴이 살짝 열리는 쪽이 곡의 서사에 맞았기 때문입니다. 숫자가 결정을 대신하지는 않지만, 후보를 두 개로 줄여 줍니다.</p>
+<div class="note"><strong>측정 한 줄</strong> — ffmpeg가 있으면 <code>ffmpeg -i track.mp3 -af ebur128 -f null -</code> 로 LUFS와 true peak를 바로 볼 수 있습니다.</div>
+
+<h2 id="master">6단계 — 마스터는 한 가지만 지킨다</h2>
+<p>스트리밍 플랫폼은 대개 −14 LUFS 근처로 음량을 자동 조정합니다. 그래서 목표는 하나입니다. <strong>−14 LUFS 근처, true peak −1 dB 이하</strong>. 그 이상 올리면 플랫폼이 다시 눌러서 원래 의도만 사라집니다.</p>
+<ul>
+  <li>인트로 0.3~0.5초, 아웃트로 0.8~1.2초 페이드를 넣습니다. 잘린 느낌을 없애는 데 이만한 게 없습니다.</li>
+  <li>곡 앞뒤의 무음은 정확히 잘라 냅니다. 스트리밍에서 2초씩 비면 다음 곡이 늦게 시작합니다.</li>
+  <li>WAV로 보관하고, 유통에는 WAV나 고음질 MP3를 씁니다.</li>
+</ul>
+
+<h2 id="cover">7단계 — 커버는 톤으로 통일한다</h2>
+<p>3000×3000 RGB JPG가 규격입니다. 내용에서는 두 가지만 지킵니다. <strong>글자를 넣지 않기</strong>(작은 썸네일에서 다 뭉개집니다), <strong>카탈로그의 톤을 벗어나지 않기</strong>. 제 앨범 커버는 전부 거의 검정, 딥 틸, 앰버 램프광, 젖은 도로의 반사로 이어져 있습니다. 이 팔레트를 지키면 곡이 달라도 같은 사람의 작업처럼 보입니다.</p>
+
+<h2 id="release">8단계 — 유통과 고지</h2>
+<ul>
+  <li><strong>발매일은 최소 1주일 뒤</strong>로 잡습니다. 스토어 심사와 플레이리스트 반영에 시간이 걸립니다.</li>
+  <li><strong>AI 제작 고지</strong> — 음악·보컬·가사에 AI를 썼다면 유통사 질문에 사실대로 답합니다. 저는 아트워크와 곡 모두 "예"로 등록했습니다. 이 항목을 피하려고 하면 나중에 더 큰 문제가 됩니다.</li>
+  <li><strong>크레딧</strong> — 작사·작곡·프로듀서·연주자를 실제대로 적습니다.</li>
+  <li><strong>유료 옵션</strong> — 추가 비용이 붙는 항목은 다 끕니다. 발매 자체는 $0으로 가능합니다.</li>
+  <li><strong>Pre-Save</strong> — 유통사가 HyperFollow 링크를 만들어 줍니다. 발매 전에 공유하면 첫날 스트리밍이 조금 달라집니다.</li>
+</ul>
+
+<h2 id="mistakes">자주 넘어지는 지점</h2>
+<ul>
+  <li><strong>붐뱁이 나온다</strong> — "힙합"만 쓰면 옛날 질감이 섞입니다. "no old-school boom-bap"을 꼭 넣습니다.</li>
+  <li><strong>후렴이 노래가 된다</strong> — "not sung, never belted"를 보컬 항목에 박습니다.</li>
+  <li><strong>테이크마다 목소리가 다르다</strong> — 페르소나를 고정하지 않아서입니다.</li>
+  <li><strong>곡이 4분을 넘는다</strong> — 구조 태그를 안 써서 AI가 늘리기 때문입니다. 구간을 직접 정합니다.</li>
+  <li><strong>마스터를 안 한다</strong> — 곡끼리 음량이 3~4 dB씩 벌어집니다. 앨범이 아니라 모음집처럼 들립니다.</li>
+  <li><strong>AI 고지를 빼려 한다</strong> — 계정 리스크가 훨씬 큽니다. 사실대로 적는 게 오래 갑니다.</li>
+</ul>
+
+<h2 id="limits">이 방식의 한계</h2>
+<p>솔직하게 적어 둡니다. 첫째, <strong>사람 목소리가 아닙니다.</strong> 아무리 페르소나를 고정해도 미세한 감정 변화는 한계가 있습니다. 둘째, <strong>믹싱의 세밀함</strong>은 여전히 사람 손이 필요합니다. 셋째, AI 곡은 스트리밍 큐레이션에서 불리한 경우가 있습니다. 그래서 저는 <strong>곡 자체와 기록</strong>에 시간을 더 씁니다. 이 블로그가 그 기록입니다.</p>
+<p>다음 글에서는 실제로 한 곡이 나가기까지의 체크리스트를 날짜별로 정리해 볼 예정입니다. 발매일 일주일 전에 무엇을 하고, 하루 전에 무엇을 확인하는지.</p>
+
+<div class="note"><strong>이 글에서 쓴 곡</strong> — 「쓰다가 지운 말」(2026.12.16), 「초록불이 켜지기 전에」(2026.12.15). 두 곡의 작업 노트는 <a href="../worknote-ssudaga-chorokbul/">여기</a>에 있습니다.</div>
+<div class="article-foot">
+  <div class="tags"><span class="tag">#Suno</span><span class="tag">#AI 음악</span><span class="tag">#인디 힙합</span><span class="tag">#작업기</span><span class="tag">#프롬프트</span><span class="tag">#DistroKid</span></div>
+  <div style="display:flex;gap:8px">
+    <button class="btn btn-sm" type="button" data-copy="">링크 복사</button>
+    <a class="btn btn-sm" href="../">글 목록</a>
+  </div>
+</div>
+    </article>
+<aside class="aside">
+  <div class="aside-box">
+    <h2>이 글에서</h2>
+    <ul class="toc">
+    <li><a href="#setup">준비물</a></li>
+    <li><a href="#persona">1단계 · 목소리 고정</a></li>
+    <li><a href="#prompt">2단계 · 스타일 프롬프트</a></li>
+    <li><a href="#structure">3단계 · 곡 구조 태그</a></li>
+    <li><a href="#lyrics">4단계 · 가사 쓰기</a></li>
+    <li><a href="#pick">5단계 · 테이크 고르기</a></li>
+    <li><a href="#master">6단계 · 마스터</a></li>
+    <li><a href="#cover">7단계 · 커버</a></li>
+    <li><a href="#release">8단계 · 유통과 고지</a></li>
+    <li><a href="#mistakes">자주 넘어지는 지점</a></li>
+    <li><a href="#limits">이 방식의 한계</a></li>
+    </ul>
+  </div>
+  <div class="aside-box aside-release">
+    <h2>새 싱글</h2>
+    <p class="name">초록불이 켜지기 전에</p>
+    <span class="when">2026.12.15 · 싱글</span>
+    <a class="btn btn-sm btn-amber" href="https://distrokid.com/hyperfollow/agkun/--" target="_blank" rel="noopener noreferrer">Pre-Save ↗</a>
+  </div>
+  <div class="aside-box aside-release">
+    <h2>새 싱글</h2>
+    <p class="name">쓰다가 지운 말</p>
+    <span class="when">2026.12.16 · 싱글</span>
+    <a class="btn btn-sm btn-amber" href="https://distrokid.com/hyperfollow/agkun/---2" target="_blank" rel="noopener noreferrer">Pre-Save ↗</a>
+  </div>
+</aside>
+  </div>
+</div>
+<div class="wrap" style="padding-bottom:clamp(50px,8vw,90px)">
+  <a class="next-post" href="../../posts/worknote-ssudaga-chorokbul/">
+    <div>
+      <div class="k">다음 글 · 작업 노트</div>
+      <div class="t">「쓰다가 지운 말」 &amp; 「초록불이 켜지기 전에」 작업 노트</div>
+    </div>
+    <span class="a" aria-hidden="true">→</span>
+  </a>
+</div></main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../">
+          <img src="../../assets/img/avatar-512.jpg" alt="" width="34" height="34">
+          <span><span class="brand-name">AGKUN</span><span class="brand-sub">Official Blog</span></span>
+        </a>
+        <p>새벽에 쓰고, 조용히 남기는 음악.<br>인디 힙합 · 얼터너티브 R&amp;B · AI 보조 제작</p>
+      </div>
+      <nav class="footer-links" aria-label="바로가기">
+        <a href="../../posts/">글</a>
+        <a href="../../music/">음반</a>
+        <a href="../../about/">소개</a>
+        <a href="../../feed.xml">RSS</a>
+        <a href="https://www.youtube.com/@Agku_Kim" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://music.apple.com/us/artist/agkun/6840833868" target="_blank" rel="noopener noreferrer">Apple Music</a>
+        <a href="https://www.instagram.com/agkun_official/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.threads.com/@agkun_official" target="_blank" rel="noopener noreferrer">Threads</a>
+        <a href="https://www.tiktok.com/@agkun_kim" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://suno.com/@agkun" target="_blank" rel="noopener noreferrer">Suno</a>
+      </nav>
+    </div>
+    <div class="copyright">
+      <span>© <span data-year>2026</span> AGKUN · AGKUN_MUSIC. All rights reserved.</span>
+      <span>대한민국 · <a href="../../feed.xml">RSS</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
