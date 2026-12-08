@@ -1171,3 +1171,57 @@ a { color: inherit; text-decoration: none; }
 
 .album-head .btn { border: 1px solid var(--line); color: var(--ink-2); }
 .album-head .btn:hover { border-color: var(--line-strong); color: var(--amber); }
+
+
+/* ---------------------------------------------------------- masthead subbar */
+
+.subbar {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-soft);
+  position: relative;
+  z-index: 50;
+}
+
+.subbar-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 38px;
+  padding-block: 7px;
+}
+
+.subbar-links,
+.subbar-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.subbar-links a { color: var(--muted); transition: color 0.16s ease; padding: 2px 0; }
+.subbar-links a:hover { color: var(--ink); }
+
+.subbar-cta { gap: 18px; text-transform: none; letter-spacing: 0.02em; font-size: 11px; }
+.subbar-cta a { color: var(--amber); display: inline-flex; align-items: center; gap: 7px; }
+.subbar-cta a:hover { color: var(--ink); }
+.subbar-cta .d { color: var(--muted); font-size: 10px; letter-spacing: 0.1em; }
+
+@media (max-width: 900px) {
+  .subbar-in {
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: flex-start;
+    gap: 26px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 94%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 94%, transparent 100%);
+  }
+  .subbar-in::-webkit-scrollbar { display: none; }
+  .subbar-links, .subbar-cta { gap: 14px; font-size: 10px; }
+  .subbar-cta { font-size: 10.5px; order: -1; }
+  .subbar-links { padding-left: 2px; }
+}
