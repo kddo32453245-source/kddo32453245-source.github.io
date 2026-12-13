@@ -2,15 +2,23 @@
 (function () {
   "use strict";
 
-  /* release countdown */
+  /* release countdown — recalculated from the visitor's current date (KST calendar days) */
   var day = 86400000;
+  var KST = 9 * 3600000;
+  function kstMidnight(date) {
+    var shifted = new Date(date.getTime() + KST);
+    var utcMidnight = Date.UTC(shifted.getUTCFullYear(), shifted.getUTCMonth(), shifted.getUTCDate());
+    return utcMidnight - KST;
+  }
   document.querySelectorAll("[data-dday]").forEach(function (el) {
     var iso = el.getAttribute("data-dday");
-    if (!iso) return;
-    var target = new Date(iso + "T00:00:00+09:00");
-    if (isNaN(target.getTime())) return;
-    var diff = Math.ceil((target.getTime() - Date.now()) / day);
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) return;
+    var target = Date.UTC(+m[1], +m[2] - 1, +m[3]) - KST;
+    if (isNaN(target)) return;
+    var diff = Math.round((target - kstMidnight(new Date())) / day);
     el.textContent = diff > 0 ? "D-" + diff : diff === 0 ? "D-DAY" : "발매됨";
+    el.title = m[1] + "." + m[2] + "." + m[3] + " 발매";
   });
 
   /* reading progress on article pages */
