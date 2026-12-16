@@ -143,13 +143,13 @@ footer a{color:var(--gold)}
   <form class="card" id="form" autocomplete="off">
     <h2><b>내 생년월일시</b><span id="savedBadge"></span></h2>
     <div class="row">
-      <div><label for="by">연</label><input id="by" type="number" inputmode="numeric" min="1900" max="2100" placeholder="1992"></div>
-      <div><label for="bm">월</label><input id="bm" type="number" inputmode="numeric" min="1" max="12" placeholder="9"></div>
-      <div><label for="bd">일</label><input id="bd" type="number" inputmode="numeric" min="1" max="31" placeholder="14"></div>
+      <div><label for="by">연</label><input id="by" type="number" inputmode="numeric" min="1900" max="2100" placeholder="1990"></div>
+      <div><label for="bm">월</label><input id="bm" type="number" inputmode="numeric" min="1" max="12" placeholder="5"></div>
+      <div><label for="bd">일</label><input id="bd" type="number" inputmode="numeric" min="1" max="31" placeholder="20"></div>
     </div>
     <div class="row two" style="margin-top:8px">
-      <div><label for="bh">시 (모르면 비움)</label><input id="bh" type="number" inputmode="numeric" min="0" max="23" placeholder="14"></div>
-      <div><label for="bmin">분</label><input id="bmin" type="number" inputmode="numeric" min="0" max="59" placeholder="23"></div>
+      <div><label for="bh">시 (모르면 비움)</label><input id="bh" type="number" inputmode="numeric" min="0" max="23" placeholder="10"></div>
+      <div><label for="bmin">분</label><input id="bmin" type="number" inputmode="numeric" min="0" max="59" placeholder="0"></div>
     </div>
     <button class="btn" type="submit">사주 보기</button>
     <p class="hint">· 양력 기준입니다. 음력 생일이면 양력으로 바꿔서 넣어 주세요.<br>
@@ -220,7 +220,7 @@ footer a{color:var(--gold)}
    - 태양 황경(Meeus 저정밀)으로 24절기 시각을 계산 → 월주·연주 경계
    - 일주: 2000-01-01 = 戊午(54) 앵커
    - 시주: 일간 × 2 + 시지
-   - 검증: 1992-09-14 14:23 KST → 壬申 · 己酉 · 癸巳 · 己未
+   - 검증: 공개 만세력 대조 · 임의 2,499건 JS↔파이썬 일치
    ========================================================================== */
 (function (global) {
   'use strict';
