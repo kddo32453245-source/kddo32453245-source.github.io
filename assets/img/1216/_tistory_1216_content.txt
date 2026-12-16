@@ -1,0 +1,72 @@
+<p data-ke-size="size16">매일 아침 스마트폰을 열면 제일 먼저 보는 건 날씨입니다. 거기에 오늘 하루가 어떤 날인지 한 줄만 더 있으면 좋겠다고 생각했습니다. 무거운 상담을 받을 생각은 없었고, 복잡한 것도 필요 없었습니다. 생일만 넣으면 바로 보이는 작은 웹앱 하나면 충분하겠다고 생각해서 직접 만들었습니다. 같은 결로 준비한 2027년 달력과 전자책도 오늘 함께 올렸습니다.</p>
+
+<p data-ke-size="size16">[##_Image|kage@dlJneD/dJMcac6Jhz1/AAAAAAAAAAAAAAAAAAAAAEG5-QvC6XQxuG44HIOmAb99vewudGNBvwX0jWmhP1cH/img.jpg?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1798729199&amp;allow_ip=&amp;allow_referer=&amp;signature=p%2FSrBOgmWKA78x%2BTldnOyMQC8QM%3D|CDM|1.3|{\"originWidth\":1024,\"originHeight\":1280,\"style\":\"alignCenter\",\"filename\":\"saju-promo-card.jpg\"}_##]</p>
+<p data-ke-size="size16">사주·일진 웹앱의 표지 카드.</p>
+
+<h3 data-ke-size="size23">왜 만들었나</h3>
+<p data-ke-size="size16">만세력 사이트는 이미 많습니다. 그런데 대부분 사주를 제대로 보려면 음력 변환을 하고, 윤달인지 확인하고, 여러 항목을 차례로 눌러야 합니다. 오늘의 일진까지 한 화면에서 보여 주는 곳은 생각보다 드물었습니다.</p>
+<p data-ke-size="size16">제가 아침에 필요한 건 깊은 풀이가 아니라 “오늘은 이런 날이구나” 정도입니다. 그래서 그 부분만 남기고 나머지를 덜어낸 도구를 만들었습니다. 회원가입도, 앱 설치도 없습니다. 링크를 열고 생년월일시를 넣으면 바로 끝입니다.</p>
+<p data-ke-size="size16">주소는 <a href="https://kddo32453245-source.github.io/saju/" target="_blank" rel="noopener noreferrer">https://kddo32453245-source.github.io/saju/</a> 입니다. 무료이고, 지금은 광고도 없습니다.</p>
+
+<h3 data-ke-size="size23">생일만 넣으면 뭐가 나오나</h3>
+<p data-ke-size="size16">[##_Image|kage@bbgA1D/dJMcailGljX/AAAAAAAAAAAAAAAAAAAAADA7j-MFpRzX1sngOnZ8wf8hSeo4vFfiiZw0TTCQ98wb/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1798729199&amp;allow_ip=&amp;allow_referer=&amp;signature=o1j%2BkibcJ0KN8CaevPzslKQlrmw%3D|CDM|1.3|{\"originWidth\":780,\"originHeight\":1202,\"style\":\"alignCenter\",\"filename\":\"saju-web-top.png\"}_##]</p>
+<p data-ke-size="size16">첫 화면. 양력 생년월일시를 넣고 ‘사주 보기’를 누르면 됩니다.</p>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+  <li><strong>사주 원국</strong> — 입춘과 절기 기준으로 연·월·일·시 네 기둥을 계산하고, 천간·지지(한자와 한글)를 십신과 함께 보여 줍니다.</li>
+  <li><strong>오행 분포</strong> — 여덟 글자에 든 오행을 세어 막대와 비율로 보여 주고, 가장 강한 기운과 가장 적은 기운을 짚어 줍니다.</li>
+  <li><strong>일진 운세</strong> — 오늘·내일·모레를 탭으로 넘겨 봅니다. 그날의 일진 간지, 일간 기준 십신, 한 줄 풀이, 행운 색·숫자·방향, 참고 지수를 보여 줍니다.</li>
+  <li><strong>결과 복사하기</strong> — 계산한 결과를 글자로 복사해 메모나 친구에게 바로 붙여 넣을 수 있습니다.</li>
+</ul>
+<p data-ke-size="size16">시각을 모르면 그 칸을 비워 두면 됩니다. 그러면 세 기둥(연·월·일)으로 계산합니다. 기준 시간은 한국 시간(KST)이고, 23시 이후는 다음 날 일주로 봅니다. 입력한 생년월일시는 서버로 보내지 않고 보는 사람의 브라우저에만 저장됩니다. 화면 아래 ‘저장된 생일 지우기’를 누르면 바로 지워집니다.</p>
+
+<h3 data-ke-size="size23">결과 화면은 이렇게 나옵니다</h3>
+<p data-ke-size="size16">[##_Image|kage@dn7D6q/dJMcaaOK8jC/AAAAAAAAAAAAAAAAAAAAADXTIm8WY29hu8Tc2xi8h6RQUYgLfNoWU1eW1bMt2vTr/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1798729199&amp;allow_ip=&amp;allow_referer=&amp;signature=4y6vnSRYhuWjF0YwbAEg%2FVPEd4A%3D|CDM|1.3|{\"originWidth\":780,\"originHeight\":2191,\"style\":\"alignCenter\",\"filename\":\"saju-web-result.png\"}_##]</p>
+<p data-ke-size="size16">샘플 생년월일(1990년 5월 20일 오전 10시)로 계산한 결과 화면.</p>
+<p data-ke-size="size16">위 화면은 샘플 생년월일로 계산한 것입니다. 사주 원국 카드에는 네 기둥이 나란히 서고, 일간 칸에 금색 테두리가 들어갑니다. 그 아래 오행 분포에서 가장 강한 기운과 가장 적은 기운을 한눈에 보여 주고요. 일진 운세 카드에서는 오늘의 일진 간지와 한 줄 풀이, 행운 색·숫자·방향을 함께 보여 줍니다.</p>
+<p data-ke-size="size16">저는 아침에 이 화면에서 일진 간지와 한 줄 풀이, 행운 색 정도만 봅니다. 결과를 오래 붙잡고 해석하기보다 하루를 시작할 때 가볍게 참고하는 용도입니다.</p>
+
+<h3 data-ke-size="size23">솔직한 한계</h3>
+<p data-ke-size="size16">만들어 놓고 나서 아쉬운 점도 분명히 적어 둡니다.</p>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+  <li><strong>양력만 입력할 수 있습니다.</strong> 음력 생일은 양력으로 바꿔서 넣어 주셔야 합니다.</li>
+  <li><strong>기준 시간은 한국 시간(KST)으로 고정되어 있습니다.</strong> 해외에서 태어나신 분은 보정이 필요합니다.</li>
+  <li><strong>해석 문장은 규칙 기반입니다.</strong> 같은 생일을 넣으면 같은 문장이 나옵니다. 개인 사정을 반영한 상담과는 다릅니다.</li>
+  <li><strong>‘참고 지수’는 전통 명리에서 검증된 점수가 아닙니다.</strong> 앱 안에서 정한 규칙으로 만든 값이라, 화면에도 ‘참고 지수’라고 적었습니다.</li>
+</ul>
+<p data-ke-size="size16">재미와 참고용으로 봐 주시고, 중요한 결정은 이 결과만으로 내리지 않으셨으면 좋겠습니다. 수정할 부분을 발견하시면 알려 주세요. 고쳐서 다시 올리겠습니다.</p>
+
+<h3 data-ke-size="size23">같은 결로 만든 2027년 달력</h3>
+<p data-ke-size="size16">[##_Image|kage@cATZ9h/dJMcacZ0ozP/AAAAAAAAAAAAAAAAAAAAABta5U6_JQkncDkA8oxmvmMpjUfOU_Eg6zLWNTveHaH2/img.jpg?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1798729199&amp;allow_ip=&amp;allow_referer=&amp;signature=3i4H%2FUUKp3hyokIZ7l6w5RPFZ1g%3D|CDM|1.3|{\"originWidth\":1600,\"originHeight\":900,\"style\":\"alignCenter\",\"filename\":\"calendar-2027-cover.jpg\"}_##]</p>
+<p data-ke-size="size16">2027 미니멀 달력과 배경화면 팩 표지.</p>
+<p data-ke-size="size16">연말이 다가와서 2027년 달력도 준비했습니다. 여백이 넉넉하고 글자는 가는 명조로만 놓은 미니멀한 달력입니다. 공휴일 표시나 문구 없이 날짜만 담았습니다.</p>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+  <li><strong>A4 PDF (14쪽)</strong> — 표지 + 연간 한눈에 보기 + 12개월, 월요일 시작</li>
+  <li><strong>US Letter PDF 두 가지</strong> — 월요일 시작본과 일요일 시작본</li>
+  <li><strong>배경화면 8장</strong> — 폰 4장(1440×2560)과 데스크톱 4장(3840×2160). 원본 1080×1920·2560×1440을 키운 파일이라 상품 설명에도 그렇게 적었습니다.</li>
+  <li><strong>날짜 확인</strong> — 2027년 실제 요일과 맞는지 확인했습니다. 1월 1일은 금요일, 2월 28일은 일요일, 12월 31일은 금요일입니다.</li>
+  <li><strong>인쇄</strong> — 100% 배율(실제 크기)로 인쇄하시면 되고, 안쪽 여백이 21mm라서 가정용 프린터에서 잘리지 않습니다.</li>
+</ul>
+<p data-ke-size="size16">Gumroad에서 $7에 올려 두었습니다(표시가는 ₩9,494). 개인 사용과 소규모 사업 사용은 되고, 파일 그대로 재판매하거나 재배포하는 것은 안 된다고 설명에 적었습니다.</p>
+<p data-ke-size="size16"><a href="https://kddocean.gumroad.com/l/2027-minimal-calendar-wallpapers" target="_blank" rel="noopener noreferrer">2027 Minimalist Printable Calendar + 4K Aesthetic Wallpapers →</a></p>
+
+<h3 data-ke-size="size23">1인 자동화 전자책</h3>
+<p data-ke-size="size16">[##_Image|kage@7hvD8/dJMcaiskOcm/AAAAAAAAAAAAAAAAAAAAAACY7UmyxSjdO2Ux5ta56zSBSpa9sQJ9LhWbmGnPel-c/img.jpg?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1798729199&amp;allow_ip=&amp;allow_referer=&amp;signature=%2BYLcX7CN%2BJzudZxntbzIo4m4ULg%3D|CDM|1.3|{\"originWidth\":1024,\"originHeight\":1536,\"style\":\"alignCenter\",\"filename\":\"ebook-cover-a.jpg\"}_##]</p>
+<p data-ke-size="size16">전자책 표지. 한국어 25쪽 PDF입니다.</p>
+<p data-ke-size="size16">두 번째는 기획부터 발행·측정까지를 AI 도구 세 개로 이어 보는 방법을 정리한 한국어 25쪽 PDF입니다. 상품 이름은 <strong>AI 3-Tool Solo Creator Automation Guide (Korean Edition)</strong>입니다.</p>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+  <li>10개 장 + 부록 프롬프트 12개</li>
+  <li>파이프라인 설계, 기획, 제작, 검수, 발행, 측정 순서</li>
+  <li>무료로 시작하는 방법과 유료로 바꿀 때의 비용표</li>
+  <li>저작권·플랫폼 정책 체크리스트, 30일 실행 캘린더</li>
+</ul>
+<p data-ke-size="size16">이 책은 수익을 보장하지 않습니다. 상품 설명에도 그렇게 적어 두었습니다. 대신 내일부터 바로 반복할 수 있는 제작 순서를 만드는 데 초점을 맞췄습니다. 가격은 $19입니다(표시가는 ₩25,770).</p>
+<p data-ke-size="size16"><a href="https://kddocean.gumroad.com/l/ai-3-tool-solo-creator-pipeline-ko" target="_blank" rel="noopener noreferrer">AI 3-Tool Solo Creator Automation Guide (Korean Edition · 25p PDF) →</a></p>
+
+<h3 data-ke-size="size23">링크 정리</h3>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+  <li><strong>사주·일진 웹앱</strong> (무료) — <a href="https://kddo32453245-source.github.io/saju/" target="_blank" rel="noopener noreferrer">https://kddo32453245-source.github.io/saju/</a></li>
+  <li><strong>2027 미니멀 달력 + 배경화면 팩</strong> ($7) — <a href="https://kddocean.gumroad.com/l/2027-minimal-calendar-wallpapers" target="_blank" rel="noopener noreferrer">kddocean.gumroad.com/l/2027-minimal-calendar-wallpapers</a></li>
+  <li><strong>1인 자동화 전자책</strong> ($19) — <a href="https://kddocean.gumroad.com/l/ai-3-tool-solo-creator-pipeline-ko" target="_blank" rel="noopener noreferrer">kddocean.gumroad.com/l/ai-3-tool-solo-creator-pipeline-ko</a></li>
+</ul>
+<p data-ke-size="size16">셋 다 거창한 것들은 아닙니다. 아침에 한 번 열어 보는 도구, 벽에 붙이는 달력, 해 본 것을 정리한 노트 정도입니다. 써 보시고 아쉬운 점이 있으면 알려 주세요.</p>
+<p data-ke-size="size16"><p data-ke-size="size16"><strong>참고</strong> 사주·일진 웹앱의 결과는 전통 만세력의 계산 규칙을 바탕으로 만든 참고용 콘텐츠입니다. 의료·법률·투자 같은 중요한 결정의 근거로 쓰는 것이 아닙니다. 상품 가격은 Gumroad 표시가 기준이며, 환율에 따라 원화 표시는 달라질 수 있습니다.</p></p>
