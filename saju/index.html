@@ -117,6 +117,23 @@ details p{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
   font-size:13px;font-weight:800;background:var(--card2);color:var(--ink);border:1px solid var(--line);
 }
 .cta a.pri{background:var(--gold);color:#1B1A17;border-color:var(--gold)}
+
+/* 함께 보면 좋은 AGKUN 디지털 굿즈 */
+.goods{margin:22px 0 14px}
+.goods-head{margin-bottom:10px}
+.goods-head h2{display:block;font-size:14px;line-height:1.4;margin:0 0 4px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.goods-head h2 b{color:var(--gold);font-size:14px}
+.goods-free{font-size:11.5px;color:var(--ink2);margin:0;line-height:1.55}
+.good{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin-bottom:10px;box-shadow:var(--shadow)}
+.good:active{transform:translateY(1px)}
+.good:hover{border-color:var(--gold)}
+.good-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--gold);background:var(--gold-soft);border-radius:99px;padding:3px 9px}
+.good-title{display:block;font-size:14.5px;font-weight:800;line-height:1.4;margin-top:7px;word-break:keep-all}
+.good-desc{display:block;font-size:12px;color:var(--ink2);line-height:1.55;margin-top:4px;word-break:keep-all}
+.good-foot{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.good-price{font-size:15px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.good-go{font-size:12px;font-weight:800;color:var(--ink)}
+.goods-note{font-size:10.5px;color:var(--muted);margin:0;line-height:1.5}
 footer{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:22px}
 footer a{color:var(--gold)}
 .hidden{display:none !important}
@@ -187,6 +204,30 @@ footer a{color:var(--gold)}
       <a class="pri" href="#" id="shareBtn">결과 복사하기</a>
       <a href="#" id="againBtn">다른 생일로 보기</a>
     </div>
+
+    <!-- 함께 보면 좋은 AGKUN 디지털 굿즈 (결과 아래, 사주 계산은 계속 무료) -->
+    <section class="goods" id="goods" aria-labelledby="goodsTitle">
+      <div class="goods-head">
+        <h2 id="goodsTitle">함께 보면 좋은 <b>AGKUN</b> 디지털 굿즈</h2>
+        <p class="goods-free">사주·일진 계산은 구매 없이 100% 무료로 이용 가능합니다.</p>
+      </div>
+
+      <a class="good" href="https://kddocean.gumroad.com/l/2027-minimal-calendar-wallpapers?utm_source=saju_web&amp;utm_medium=referral&amp;utm_campaign=launch_1216" target="_blank" rel="noopener noreferrer">
+        <span class="good-tag">달력 · 배경화면</span>
+        <strong class="good-title">2027 미니멀 달력 + 배경화면 팩</strong>
+        <span class="good-desc">여백이 넉넉한 인쇄용 달력과 폰·데스크톱 배경화면을 한 묶음에 담았어요.</span>
+        <span class="good-foot"><span class="good-price">$7</span><span class="good-go">Gumroad에서 보기 →</span></span>
+      </a>
+
+      <a class="good" href="https://kddocean.gumroad.com/l/ai-3-tool-solo-creator-pipeline-ko?utm_source=saju_web&amp;utm_medium=referral&amp;utm_campaign=launch_1216" target="_blank" rel="noopener noreferrer">
+        <span class="good-tag">PDF 전자책</span>
+        <strong class="good-title">AI 3개로 하루 2시간 버는 1인 자동화 파이프라인 PDF</strong>
+        <span class="good-desc">기획부터 발행·측정까지 AI 3개로 잇는 실전 파이프라인과 30일 실행 캘린더를 담은 전자책이에요.</span>
+        <span class="good-foot"><span class="good-price">$19</span><span class="good-go">Gumroad에서 보기 →</span></span>
+      </a>
+
+      <p class="goods-note">가격·결제·다운로드는 Gumroad에서 이루어지며, 사주 결과와는 별개의 상품이에요.</p>
+    </section>
   </section>
 
   <!-- 광고 자리: 애드센스 승인 후 아래 div 안에 스크립트를 넣으면 됩니다 -->
