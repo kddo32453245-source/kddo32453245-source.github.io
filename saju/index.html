@@ -144,6 +144,9 @@ footer a{color:var(--gold)}
 }
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (min-width:520px){ h1{font-size:30px} }
+/* 결과 카드 저장 버튼 */
+#saveCardBtn{grid-column:1/-1;background:var(--gold);color:#1B1A17;border-color:var(--gold)}
+#saveCardBtn.busy{opacity:.6;pointer-events:none}
 </style>
 </head>
 <body>
@@ -203,6 +206,7 @@ footer a{color:var(--gold)}
     <div class="cta">
       <a class="pri" href="#" id="shareBtn">결과 복사하기</a>
       <a href="#" id="againBtn">다른 생일로 보기</a>
+      <a class="pri" href="#" id="saveCardBtn">결과 카드 저장</a>
     </div>
 
     <!-- 함께 보면 좋은 AGKUN 디지털 굿즈 (결과 아래, 사주 계산은 계속 무료) -->
@@ -216,14 +220,14 @@ footer a{color:var(--gold)}
         <span class="good-tag">달력 · 배경화면</span>
         <strong class="good-title">2027 미니멀 달력 + 배경화면 팩</strong>
         <span class="good-desc">여백이 넉넉한 인쇄용 달력과 폰·데스크톱 배경화면을 한 묶음에 담았어요.</span>
-        <span class="good-foot"><span class="good-price">$7</span><span class="good-go">Gumroad에서 보기 →</span></span>
+        <span class="good-foot"><span class="good-price">$4.99</span><span class="good-go">Gumroad에서 보기 →</span></span>
       </a>
 
       <a class="good" href="https://kddocean.gumroad.com/l/ai-3-tool-solo-creator-pipeline-ko?utm_source=saju_web&amp;utm_medium=referral&amp;utm_campaign=launch_1216" target="_blank" rel="noopener noreferrer">
         <span class="good-tag">PDF 전자책</span>
         <strong class="good-title">AI 3개로 하루 2시간 버는 1인 자동화 파이프라인 PDF</strong>
         <span class="good-desc">기획부터 발행·측정까지 AI 3개로 잇는 실전 파이프라인과 30일 실행 캘린더를 담은 전자책이에요.</span>
-        <span class="good-foot"><span class="good-price">$19</span><span class="good-go">Gumroad에서 보기 →</span></span>
+        <span class="good-foot"><span class="good-price">$12.99</span><span class="good-go">Gumroad에서 보기 →</span></span>
       </a>
 
       <p class="goods-note">가격·결제·다운로드는 Gumroad에서 이루어지며, 사주 결과와는 별개의 상품이에요.</p>
@@ -777,5 +781,6 @@ footer a{color:var(--gold)}
   })();
 })();
 </script>
+<script src="./patch-result-card.js"></script>
 </body>
 </html>
