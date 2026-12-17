@@ -176,6 +176,20 @@ details p{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
 .paidband{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:16px 0 10px;padding:11px 13px;border-radius:12px;background:var(--card2);border:1px dashed rgba(155,120,56,.5);font-size:12px;line-height:1.55;color:var(--ink2)}
 .paidband b{color:var(--ink)}
 @media (prefers-color-scheme: dark){ .paidband{border-color:rgba(217,178,95,.45)} }
+
+/* 무료 결과 직후 중립 안내 CTA */
+.bridge{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin:18px 0 14px}
+.bridge-q{font-size:15.5px;font-weight:800;line-height:1.45;color:var(--ink);margin:0 0 5px;word-break:keep-all}
+.bridge-d{font-size:13px;line-height:1.65;color:var(--ink2);margin:0 0 12px;word-break:keep-all}
+.bridge-btn{display:block;width:100%;min-height:46px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);font-family:inherit;font-size:14px;font-weight:800;letter-spacing:.01em;cursor:pointer}
+.bridge-btn:active{transform:translateY(1px)}
+.bridge-note{font-size:11.5px;line-height:1.6;color:var(--muted);margin:10px 0 0}
+
+/* 나머지 자료 접기 */
+.morebox{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:2px 13px;margin:6px 0 10px;box-shadow:var(--shadow)}
+.morebox>summary{padding:13px 0;font-size:13px;color:var(--ink2)}
+.morebox[open]>summary{padding-bottom:11px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.morebox .good{box-shadow:none;background:var(--card2)}
 footer{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:22px}
 footer a{color:var(--gold-ink)}
 .hidden{display:none !important}
@@ -264,6 +278,14 @@ footer a{color:var(--gold-ink)}
       <a class="pri" href="#" id="saveCardBtn">결과 카드 저장</a>
     </div>
 
+    <!-- 무료 결과 직후 중립 안내 CTA 1개 — 효과·처방 표현 없이 참고 자료로만 안내 -->
+    <section class="bridge" id="resultBridge" aria-labelledby="bridgeQ">
+      <p class="bridge-q" id="bridgeQ">오늘의 무료 결과를 확인하셨나요?</p>
+      <p class="bridge-d">오행에 관한 추가 설명과 참고 자료를 살펴보세요.</p>
+      <button type="button" class="bridge-btn" id="bridgeBtn">참고 자료 보기</button>
+      <p class="bridge-note">무료 계산 결과는 위에서 끝까지 볼 수 있어요. 아래는 결과와 별개로 만든 참고 PDF예요.</p>
+    </section>
+
     <!-- 함께 보면 좋은 AGKUN 디지털 굿즈 (결과 아래, 사주 계산은 계속 무료) -->
     <section class="goods" id="goods" aria-labelledby="goodsTitle">
       <div class="goods-head">
@@ -271,50 +293,53 @@ footer a{color:var(--gold-ink)}
         <p class="goods-free">여기까지 나온 사주·일진 결과는 <b>전부 무료 계산</b>이에요. 생일만 넣으면 이 화면에서 끝까지 볼 수 있고, 결제와는 상관없어요.</p>
       </div>
 
-      <p class="goods-sub">2027 신년운세 — 내 사주로 받는 맞춤 리포트</p>
+      <div class="paidband"><span class="good-tag solid">유료 자료</span><span>아래 카드는 무료 결과를 대신 해석해 주는 상품이 아니라, <b>원국·오행·십성을 직접 읽는 법</b>을 정리한 <b>별도의 PDF</b>예요. 사기 전에 상품 페이지에서 목차와 본문 일부를 먼저 볼 수 있어요.</span></div>
 
-      <a class="good pick" href="https://kddocean.gumroad.com/l/2027-saju-report?utm_source=sajuweb&amp;utm_medium=card&amp;utm_campaign=dec_firstsale&amp;utm_content=saju2027" target="_blank" rel="noopener noreferrer">
-        <span class="good-tag solid">2027 신년운세 · 맞춤 PDF</span>
+      <p class="goods-sub">가격이 낮은 자료부터 놓았어요. 필요한 것만 보셔도 돼요.</p>
+
+      <a class="good" data-card-id="saju2027-report" data-price="4.99" data-pos="1" href="https://kddocean.gumroad.com/l/2027-saju-report?utm_source=sajuweb&amp;utm_medium=card&amp;utm_campaign=dec_firstsale&amp;utm_content=saju2027" target="_blank" rel="noopener noreferrer">
+        <span class="good-tag">2027 신년운세 · 맞춤 PDF</span>
         <strong class="good-title">내 생년월일로 받는 2027 맞춤 신년운세 PDF</strong>
         <span class="good-desc">생년월일시로 원국을 세우고 2027 정미년 세운, 1~12월 월별 흐름, 2027 달력까지 정리해 드려요. 10쪽·15쪽·17쪽 세 가지 구성, 작업 1일.</span>
         <span class="good-sample">샘플: 표본 리포트 3장 미리보기 (상품 페이지)</span>
         <span class="good-foot"><span class="good-price">$4.99~</span><span class="good-go">2027 리포트 받기 →</span></span>
       </a>
 
-      <div class="paidband"><span class="good-tag solid">유료 자료</span><span>아래 카드는 무료 결과를 대신 해석해 주는 상품이 아니라, <b>원국·오행·십성을 직접 읽는 법</b>을 정리한 <b>별도의 PDF</b>예요. 사기 전에 상품 페이지에서 목차와 본문 일부를 먼저 볼 수 있어요.</span></div>
-
-      <p class="goods-sub">사주가 처음이라면 — 35쪽 입문서</p>
-
-      <a class="good pick" href="https://kddocean.gumroad.com/l/saju-practical-guide-ko?utm_source=sajuweb&amp;utm_medium=card&amp;utm_campaign=dec_firstsale&amp;utm_content=ebook_ko" target="_blank" rel="noopener noreferrer">
-        <span class="good-tag solid">한글판 · 35쪽 PDF</span>
+      <a class="good pick" data-card-id="ebook-ko" data-price="9.99" data-pos="2" href="https://kddocean.gumroad.com/l/saju-practical-guide-ko?utm_source=sajuweb&amp;utm_medium=card&amp;utm_campaign=dec_firstsale&amp;utm_content=ebook_ko" target="_blank" rel="noopener noreferrer">
+        <span class="good-tag solid">추천</span>
+        <span class="good-tag">한글판 · 35쪽 PDF</span>
         <strong class="good-title">사주팔자 실전 입문서</strong>
         <span class="good-desc">천간·지지·오행부터 일간·십성·대운·일진까지, 방금 본 원국을 스스로 읽는 순서를 도표와 가상 사례 3건으로 따라가는 35쪽 PDF예요.</span>
         <span class="good-sample">샘플: 목차·본문 미리보기 이미지 2장 (상품 페이지)</span>
         <span class="good-foot"><span class="good-price">$9.99</span><span class="good-go">Gumroad에서 보기 →</span></span>
       </a>
 
-      <a class="good" href="https://kddocean.gumroad.com/l/2027-minimal-calendar-wallpapers?utm_source=sajuweb&amp;utm_medium=card&amp;utm_campaign=dec_firstsale&amp;utm_content=calendar" target="_blank" rel="noopener noreferrer">
-        <span class="good-tag">2027 달력 · 배경화면</span>
-        <strong class="good-title">2027 미니멀 달력 + 배경화면 팩</strong>
-        <span class="good-desc">여백 넉넉한 인쇄용 달력(A4·US Letter PDF, 표지 + 연간 한눈에 보기 + 1~12월)과 폰·데스크톱 배경화면 8장을 한 묶음에 담았어요.</span>
-        <span class="good-foot"><span class="good-price">$4.99</span><span class="good-go">Gumroad에서 보기 →</span></span>
-      </a>
-
-      <a class="good" href="https://kddocean.gumroad.com/l/ai-3-tool-solo-creator-pipeline-ko?utm_source=sajuweb&amp;utm_medium=card&amp;utm_campaign=dec_firstsale&amp;utm_content=ai_3tool" target="_blank" rel="noopener noreferrer">
+      <a class="good" data-card-id="ai-3tool" data-price="12.99" data-pos="3" href="https://kddocean.gumroad.com/l/ai-3-tool-solo-creator-pipeline-ko?utm_source=sajuweb&amp;utm_medium=card&amp;utm_campaign=dec_firstsale&amp;utm_content=ai_3tool" target="_blank" rel="noopener noreferrer">
         <span class="good-tag">전자책 · PDF</span>
         <strong class="good-title">AI 3개로 하루 2시간 버는 1인 자동화 파이프라인 PDF</strong>
         <span class="good-desc">기획부터 발행·측정까지 AI 3개로 잇는 실전 파이프라인과 30일 실행 캘린더를 담은 전자책이에요.</span>
         <span class="good-foot"><span class="good-price">$12.99</span><span class="good-go">Gumroad에서 보기 →</span></span>
       </a>
 
-      <p class="goods-sub">English edition — 같은 내용의 영문판</p>
+      <details class="morebox" id="moreBox">
+        <summary>나머지 자료 2개 더 보기</summary>
 
-      <a class="good" href="https://kddocean.gumroad.com/l/saju-practical-guide-en?utm_source=sajuweb&amp;utm_medium=card&amp;utm_campaign=dec_firstsale&amp;utm_content=ebook_en" target="_blank" rel="noopener noreferrer">
-        <span class="good-tag">English · 34-page PDF</span>
-        <strong class="good-title">Korean Saju Practical Guide</strong>
-        <span class="good-desc">English edition — Five Elements, Day Master, Ten Gods, Luck Pillars and today's energy, in 34 illustrated pages.</span>
-        <span class="good-foot"><span class="good-price">$9.99</span><span class="good-go">Gumroad에서 보기 →</span></span>
-      </a>
+        <p class="goods-sub">2027 달력 · 배경화면</p>
+        <a class="good" data-card-id="calendar-2027" data-price="4.99" data-pos="4" href="https://kddocean.gumroad.com/l/2027-minimal-calendar-wallpapers?utm_source=sajuweb&amp;utm_medium=card&amp;utm_campaign=dec_firstsale&amp;utm_content=calendar" target="_blank" rel="noopener noreferrer">
+          <span class="good-tag">2027 달력 · 배경화면</span>
+          <strong class="good-title">2027 미니멀 달력 + 배경화면 팩</strong>
+          <span class="good-desc">여백 넉넉한 인쇄용 달력(A4·US Letter PDF, 표지 + 연간 한눈에 보기 + 1~12월)과 폰·데스크톱 배경화면 8장을 한 묶음에 담았어요.</span>
+          <span class="good-foot"><span class="good-price">$4.99</span><span class="good-go">Gumroad에서 보기 →</span></span>
+        </a>
+
+        <p class="goods-sub">English edition — 같은 내용의 영문판</p>
+        <a class="good" data-card-id="ebook-en" data-price="9.99" data-pos="5" href="https://kddocean.gumroad.com/l/saju-practical-guide-en?utm_source=sajuweb&amp;utm_medium=card&amp;utm_campaign=dec_firstsale&amp;utm_content=ebook_en" target="_blank" rel="noopener noreferrer">
+          <span class="good-tag">English · 34-page PDF</span>
+          <strong class="good-title">Korean Saju Practical Guide</strong>
+          <span class="good-desc">English edition — Five Elements, Day Master, Ten Gods, Luck Pillars and today's energy, in 34 illustrated pages.</span>
+          <span class="good-foot"><span class="good-price">$9.99</span><span class="good-go">Gumroad에서 보기 →</span></span>
+        </a>
+      </details>
 
       <p class="goods-note">가격·결제·다운로드는 Gumroad에서 이루어지고, 결제는 달러(USD)로 진행됩니다. 사주 계산과 결과는 구매와 상관없이 무료예요.</p>
     </section>
@@ -589,12 +614,58 @@ footer a{color:var(--gold-ink)}
 </script>
 
 <script>
+/* ==========================================================================
+   퍼널 계측 (사이트 내부 이벤트 6종)
+   - 이벤트: saju_calculate_start · saju_result_view · saju_cta_click ·
+            saju_card_impression · saju_outbound_gumroad · saju_more_toggle
+   - 생년월일시는 파라미터로도 저장·전송하지 않는다(화면 안내 그대로).
+   - GA4: gtag가 있으면 gtag('event')로, 없으면 dataLayer 큐에만 쌓는다.
+     → GA4 속성(측정 ID)을 넣기 전까지는 이 브라우저의 로컬 집계만 남는다.
+   - 로컬 집계 키: localStorage 'agkun-saju-funnel-v1' (건수·처음·마지막 시각)
+   - 미측정(연동 안 함): Gumroad 상품 상세 조회, 결제 완료(구매). 위쪽 6종은
+     사이트 안에서 일어난 일만 세므로 '클릭'까지이고 '구매'는 별개다.
+   ========================================================================== */
+window.SJTrack = (function () {
+  var KEY = 'agkun-saju-funnel-v1';
+  function nowIso() { return new Date().toISOString(); }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      var o = raw ? JSON.parse(raw) : null;
+      if (o && typeof o === 'object' && o.counts) return o;
+    } catch (e) {}
+    return { v: 1, counts: {}, first: null, last: null };
+  }
+  function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function send(name, params) {
+    if (!name) return;
+    var p = {};
+    if (params) { for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k]; } }
+    var o = load();
+    o.counts[name] = (o.counts[name] || 0) + 1;
+    if (!o.first) o.first = nowIso();
+    o.last = nowIso();
+    save(o);
+    try {
+      window.dataLayer = window.dataLayer || [];
+      if (typeof window.gtag === 'function') { window.gtag('event', name, p); }
+      else { p.event = name; window.dataLayer.push(p); }
+    } catch (e) {}
+  }
+  function read() { return load(); }
+  return { send: send, read: read, key: KEY };
+})();
+</script>
+
+<script>
 (function () {
   'use strict';
   var S = window.SJ;
   var EL_COLOR = { wood: 'var(--wood)', fire: 'var(--fire)', earth: 'var(--earth)', metal: 'var(--metal)', water: 'var(--water)' };
   var EL_NAME = { wood: '목 木', fire: '화 火', earth: '토 土', metal: '금 金', water: '수 水' };
   var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function TR(name, params) { if (window.SJTrack) { window.SJTrack.send(name, params); } }
 
   /* ── 일간 10종 성향 (한 줄 + 키워드) ── */
   var DAY_MASTER = {
@@ -944,7 +1015,7 @@ footer a{color:var(--gold-ink)}
   }
 
   /* ── 계산 실행 ── */
-  function run() {
+  function run(auto) {
     clearErr();
     var yRaw = $('by').value.trim(), mRaw = $('bm').value.trim(), dRaw = $('bd').value.trim();
     var by = parseInt(yRaw, 10), bm = parseInt(mRaw, 10), bd = parseInt(dRaw, 10);
@@ -985,6 +1056,7 @@ footer a{color:var(--gold-ink)}
 
     var p = S.sajuOf(by, bm, bd, hasHour ? bh : null, hasHour ? bmin : 0);
     if (!hasHour) { p.hasHour = false; }
+    if (!auto) { TR('saju_calculate_start'); }
     var counts = S.elementCount(p);
 
     state.birth = { y: by, m: bm, d: bd, h: hasHour ? bh : null, min: hasHour ? bmin : 0 };
@@ -1000,6 +1072,7 @@ footer a{color:var(--gold-ink)}
     $('result').classList.remove('hidden');
     $('savedBadge').textContent = '저장됨';
     $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    TR('saju_result_view', { source: auto ? 'restore' : 'form' });
   }
 
   function summaryText() {
@@ -1112,11 +1185,77 @@ footer a{color:var(--gold-ink)}
       $('by').value = b.y; $('bm').value = b.m; $('bd').value = b.d;
       if (b.h !== null && b.h !== undefined) { $('bh').value = b.h; $('bmin').value = b.min; }
       $('savedBadge').textContent = '저장된 생일';
-      if (b.y) { $('by').value = b.y; $('bm').value = b.m; $('bd').value = b.d; run(); }
+      if (b.y) { $('by').value = b.y; $('bm').value = b.m; $('bd').value = b.d; run(true); }
     } catch (e) {}
   })();
 })();
 </script>
 <script src="./patch-result-card.js"></script>
+<script>
+/* 퍼널 계측 연결: CTA·카드 노출·Gumroad 클릭·더 보기 */
+(function () {
+  'use strict';
+  function TR(name, params) { if (window.SJTrack) { window.SJTrack.send(name, params); } }
+  function ready(fn) {
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', fn); }
+    else { fn(); }
+  }
+  function cardParams(a) {
+    return {
+      card_id: a.getAttribute('data-card-id') || '',
+      price: a.getAttribute('data-price') || '',
+      position: a.getAttribute('data-pos') || ''
+    };
+  }
+
+  ready(function () {
+    /* 결과 직후 CTA → 유료 자료 섹션으로 이동 1개 */
+    var bridgeBtn = document.getElementById('bridgeBtn');
+    if (bridgeBtn) {
+      bridgeBtn.addEventListener('click', function () {
+        TR('saju_cta_click', { target: 'goods' });
+        var t = document.getElementById('goods');
+        if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    }
+
+    /* 상품 카드가 화면에 들어옴(카드당 페이지 로드 시 1회) */
+    var cards = Array.prototype.slice.call(document.querySelectorAll('a.good[data-card-id]'));
+    if (cards.length && 'IntersectionObserver' in window) {
+      var seen = {};
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) { return; }
+          var a = en.target;
+          var id = a.getAttribute('data-card-id');
+          if (!id || seen[id]) { return; }
+          seen[id] = 1;
+          TR('saju_card_impression', cardParams(a));
+          io.unobserve(a);
+        });
+      }, { threshold: 0.6 });
+      cards.forEach(function (a) { io.observe(a); });
+    }
+
+    /* Gumroad으로 나가는 클릭(카드 클릭 = 이탈 지점) */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a.good[data-card-id]') : null;
+      if (!a || !a.href || a.href.indexOf('gumroad.com') < 0) { return; }
+      var p = cardParams(a);
+      var m = a.href.match(/[?&]utm_content=([^&]+)/);
+      p.utm_content = m ? decodeURIComponent(m[1]) : '';
+      TR('saju_outbound_gumroad', p);
+    });
+
+    /* 나머지 자료 더 보기 접기/펼치기 */
+    var moreBox = document.getElementById('moreBox');
+    if (moreBox) {
+      moreBox.addEventListener('toggle', function () {
+        TR('saju_more_toggle', { open: moreBox.open ? 'true' : 'false' });
+      });
+    }
+  });
+})();
+</script>
 </body>
 </html>
