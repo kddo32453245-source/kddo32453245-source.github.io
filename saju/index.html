@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) — 방문자 통계용 익명 분석 (GA4: AGKUN Saju Web) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QCHPNYB4LP"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-QCHPNYB4LP');
+</script>
 <title>오늘의 사주 · 일진 운세 계산기 | 무료 만세력</title>
 <meta name="description" content="생년월일시로 사주 원국(연·월·일·시)과 오행 분포를 계산하고, 오늘의 일진 운세·행운 색·숫자·방향까지 무료로 봅니다. 가입 없이 3초, 모바일 최적화.">
 <meta name="keywords" content="사주, 만세력, 일진, 오늘의 운세, 무료 사주, 사주 계산기, 오행, 십신">
@@ -364,6 +372,7 @@ footer a{color:var(--gold-ink)}
   <footer>
     <p><b>참고용 안내</b> — 이 서비스는 전통 만세력의 계산 규칙(절기·60갑자)으로 원국을 만들고, 해석 문장은 규칙에 따라 자동 생성한 참고용 콘텐츠입니다. 의료·법률·투자 같은 중요한 결정의 근거로 쓰지 마세요.</p>
     <p>입력한 생년월일시는 서버로 보내지 않고 이 브라우저에만 저장됩니다. 저장된 정보는 아래에서 지울 수 있어요.</p>
+    <p>방문자 통계를 위해 익명 분석(Google Analytics)을 사용하며, 생년월일시는 전송하지 않습니다.</p>
     <p style="margin-top:10px"><a href="#" id="clearBtn">저장된 생일 지우기</a> · 운영 AGKUN</p>
   </footer>
   <div class="toast" id="toast"></div>
@@ -620,7 +629,7 @@ footer a{color:var(--gold-ink)}
             saju_card_impression · saju_outbound_gumroad · saju_more_toggle
    - 생년월일시는 파라미터로도 저장·전송하지 않는다(화면 안내 그대로).
    - GA4: gtag가 있으면 gtag('event')로, 없으면 dataLayer 큐에만 쌓는다.
-     → GA4 속성(측정 ID)을 넣기 전까지는 이 브라우저의 로컬 집계만 남는다.
+     → GA4 속성 'AGKUN Saju Web' 측정 ID G-QCHPNYB4LP 연결됨(2026-12-18).
    - 로컬 집계 키: localStorage 'agkun-saju-funnel-v1' (건수·처음·마지막 시각)
    - 미측정(연동 안 함): Gumroad 상품 상세 조회, 결제 완료(구매). 위쪽 6종은
      사이트 안에서 일어난 일만 세므로 '클릭'까지이고 '구매'는 별개다.
