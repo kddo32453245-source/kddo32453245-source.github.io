@@ -353,6 +353,30 @@ footer a{color:var(--gold-ink)}
     </section>
   </section>
 
+  <!-- 카드 순서 대조 실험(A/B): 카드는 그대로 두고 순서만 바꾼다 · control | ebook_first -->
+  <script>
+  (function () {
+    'use strict';
+    var KEY = 'agkun-saju-ab-v1';
+    var g = null;
+    try { g = localStorage.getItem(KEY); } catch (e) {}
+    if (g !== 'control' && g !== 'ebook_first') {
+      g = (Math.random() < 0.5) ? 'control' : 'ebook_first';
+      try { localStorage.setItem(KEY, g); } catch (e) {}
+    }
+    window.SJ_AB = g;
+    try { document.documentElement.setAttribute('data-ab', g); } catch (e) {}
+    if (g !== 'ebook_first') { return; }
+    var goods = document.getElementById('goods');
+    if (!goods) { return; }
+    var ebook = goods.querySelector('a.good[data-card-id="ebook-ko"]');
+    var first = goods.querySelector('a.good[data-card-id]');
+    if (ebook && first && ebook !== first) { goods.insertBefore(ebook, first); }
+    var sub = goods.querySelector('.goods-sub');
+    if (sub) { sub.textContent = '지금은 대표 추천 자료(전자책)를 먼저 놓았어요. 나머지는 아래에 있어요.'; }
+  })();
+  </script>
+
   <!-- 광고 자리: 애드센스 승인 후 아래 div 안에 스크립트를 넣으면 됩니다 -->
   <div class="slot" id="ad-slot">
     <b>광고 영역</b>
@@ -650,6 +674,8 @@ window.SJTrack = (function () {
     if (!name) return;
     var p = {};
     if (params) { for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k]; } }
+    /* 카드 순서 대조 실험 태그 (control | ebook_first) — 모든 퍼널 이벤트에 자동 첨부 */
+    if (window.SJ_AB && (p.ab_group === undefined || p.ab_group === null)) { p.ab_group = window.SJ_AB; }
     var o = load();
     o.counts[name] = (o.counts[name] || 0) + 1;
     if (!o.first) o.first = nowIso();
@@ -1204,20 +1230,35 @@ window.SJTrack = (function () {
 /* 퍼널 계측 연결: CTA·카드 노출·Gumroad 클릭·더 보기 */
 (function () {
   'use strict';
-  function TR(name, params) { if (window.SJTrack) { window.SJTrack.send(name, params); } }
+  var AB = (window.SJ_AB === 'ebook_first') ? 'ebook_first' : 'control';
+  function TR(name, params) {
+    if (!window.SJTrack) { return; }
+    var p = { ab_group: AB };
+    if (params) {
+      for (var k in params) {
+        if (Object.prototype.hasOwnProperty.call(params, k)) { p[k] = params[k]; }
+      }
+    }
+    window.SJTrack.send(name, p);
+  }
   function ready(fn) {
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', fn); }
     else { fn(); }
   }
   function cardParams(a) {
+    var list = Array.prototype.slice.call(document.querySelectorAll('a.good[data-card-id]'));
     return {
       card_id: a.getAttribute('data-card-id') || '',
       price: a.getAttribute('data-price') || '',
-      position: a.getAttribute('data-pos') || ''
+      position: a.getAttribute('data-pos') || '',
+      view_order: String(list.indexOf(a) + 1)
     };
   }
 
   ready(function () {
+    /* 대조 실험 배정 기록 (방문자당 1회 고정: control | ebook_first) */
+    TR('saju_ab_assign', { group: AB });
+
     /* 결과 직후 CTA → 유료 자료 섹션으로 이동 1개 */
     var bridgeBtn = document.getElementById('bridgeBtn');
     if (bridgeBtn) {
