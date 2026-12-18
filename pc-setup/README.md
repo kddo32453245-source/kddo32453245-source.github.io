@@ -8,6 +8,7 @@
 | **PC 1** | AGKUN 24시간 유튜브 라이브 송출기 | `pc1-live/` | `irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/pc-setup/pc1-live/setup-live.ps1 -UseBasicParsing \| iex` |
 | **PC 2** | 클로드 코드 + 영상 렌더링 서버 (+ agkun-hub 자동 작업 워커) | `pc2-dev/` | `irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/pc-setup/pc2-dev/setup-dev.ps1 -UseBasicParsing \| iex` |
 | **PC 2** | Lowpoly Town 24시간 유튜브 라이브 송출기 (`C:\Users\Win\Lowpoly-Live`, agkun-hub 워커와 분리) | `pc2-lowpoly-live/` | `irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/pc-setup/pc2-lowpoly-live/setup-lowpoly-live.ps1 -UseBasicParsing \| iex` |
+| **PC 2** | 밤사이 지표 자동 수집기 (매일 23:30 KST → `agkun-hub/metrics/`, 공개 페이지만) | `pc2-metrics/` | `irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/pc-setup/pc2-metrics/setup-metrics-task.ps1 -UseBasicParsing \| iex` |
 
 ## 구성
 
@@ -38,6 +39,11 @@ pc-setup/
     assets/lowpoly-town-24h-loop-720p30.mp4  Vol.1+Vol.2+Vol.3(재싱크) 720p30 루프 합본 26:27(68.8MB, 자체 오디오)
     qc/sheet-loop-720p30.jpg  루프 합본 검수 시트 (9컷)
     README.md               3단계 가이드 · PC 2 agkun-hub 워커와 공존 규칙
+  pc2-metrics/
+    setup-metrics-task.ps1  PC 2 지표 수집 예약 작업 등록 (AGKUN-Metrics-Collector — 매일 23:30 KST · -RunNow/-Uninstall)
+    run-metrics-collector.ps1 1회 실행기 (git pull --rebase → collect-metrics.py → git add metrics/ → commit → push · 하드 타임아웃)
+    collect-metrics.py      공개 페이지 수집 (YouTube 2채널·Gumroad·GitHub Pages 2개·티스토리 RSS) → metrics/daily/YYYY-MM-DD.json · latest.json
+    README.md               1줄 설치 · 수집 항목 · JSON 형식 · 안전 규칙
   jobs/ (저장소 루트)        자동 작업 큐(pending → running → done) — jobs/README.md 참고
 ```
 
@@ -50,6 +56,7 @@ pc-setup/
 - PC 1 설치 주소: `https://kddo32453245-source.github.io/pc-setup/pc1-live/`
 - PC 2 설치 주소: `https://kddo32453245-source.github.io/pc-setup/pc2-dev/`
 - PC 2 Lowpoly 라이브 설치 주소: `https://kddo32453245-source.github.io/pc-setup/pc2-lowpoly-live/`
+- PC 2 밤사이 지표 수집기 설치 주소: `https://kddo32453245-source.github.io/pc-setup/pc2-metrics/`
 
 ## 바뀐 설정은 이렇게 반영된다
 
@@ -58,3 +65,4 @@ pc-setup/
 | PC 1 라이브 영상·음악·재연결 주기 | `pc-setup/pc1-live/playlist.txt` (+ 새 자산은 `pc1-live/assets/`) → 커밋·푸시 → 공개 미러에도 복사 | PC 1 의 3분 동기화 작업이 확인 → 자산 내려받고 방송 중이면 FFmpeg 재시작(3초 뒤 자동 재연결) |
 | PC 2 렌더 작업 | `agkun-hub/jobs/pending/<id>.json` + `jobs/assets/<asset_id>/plan.json`(+자산) → 커밋·푸시 | PC 2 의 `AGKUN-Hub-Worker` 가 3분 안에 검증·실행 → 결과를 `jobs/done/` 에 푸시 |
 | PC 2 Lowpoly 라이브 영상·설정 | `pc-setup/pc2-lowpoly-live/playlist.txt` (+ 새 자산은 `pc2-lowpoly-live/assets/`) → 커밋·푸시 → 공개 미러에도 복사 | PC 2 의 `Lowpoly-Live-ConfigSync` 가 3분 안에 확인 → 자산 내려받고, Lowpoly 송출 중이면 해당 FFmpeg 만 재시작(agkun-hub 렌더는 안 건드림) |
+| PC 2 밤사이 지표 수집 | `pc-setup/pc2-metrics/` (코드·수집 항목은 `pc2-metrics/README.md`) → 커밋·푸시 → 공개 미러에도 복사 | PC 2 의 `AGKUN-Metrics-Collector` 가 매일 23:30 KST 에 수집 → `metrics/daily/YYYY-MM-DD.json` · `metrics/latest.json` 을 자동 커밋·푸시 |
