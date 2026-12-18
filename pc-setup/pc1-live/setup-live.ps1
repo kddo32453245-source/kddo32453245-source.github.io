@@ -169,7 +169,7 @@ foreach ($d in @($InstallDir, (Join-Path $InstallDir 'logs'), (Join-Path $Instal
 }
 $LocalSource = $null
 try { if ($PSScriptRoot -and (Test-Path (Join-Path $PSScriptRoot 'start-24h-stream.bat'))) { $LocalSource = $PSScriptRoot } } catch { }
-$files = @('start-24h-stream.bat', 'stop-live.bat', 'sync-live-config.ps1', 'playlist.txt', 'assets/v5-lofi-studio-loop-1080p.mp4', 'assets/agkun-lofi-ballad-playlist-1h.m4a')
+$files = @('start-24h-stream.bat', 'stop-live.bat', 'sync-live-config.ps1', 'playlist.txt', 'start-24h-stream-simulcast.bat', 'setup-simulcast.ps1', 'README-simulcast.md', 'assets/v5-lofi-studio-loop-1080p.mp4', 'assets/agkun-lofi-ballad-playlist-1h.m4a')
 $assetFailed = $false
 foreach ($f in $files) {
     try { Get-AssetFile -RelPath $f -DestRoot $InstallDir -BaseUrl $BaseUrl -LocalDir $LocalSource }

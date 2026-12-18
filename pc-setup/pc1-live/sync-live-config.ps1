@@ -109,7 +109,7 @@ function Invoke-SyncPass {
     [IO.File]::WriteAllText((Join-Path $InstallDir 'playlist.txt'), $text, $utf8NoBom)
 
     # 3) 방송 중이고 값이 바뀌었으면 FFmpeg 재시작 (bat 이 3초 뒤 새 설정으로 다시 연결)
-    $restartKeys = @('video', 'audio', 'max_seconds', 'fps', 'video_bitrate', 'audio_bitrate')
+    $restartKeys = @('video', 'audio', 'max_seconds', 'fps', 'video_bitrate', 'audio_bitrate', 'simulcast_targets', 'simulcast_recovery', 'chzzk_url', 'twitch_url')
     $changed = $false
     foreach ($k in $restartKeys) { if ([string]$old[$k] -ne [string]$new[$k]) { $changed = $true } }
     if ($changed) {

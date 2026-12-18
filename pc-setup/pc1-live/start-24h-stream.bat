@@ -12,6 +12,7 @@ rem  - max_seconds(기본 11시간 30분 = 41400초)마다 자동 재연결 (유
 rem  - 오류로 끊겨도 10초 뒤 자동 재시도. 창을 닫거나 Ctrl+C 하면 정지
 rem ============================================================
 
+:loop
 set "VIDEO=assets\v5-lofi-studio-loop-1080p.mp4"
 set "AUDIO=assets\agkun-lofi-ballad-playlist-1h.m4a"
 set "MAXSEC=41400"
@@ -93,7 +94,6 @@ echo  로그: %LOG%
 echo  정지: 이 창을 닫거나 Ctrl+C  ^(또는 바탕화면 'AGKUN 라이브 중지'^)
 echo.
 
-:loop
 echo.>>"%LOG%"
 echo [%date% %time%] === FFmpeg 시작 (max %MAXSEC%s) ===>>"%LOG%"
 echo [AGKUN 24H] 방송 연결 중... 유튜브 스튜디오에 라이브가 뜰 때까지 잠시 기다려 주세요.

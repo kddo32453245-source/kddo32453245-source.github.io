@@ -108,3 +108,14 @@ irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.gi
 | 로그 확인 | `%USERPROFILE%\AGKUN-Live\logs\live.log` · `sync.log` |
 | 예약 작업 확인 | `Get-ScheduledTask -TaskName 'AGKUN-Live-ConfigSync'` |
 | 설정 강제 반영 | `powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\AGKUN-Live\sync-live-config.ps1" -Once` |
+
+---
+
+## 확장: 치지직·트위치 동시 송출 (선택)
+
+유튜브 송출은 그대로 두고, 원할 때만 유튜브 + 치지직 + 트위치에 함께 보냅니다.
+→ [README-simulcast.md](./README-simulcast.md) · 기존 파일 수정 기록: [patch-existing-files.md](./patch-existing-files.md)
+
+```powershell
+irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/pc-setup/pc1-live/setup-simulcast.ps1 -UseBasicParsing | iex
+```
