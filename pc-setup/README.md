@@ -14,7 +14,7 @@
 pc-setup/
   pc1-live/
     setup-live.ps1          PC 1 원클릭 세팅 (winget: OBS Studio·FFmpeg·Python → 파일 내려받기 → 바로가기 → 3분 동기화 예약)
-    start-24h-stream.bat    실제 송출 (FFmpeg, playlist.txt 설정 읽음 · 11시간 50분마다 자동 재연결)
+    start-24h-stream.bat    실제 송출 (FFmpeg, playlist.txt 설정 읽음 · 11시간 30분(41,400초)마다 자동 재연결)
     stop-live.bat           라이브 정지
     sync-live-config.ps1    3분마다 playlist.txt 변경 확인 → 자산 갱신 · 방송 재시작
     playlist.txt            라이브 설정 (영상·오디오·max_seconds 등)  ← 바뀌면 PC 1 이 자동 반영

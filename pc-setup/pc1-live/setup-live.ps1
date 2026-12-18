@@ -272,5 +272,5 @@ Write-Host '   1) 바탕화면 "AGKUN 24H 라이브 시작" 더블클릭'
 Write-Host '   2) YouTube Studio > 라이브 > 스트림 키 (stream_key.txt 에 저장됩니다)'
 Write-Host '   3) "방송 연결 중..." 이 뜨고 YouTube Studio 에 라이브가 보이면 끝!'
 Write-Host '      정지는 "AGKUN 라이브 중지" 더블클릭'
-Write-Host '  * 11시간 50분마다 자동 재연결 / playlist.txt 변경은 3분 안에 반영'
+Write-Host '  * 11시간 30분(41,400초)마다 자동 재연결 / playlist.txt 변경은 3분 안에 반영'
 Write-Host '============================================================' -ForegroundColor DarkCyan
