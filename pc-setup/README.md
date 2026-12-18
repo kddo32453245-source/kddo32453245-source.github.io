@@ -1,0 +1,48 @@
+# PC 세팅팩 — 임대 PC 2대 (2026-12-18)
+
+솔인챈트용으로 빌린 **Windows 임대 PC 2대**(리모트 원격접속)를 바로 쓸 수 있게 만든 원클릭 세팅팩.
+`agkun-hub`(비공개 원본)과 공개 배포 미러(`kddo32453245-source.github.io/pc-setup/`)에 같은 내용이 올라간다.
+
+| PC | 역할 | 폴더 | 한 줄 설치 (리모트 화면 PowerShell에 붙여넣기) |
+| --- | --- | --- | --- |
+| **PC 1** | AGKUN 24시간 유튜브 라이브 송출기 | `pc1-live/` | `irm https://kddo32453245-source.github.io/pc-setup/pc1-live/setup-live.ps1 -UseBasicParsing \| iex` |
+| **PC 2** | 클로드 코드 + 영상 렌더링 서버 (+ agkun-hub 자동 작업 워커) | `pc2-dev/` | `irm https://kddo32453245-source.github.io/pc-setup/pc2-dev/setup-dev.ps1 -UseBasicParsing \| iex` |
+
+## 구성
+
+```
+pc-setup/
+  pc1-live/
+    setup-live.ps1          PC 1 원클릭 세팅 (winget: OBS Studio·FFmpeg·Python → 파일 내려받기 → 바로가기 → 3분 동기화 예약)
+    start-24h-stream.bat    실제 송출 (FFmpeg, playlist.txt 설정 읽음 · 11시간 50분마다 자동 재연결)
+    stop-live.bat           라이브 정지
+    sync-live-config.ps1    3분마다 playlist.txt 변경 확인 → 자산 갱신 · 방송 재시작
+    playlist.txt            라이브 설정 (영상·오디오·max_seconds 등)  ← 바뀌면 PC 1 이 자동 반영
+    assets/
+      v5-lofi-studio-loop-1080p.mp4    16:9 1920×1080 · 30fps · 24.0초 완전 루프 · 무음 (실명·워터마크 0건)
+      agkun-lofi-ballad-playlist-1h.m4a AGKUN 1시간 플레이리스트 「새벽 귀갓길」 (60:08 · -14.3 LUFS)
+    qc/sheet-loop-16x9.jpg  루프 영상 검수 시트 (12컷)
+    README.md               3단계 초간단 가이드
+  pc2-dev/
+    setup-dev.ps1           PC 2 원클릭 세팅 (winget: Git·Node LTS·Python 3.12·FFmpeg·gh → claude-code → agkun-hub 복제 → pip → 워커 예약)
+    watch-agkun-hub.ps1     3분마다 git pull → jobs/pending/ 검증·처리(화이트리스트 렌더 2종만) → jobs/done/ → commit/push
+    fonts/                  렌더러용 폰트 (NotoSansKR-VF.ttf · InterBlack.ttf)
+    README.md               클로드 로그인 · /plugin 2줄 · 렌더러 실행법 · 워커
+  jobs/ (저장소 루트)        자동 작업 큐(pending → running → done) — jobs/README.md 참고
+```
+
+## 공개 미러
+
+`kddo32453245-source.github.io` 저장소의 `pc-setup/` 폴더에 이 폴더를 그대로 미러링한다.
+(임대 PC 는 GitHub 로그인 전이라 비공개 저장소에 못 들어가므로, 설치 스크립트·자산은 공개 미러에서 받는다.
+ 비밀값은 미러에 없다 — 스트림 키는 PC 1 로컬 `stream_key.txt` 에만 저장)
+
+- PC 1 설치 주소: `https://kddo32453245-source.github.io/pc-setup/pc1-live/`
+- PC 2 설치 주소: `https://kddo32453245-source.github.io/pc-setup/pc2-dev/`
+
+## 바뀐 설정은 이렇게 반영된다
+
+| 바꿀 것 | 어디를 고치나 | PC 에 반영되는 시점 |
+| --- | --- | --- |
+| PC 1 라이브 영상·음악·재연결 주기 | `pc-setup/pc1-live/playlist.txt` (+ 새 자산은 `pc1-live/assets/`) → 커밋·푸시 → 공개 미러에도 복사 | PC 1 의 3분 동기화 작업이 확인 → 자산 내려받고 방송 중이면 FFmpeg 재시작(3초 뒤 자동 재연결) |
+| PC 2 렌더 작업 | `agkun-hub/jobs/pending/<id>.json` + `jobs/assets/<asset_id>/plan.json`(+자산) → 커밋·푸시 | PC 2 의 `AGKUN-Hub-Worker` 가 3분 안에 검증·실행 → 결과를 `jobs/done/` 에 푸시 |
