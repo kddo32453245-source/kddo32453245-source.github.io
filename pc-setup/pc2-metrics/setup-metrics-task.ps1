@@ -178,7 +178,7 @@ if ($RunNow) {
 Write-Host ''
 Write-Host '============================================================' -ForegroundColor DarkCyan
 Write-Host ('  완료! ' + $TaskName + ' → 매일 ' + $Time + ' KST 자동 실행') -ForegroundColor White
-Write-Host '  · 지금 바로 1회 돌려보기:  Start-ScheduledTask -TaskName ''' + $TaskName + '''' -ForegroundColor Gray
-Write-Host '  · 최근 로그 보기:          Get-Content "' + $logFile + '" -Tail 20' -ForegroundColor Gray
+Write-Host ('  · 지금 바로 1회 돌려보기:  Start-ScheduledTask -TaskName ''' + $TaskName + '''') -ForegroundColor Gray
+Write-Host ('  · 최근 로그 보기:          Get-Content "' + $logFile + '" -Tail 20') -ForegroundColor Gray
 Write-Host '  · 결과 확인:               https://github.com/kddo32453245-source/agkun-hub/blob/main/metrics/latest.json' -ForegroundColor Gray
 Write-Host '============================================================' -ForegroundColor DarkCyan
