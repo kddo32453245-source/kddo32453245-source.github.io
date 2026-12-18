@@ -148,7 +148,7 @@ rem  :load_config  - 기본값 → playlist.txt 값으로 덮어쓰기 (매 재�
 rem ============================================================
 :load_config
 set "VIDEO=assets\v5-lofi-studio-loop-1080p.mp4"
-set "AUDIO=assets\agkun-lofi-ballad-playlist-1h.m4a"
+set "AUDIO=assets\agkun-all-tracks-loop.m4a"
 set "MAXSEC=41400"
 set "FPS=30"
 set "VBR=4500k"

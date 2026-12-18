@@ -14,7 +14,7 @@ rem ============================================================
 
 :loop
 set "VIDEO=assets\v5-lofi-studio-loop-1080p.mp4"
-set "AUDIO=assets\agkun-lofi-ballad-playlist-1h.m4a"
+set "AUDIO=assets\agkun-all-tracks-loop.m4a"
 set "MAXSEC=41400"
 set "FPS=30"
 set "VBR=4500k"

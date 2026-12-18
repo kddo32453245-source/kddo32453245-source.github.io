@@ -129,7 +129,7 @@ Write-Host '============================================================' -Foreg
 
 # ---- 1) 기존 송출팩 확인 ----------------------------------------------------
 Write-Step '1/4  기존 유튜브 송출팩 확인'
-$need = @('start-24h-stream.bat', 'playlist.txt', 'assets\v5-lofi-studio-loop-1080p.mp4', 'assets\agkun-lofi-ballad-playlist-1h.m4a')
+$need = @('start-24h-stream.bat', 'playlist.txt', 'assets\v5-lofi-studio-loop-1080p.mp4', 'assets\agkun-all-tracks-loop.m4a')
 $missing = @($need | Where-Object { -not (Test-Path (Join-Path $InstallDir $_)) })
 if ($missing.Count -gt 0) {
     Write-Host ('   기존 송출팩이 없습니다: ' + ($missing -join ', ')) -ForegroundColor Red

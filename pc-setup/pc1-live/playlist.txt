@@ -1,18 +1,20 @@
-# AGKUN 24시간 라이브 설정 — PC 1 (2026-12-18)
+# AGKUN 24시간 라이브 설정 — PC 1 (2026-12-19)
 # 이 파일이 바뀌면 PC 1의 3분 동기화(sync-live-config.ps1)가 자동으로 반영합니다.
 # 형식: 한 줄에 "키=값"  ·  '#'으로 시작하면 주석
 #
 # video / audio 가 상대경로이면 같은 주소(https://kddo32453245-source.github.io/pc-setup/pc1-live/)에서 내려받습니다.
 
-title=AGKUN 24시간 로파이 스튜디오 라이브
+title=AGKUN 24시간 전곡 순환 라이브
 
 # 16:9 가로 1080p V5 로파이 스튜디오 루프 (24.0초 완전 루프, 무음, 자막·실명·워터마크 0건)
 video=assets/v5-lofi-studio-loop-1080p.mp4
 
-# AGKUN 1시간 플레이리스트 「새벽 귀갓길」 (감성 인디·발라드 10곡 2회전 · 60:08 · -14.3 LUFS)
-# ⚠️ 공개 24시간 송출 전에는 23곡 이상 순환(시간대별 로파이/발라드)으로 교체하고
-#    음원 Content ID(유통사 Allowlist) 확인을 마친 뒤 공개할 것 — pc1-live/README.md '공개 전 필수 확인' 참고
-audio=assets/agkun-lofi-ballad-playlist-1h.m4a
+# AGKUN 정식 발매 전곡 순환 — Content ID 30분 테스트용 (2026-12-19)
+# 발매 37곡을 곡당 30초(마스터 하이라이트 30곡 + 공식 30초 프리뷰 7곡)씩, 2초 등파워 크로스페이드로 이어 붙인 17:16 루프.
+# -14.0 LUFS · AAC 160k 48kHz stereo · 21.4MB(21,377,035 bytes). 30분 테스트 안에 전곡이 한 바퀴 이상 돈다(끝→처음도 2초 크로스페이드).
+# ⚠️ 24시간 공개 송출 전에는 풀곡 23곡 이상 순환 플레이리스트로 교체하고 음원 Content ID(유통사 Allowlist) 확인을 마칠 것
+#    — pc1-live/README.md '공개 전 필수 확인' · 곡 순서·시각은 pc1-live/TRACKLIST.md 참고
+audio=assets/agkun-all-tracks-loop.m4a
 
 # 한 번 연결해서 송출하는 최대 길이(초). 41400 = 11시간 30분 → 유튜브 12시간 VOD 한도 전 30분 여유를 두고 자동 재연결
 max_seconds=41400

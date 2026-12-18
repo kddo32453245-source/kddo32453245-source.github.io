@@ -7,7 +7,7 @@
 ```powershell
 $files = @('start-24h-stream.bat', 'stop-live.bat', 'sync-live-config.ps1', 'playlist.txt',
            'start-24h-stream-simulcast.bat', 'README-simulcast.md',
-           'assets/v5-lofi-studio-loop-1080p.mp4', 'assets/agkun-lofi-ballad-playlist-1h.m4a')
+           'assets/v5-lofi-studio-loop-1080p.mp4', 'assets/agkun-all-tracks-loop.m4a')
 ```
 
 요약 출력(276행 아래)에 한 줄 추가(선택):
@@ -51,7 +51,7 @@ rem ============================================================
 ...
 :loop
 set "VIDEO=assets\v5-lofi-studio-loop-1080p.mp4"
-set "AUDIO=assets\agkun-lofi-ballad-playlist-1h.m4a"
+set "AUDIO=assets\agkun-all-tracks-loop.m4a"
 ...
 ```
 
