@@ -7,8 +7,10 @@
 리모트 화면에서 **시작 → PowerShell** 실행(가능하면 **관리자 권한**) → 아래 한 줄을 붙여넣고 Enter:
 
 ```powershell
-irm https://kddo32453245-source.github.io/pc-setup/pc1-live/setup-live.ps1 -UseBasicParsing | iex
+irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/pc-setup/pc1-live/setup-live.ps1 -UseBasicParsing | iex
 ```
+
+> ※ GitHub Pages 가 `.ps1` 파일을 `application/octet-stream` 으로 내려서, 위 한 줄은 **raw.githubusercontent.com** 주소를 쓴다. (자산 내려받기는 Pages 주소 그대로 사용)
 
 이 한 줄이 하는 일 (3~6분):
 - `winget` 으로 **OBS Studio · FFmpeg · Python 3.12** 설치

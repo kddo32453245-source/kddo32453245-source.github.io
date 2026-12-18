@@ -2,7 +2,7 @@
   AGKUN 24시간 유튜브 라이브 - PC 1 원클릭 세팅 (Windows 10/11, PowerShell 5.1+)
 
   리모트 화면의 PowerShell 에서 한 줄:
-    irm https://kddo32453245-source.github.io/pc-setup/pc1-live/setup-live.ps1 -UseBasicParsing | iex
+    irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/pc-setup/pc1-live/setup-live.ps1 -UseBasicParsing | iex
 
   하는 일
     1) winget 으로 OBS Studio · FFmpeg · Python 3.12 설치

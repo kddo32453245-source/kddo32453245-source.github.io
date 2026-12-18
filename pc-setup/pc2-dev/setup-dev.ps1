@@ -2,7 +2,7 @@
   AGKUN HUB - PC 2 (클로드 코드 + 영상 렌더링 서버) 원클릭 세팅 (Windows 10/11, PowerShell 5.1+)
 
   리모트 화면의 PowerShell 에서 한 줄:
-    irm https://kddo32453245-source.github.io/pc-setup/pc2-dev/setup-dev.ps1 -UseBasicParsing | iex
+    irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/pc-setup/pc2-dev/setup-dev.ps1 -UseBasicParsing | iex
 
   하는 일
     1) winget 으로 Git · Node.js LTS · Python 3.12 · FFmpeg · GitHub CLI(gh) 설치

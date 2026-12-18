@@ -5,8 +5,8 @@
 
 | PC | 역할 | 폴더 | 한 줄 설치 (리모트 화면 PowerShell에 붙여넣기) |
 | --- | --- | --- | --- |
-| **PC 1** | AGKUN 24시간 유튜브 라이브 송출기 | `pc1-live/` | `irm https://kddo32453245-source.github.io/pc-setup/pc1-live/setup-live.ps1 -UseBasicParsing \| iex` |
-| **PC 2** | 클로드 코드 + 영상 렌더링 서버 (+ agkun-hub 자동 작업 워커) | `pc2-dev/` | `irm https://kddo32453245-source.github.io/pc-setup/pc2-dev/setup-dev.ps1 -UseBasicParsing \| iex` |
+| **PC 1** | AGKUN 24시간 유튜브 라이브 송출기 | `pc1-live/` | `irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/pc-setup/pc1-live/setup-live.ps1 -UseBasicParsing \| iex` |
+| **PC 2** | 클로드 코드 + 영상 렌더링 서버 (+ agkun-hub 자동 작업 워커) | `pc2-dev/` | `irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/pc-setup/pc2-dev/setup-dev.ps1 -UseBasicParsing \| iex` |
 
 ## 구성
 
