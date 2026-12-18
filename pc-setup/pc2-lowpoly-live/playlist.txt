@@ -1,0 +1,23 @@
+# Lowpoly Town 24시간 라이브 설정 — PC 2 (2026-12-18)
+# 이 파일이 바뀌면 PC 2의 3분 동기화(sync-lowpoly-config.ps1)가 자동으로 반영합니다.
+# 형식: 한 줄에 "키=값"  ·  '#'으로 시작하면 주석
+#
+# video 가 상대경로이면 같은 주소(https://kddo32453245-source.github.io/pc-setup/pc2-lowpoly-live/)에서 내려받습니다.
+
+title=Lowpoly Town 24시간 라이브
+
+# Lowpoly Town 롱폼 Vol.1 + Vol.2 + Vol.3(재싱크) 루프 합본
+# 1280×720 · 30fps · H.264 High yuv420p · 26분 27초(1587.4s) · AAC 64k 48k stereo · 자체 오디오 포함
+# Vol.1 516s + Vol.2 550s + Vol.3 521s (앞→뒤 순서, 끝나면 처음으로 무한 반복)
+# 실명·워터마크 0건 · 볼륨은 세 편 모두 ~-16 LUFS 수준으로 맞춤
+video=assets/lowpoly-town-24h-loop-720p30.mp4
+
+# 한 번 연결해서 송출하는 최대 길이(초). 41400 = 11시간 30분 → 유튜브 12시간 VOD 한도 전 30분 여유를 두고 자동 재연결
+max_seconds=41400
+
+# 송출 인코딩 (720p30 권장: 2000k / max 2500k / 버퍼 5000k)
+fps=30
+video_bitrate=2000k
+maxrate=2500k
+bufsize=5000k
+audio_bitrate=128k

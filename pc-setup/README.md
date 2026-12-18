@@ -7,6 +7,7 @@
 | --- | --- | --- | --- |
 | **PC 1** | AGKUN 24시간 유튜브 라이브 송출기 | `pc1-live/` | `irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/pc-setup/pc1-live/setup-live.ps1 -UseBasicParsing \| iex` |
 | **PC 2** | 클로드 코드 + 영상 렌더링 서버 (+ agkun-hub 자동 작업 워커) | `pc2-dev/` | `irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/pc-setup/pc2-dev/setup-dev.ps1 -UseBasicParsing \| iex` |
+| **PC 2** | Lowpoly Town 24시간 유튜브 라이브 송출기 (`C:\Users\Win\Lowpoly-Live`, agkun-hub 워커와 분리) | `pc2-lowpoly-live/` | `irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/pc-setup/pc2-lowpoly-live/setup-lowpoly-live.ps1 -UseBasicParsing \| iex` |
 
 ## 구성
 
@@ -28,6 +29,15 @@ pc-setup/
     watch-agkun-hub.ps1     3분마다 git pull → jobs/pending/ 검증·처리(화이트리스트 렌더 2종만) → jobs/done/ → commit/push
     fonts/                  렌더러용 폰트 (NotoSansKR-VF.ttf · InterBlack.ttf)
     README.md               클로드 로그인 · /plugin 2줄 · 렌더러 실행법 · 워커
+  pc2-lowpoly-live/
+    setup-lowpoly-live.ps1  PC 2 Lowpoly 라이브 원클릭 세팅 (FFmpeg 확인 → 자산·스크립트 내려받기 → 스트림 키 → 바로가기 → 3분 동기화 예약)
+    start-lowpoly-live.bat  Lowpoly Town 26분 루프 합본 송출 (FFmpeg, 11시간 30분(41,400초)마다 자동 재연결 · 창 제목 LOWPOLY 24H LIVE)
+    stop-lowpoly-live.bat   Lowpoly 송출 프로세스만 정밀 종료 (agkun-hub 렌더 ffmpeg 보호)
+    sync-lowpoly-config.ps1 3분마다 playlist.txt 확인 → 자산 갱신 · Lowpoly FFmpeg 만 재시작
+    playlist.txt            Lowpoly 라이브 설정 (영상·max_seconds·비트레이트)
+    assets/lowpoly-town-24h-loop-720p30.mp4  Vol.1+Vol.2+Vol.3(재싱크) 720p30 루프 합본 26:27(68.8MB, 자체 오디오)
+    qc/sheet-loop-720p30.jpg  루프 합본 검수 시트 (9컷)
+    README.md               3단계 가이드 · PC 2 agkun-hub 워커와 공존 규칙
   jobs/ (저장소 루트)        자동 작업 큐(pending → running → done) — jobs/README.md 참고
 ```
 
@@ -39,6 +49,7 @@ pc-setup/
 
 - PC 1 설치 주소: `https://kddo32453245-source.github.io/pc-setup/pc1-live/`
 - PC 2 설치 주소: `https://kddo32453245-source.github.io/pc-setup/pc2-dev/`
+- PC 2 Lowpoly 라이브 설치 주소: `https://kddo32453245-source.github.io/pc-setup/pc2-lowpoly-live/`
 
 ## 바뀐 설정은 이렇게 반영된다
 
@@ -46,3 +57,4 @@ pc-setup/
 | --- | --- | --- |
 | PC 1 라이브 영상·음악·재연결 주기 | `pc-setup/pc1-live/playlist.txt` (+ 새 자산은 `pc1-live/assets/`) → 커밋·푸시 → 공개 미러에도 복사 | PC 1 의 3분 동기화 작업이 확인 → 자산 내려받고 방송 중이면 FFmpeg 재시작(3초 뒤 자동 재연결) |
 | PC 2 렌더 작업 | `agkun-hub/jobs/pending/<id>.json` + `jobs/assets/<asset_id>/plan.json`(+자산) → 커밋·푸시 | PC 2 의 `AGKUN-Hub-Worker` 가 3분 안에 검증·실행 → 결과를 `jobs/done/` 에 푸시 |
+| PC 2 Lowpoly 라이브 영상·설정 | `pc-setup/pc2-lowpoly-live/playlist.txt` (+ 새 자산은 `pc2-lowpoly-live/assets/`) → 커밋·푸시 → 공개 미러에도 복사 | PC 2 의 `Lowpoly-Live-ConfigSync` 가 3분 안에 확인 → 자산 내려받고, Lowpoly 송출 중이면 해당 FFmpeg 만 재시작(agkun-hub 렌더는 안 건드림) |
