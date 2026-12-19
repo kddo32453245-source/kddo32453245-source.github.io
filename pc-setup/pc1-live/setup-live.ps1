@@ -6,7 +6,7 @@
 
   하는 일
     1) winget 으로 OBS Studio · FFmpeg · Python 3.12 설치
-    2) 16:9 1080p V5 로파이 스튜디오 루프 영상 + AGKUN 정식 발매 전곡 순환(Content ID 테스트용)을
+    2) 16:9 1080p 비 오는 밤 창가 로파이 루프 영상 + AGKUN 정식 발매 전곡 순환(Content ID 테스트용)을
        %USERPROFILE%\AGKUN-Live\assets 에 내려받기
     3) YouTube 스트림 키를 물어 stream_key.txt 로 저장 (키는 저장소에 올리지 않습니다)
     4) 바탕화면 바로가기: 'AGKUN 24H 라이브 시작' · 'AGKUN 라이브 중지' · 'OBS Studio'
@@ -163,13 +163,13 @@ if ($SkipWinget) {
 }
 
 # ---- 2) 라이브 파일 준비 ----------------------------------------------------
-Write-Step '2/6  라이브 파일 준비 (루프 영상 · 1시간 플레이리스트 · 스크립트)'
+Write-Step '2/6  라이브 파일 준비 (루프 영상 · 전곡 순환 플레이리스트 · 스크립트)'
 foreach ($d in @($InstallDir, (Join-Path $InstallDir 'logs'), (Join-Path $InstallDir 'state'))) {
     if (-not (Test-Path $d)) { New-Item -ItemType Directory -Force -Path $d | Out-Null }
 }
 $LocalSource = $null
 try { if ($PSScriptRoot -and (Test-Path (Join-Path $PSScriptRoot 'start-24h-stream.bat'))) { $LocalSource = $PSScriptRoot } } catch { }
-$files = @('start-24h-stream.bat', 'stop-live.bat', 'sync-live-config.ps1', 'playlist.txt', 'start-24h-stream-simulcast.bat', 'setup-simulcast.ps1', 'README-simulcast.md', 'assets/v5-lofi-studio-loop-1080p.mp4', 'assets/agkun-all-tracks-loop.m4a')
+$files = @('start-24h-stream.bat', 'stop-live.bat', 'sync-live-config.ps1', 'playlist.txt', 'start-24h-stream-simulcast.bat', 'setup-simulcast.ps1', 'README-simulcast.md', 'assets/rainy-night-lofi-loop-1080p.mp4', 'assets/agkun-all-tracks-loop.m4a')
 $assetFailed = $false
 foreach ($f in $files) {
     try { Get-AssetFile -RelPath $f -DestRoot $InstallDir -BaseUrl $BaseUrl -LocalDir $LocalSource }

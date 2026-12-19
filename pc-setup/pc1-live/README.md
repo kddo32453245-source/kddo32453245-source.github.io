@@ -14,7 +14,7 @@ irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.gi
 
 이 한 줄이 하는 일 (3~6분):
 - `winget` 으로 **OBS Studio · FFmpeg · Python 3.12** 설치
-- **16:9 1080p V5 로파이 스튜디오 루프 영상**(24.0초 완전 루프 · 무음 · 실명/워터마크 0건)과
+- **16:9 1080p 비 오는 밤 창가·도시 불빛 로파이 루프 영상**(24.0초 무봉제 루프 · 무음 · 텍스트/실명/워터마크 0건)과
   **AGKUN 정식 발매 전곡 순환(Content ID 30분 테스트용)**(37곡 × 30초 · 17:16 · -14.0 LUFS · AAC 160k)을
   `%USERPROFILE%\AGKUN-Live\assets\` 에 내려받기
 - `%USERPROFILE%\AGKUN-Live\` 에 송출 스크립트 설치 · 바탕화면 바로가기 3개 생성
@@ -65,7 +65,7 @@ irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.gi
 `setup-live.ps1` 이 OBS Studio 도 함께 설치한다. 수동 구성은 3분이면 된다:
 
 1. OBS Studio 실행 → **장면**에 **미디어 소스** 2개 추가
-   - `%USERPROFILE%\AGKUN-Live\assets\v5-lofi-studio-loop-1080p.mp4` → **루프** 체크 · **음소거**
+   - `%USERPROFILE%\AGKUN-Live\assets\rainy-night-lofi-loop-1080p.mp4` → **루프** 체크 · **음소거**
    - `%USERPROFILE%\AGKUN-Live\assets\agkun-all-tracks-loop.m4a` → **루프** 체크 (소리 담당)
 2. **설정 → 방송** → 서비스: **사용자 지정(Custom)** → 서버 `rtmp://a.rtmp.youtube.com/live2` · 스트림 키: `stream_key.txt` 내용
 3. **방송 시작** (12시간 한도는 OBS에서 자동 재연결되지 않으니, 장시간은 위 FFmpeg 방식 권장)
@@ -77,6 +77,7 @@ irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.gi
   바뀌었으면 `playlist.txt` 갱신 + (필요 시) 새 영상/음악 내려받기 → 방송 중이면 FFmpeg 만 재시작
   (`start-24h-stream.bat` 이 3초 뒤 새 설정으로 자동 재연결).
 - `playlist.txt` 키: `video` · `audio` · `max_seconds`(기본 41400 = 11시간 30분) · `fps` · `video_bitrate` · `audio_bitrate` · (`title`)
+- `video`·`audio` 등 재시작 키의 **값**이 바뀌면 3분 동기화가 새 자산을 내려받고 방송 중 FFmpeg 를 재시작한다(재연결 3초). 주석·`title` 만 바뀌면 재시작하지 않으므로, 배경 교체는 **새 파일명 + `video=` 변경**으로 올린다
 
 ## 파일 설명
 
@@ -87,7 +88,7 @@ irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.gi
 | `stop-live.bat` | 송출 창·ffmpeg 종료 |
 | `sync-live-config.ps1` | 3분마다 `playlist.txt` 변경 확인·적용 (`-Once` 1회 / `-Loop` 반복) |
 | `playlist.txt` | 라이브 설정 |
-| `assets/v5-lofi-studio-loop-1080p.mp4` | 16:9 1920×1080 · 30fps · H.264 High · 24.0초(720프레임) · 무음 — V5 캐릭터 3/4·정면 i2v 클립을 1080p 스튜디오 배경에 합성, 앞→뒤 왕복으로 완전 루프 |
+| `assets/rainy-night-lofi-loop-1080p.mp4` | 16:9 1920×1080 · 30fps · H.264 High yuv420p · 24.0초(720프레임) · 무음 · 11.2MB — **비 오는 밤 서울 고층 창가·도시 불빛 보케 로파이 루프**(2026-12-19 교체). 빗방울 흐름·보케 일렁임·커튼 미세 흔들림 i2v 10초 클립을 2초 크로스페이드로 8초 무봉제 루프로 만들고, 카메라 미세 드리프트 3구간(정지→좌우→상하)으로 이어 24.0초 완전 루프 |
 | `assets/agkun-all-tracks-loop.m4a` | **AGKUN 정식 발매 전곡 순환 — Content ID 테스트용** (발매 37곡 × 30초, 17:16, 2초 크로스페이드(끝→처음 포함), -14.0 LUFS, AAC 160k 48k stereo, 21.4MB) · [TRACKLIST.md](./TRACKLIST.md) |
 | `qc/sheet-loop-16x9.jpg` | 루프 영상 12컷 검수 시트 |
 | `TRACKLIST.md` | 전곡 순환 수록 37곡 · 시작 시각 · 원본(마스터 구간/공식 30초 프리뷰) |

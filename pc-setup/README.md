@@ -21,7 +21,7 @@ pc-setup/
     sync-live-config.ps1    3분마다 playlist.txt 변경 확인 → 자산 갱신 · 방송 재시작
     playlist.txt            라이브 설정 (영상·오디오·max_seconds 등)  ← 바뀌면 PC 1 이 자동 반영
     assets/
-      v5-lofi-studio-loop-1080p.mp4    16:9 1920×1080 · 30fps · 24.0초 완전 루프 · 무음 (실명·워터마크 0건)
+      rainy-night-lofi-loop-1080p.mp4  16:9 1920×1080 · 30fps · 24.0초 무봉제 루프 · 무음 — 비 오는 밤 창가·도시 불빛 로파이 (텍스트·실명·워터마크 0건)
       agkun-all-tracks-loop.m4a AGKUN 정식 발매 전곡 순환 — Content ID 테스트용 (발매 37곡 × 30초 · 17:16 · -14.0 LUFS · 21.4MB)
     qc/sheet-loop-16x9.jpg  루프 영상 검수 시트 (12컷)
     README.md               3단계 초간단 가이드

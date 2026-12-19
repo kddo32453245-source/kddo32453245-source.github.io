@@ -13,7 +13,7 @@ rem  - 오류로 끊겨도 10초 뒤 자동 재시도. 창을 닫거나 Ctrl+C �
 rem ============================================================
 
 :loop
-set "VIDEO=assets\v5-lofi-studio-loop-1080p.mp4"
+set "VIDEO=assets\rainy-night-lofi-loop-1080p.mp4"
 set "AUDIO=assets\agkun-all-tracks-loop.m4a"
 set "MAXSEC=41400"
 set "FPS=30"
