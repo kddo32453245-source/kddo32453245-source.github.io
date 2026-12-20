@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- Google tag (gtag.js) — 방문자 통계용 익명 분석 (GA4: G-QCHPNYB4LP) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QCHPNYB4LP"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-QCHPNYB4LP', { page_title: 'AI 여러 개 써도 안 꼬이는 1장 역할표 (무료)', page_path: '/free/ai-team-role-sheet/' });
+</script>
+<title>AI 여러 개 써도 안 꼬이는 1장 역할표 — 5-AI 역할 분장 표 · 3원칙 · 승인 경계선 | AGKUN AI 팁 #07</title>
+<meta name="description" content="AI를 다섯 개 쓰는데 오히려 더 바빠졌다면, 성능 문제가 아니라 역할을 한 장에 적지 않았기 때문이에요. 기획·코드, 숫자·리스크 독립 검수, 조사·대량 생성, 실행·게시·조율, 채널 전담, 사람(최종 결재·결제만) — 실제로 쓰는 5-AI 역할 분장 표와 중복·재작업 방지 3원칙, 승인·안전 경계선을 복붙용 마크다운으로 담은 무료 1장 자료.">
+<meta name="author" content="AGKUN">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#12100e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AGKUN">
+<meta property="og:title" content="AI 여러 개 써도 안 꼬이는 1장 역할표 — 무료">
+<meta property="og:description" content="5-AI 역할 분장 표 · 중복·재작업 방지 3원칙 · 승인·안전 경계선. 복붙용 마크다운으로 바로 쓰는 무료 역할표.">
+<meta property="og:url" content="https://kddo32453245-source.github.io/free/ai-team-role-sheet/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 여러 개 써도 안 꼬이는 1장 역할표 — 무료">
+<meta name="twitter:description" content="AI 5개 쓰는데 왜 더 바쁠까? 딱 1장, 역할표가 없어서예요. 복붙용 역할표를 무료로 받아 가세요.">
+<link rel="canonical" href="https://kddo32453245-source.github.io/free/ai-team-role-sheet/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312100e'/%3E%3Crect x='18' y='18' width='28' height='28' rx='4' fill='%23ff5a2b'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#12100e; --bg2:#1c1916; --card:#1b1815; --card2:#221e1a;
+    --ink:#f7f2e8; --muted:#a59d92; --line:rgba(255,255,255,.10);
+    --orange:#ff5a2b; --amber:#ffb45e; --green:#5fe8a3;
+    --orange-soft:rgba(255,90,43,.13); --green-soft:rgba(95,232,163,.10);
+    --mono:'DejaVu Sans Mono','Menlo','Consolas',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;overflow-x:hidden}
+  body{
+    min-height:100vh;
+    background:radial-gradient(120% 60% at 50% 0%, var(--bg2) 0%, var(--bg) 58%) no-repeat, var(--bg);
+    color:var(--ink);
+    font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  a{color:inherit}
+  .wrap{max-width:560px;margin:0 auto;padding:18px 18px 56px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:26px}
+  .brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;letter-spacing:.08em}
+  .brand i{display:inline-block;width:11px;height:11px;border-radius:2px;background:var(--orange)}
+  .brand b{color:var(--orange);font-weight:800;letter-spacing:.02em}
+  .pill{font-size:11.5px;font-weight:700;color:var(--ink);border:1px solid var(--line);
+    background:rgba(255,255,255,.04);border-radius:999px;padding:5px 11px;white-space:nowrap}
+
+  /* hero */
+  .eyebrow{margin:0 0 10px;font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--orange)}
+  h1{margin:0;font-size:clamp(28px,8.2vw,38px);line-height:1.18;font-weight:900;letter-spacing:-.02em}
+  h1 .o{color:var(--orange)}
+  .sub{margin:14px 0 0;font-size:15px;font-weight:700;color:var(--ink)}
+  .lead{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+  .meta span{font-size:11.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);
+    border-radius:8px;padding:4px 9px;background:rgba(255,255,255,.03)}
+
+  /* action buttons */
+  .actions{display:grid;gap:10px;margin:22px 0 8px}
+  .copy-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    padding:17px 14px;border:0;border-radius:16px;cursor:pointer;
+    background:linear-gradient(180deg,#ff6a3c,#ff4f1f);
+    color:#fff;font-family:inherit;font-size:17px;font-weight:900;letter-spacing:-.01em;
+    box-shadow:0 10px 26px rgba(255,90,43,.30), inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .copy-btn:active{transform:scale(.985);filter:brightness(.96)}
+  .copy-btn svg{flex:0 0 auto;width:19px;height:19px}
+  .copy-btn.copied{background:linear-gradient(180deg,#3fbf7f,#2a9d66);box-shadow:0 10px 26px rgba(63,191,127,.28)}
+  .print-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    padding:15px 14px;border-radius:16px;cursor:pointer;
+    border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    font-family:inherit;font-size:15px;font-weight:800;
+  }
+  .print-btn:active{transform:scale(.985)}
+  .print-btn svg{width:18px;height:18px}
+  .actions-note{margin:2px 2px 0;text-align:center;font-size:12px;color:var(--muted)}
+
+  /* sections */
+  .sec-title{display:flex;align-items:center;gap:8px;margin:34px 0 12px;
+    font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--orange);text-transform:uppercase}
+  .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+  .sec-desc{margin:-4px 2px 12px;font-size:12.5px;color:var(--muted);line-height:1.65}
+
+  /* role sheet table */
+  .sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .sheet-row{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:13px 14px;border-top:1px solid var(--line)}
+  .sheet-row:first-child{border-top:0}
+  .sheet-head{display:none}
+  .role{display:flex;flex-direction:column;gap:3px}
+  .role .tag{font-size:13.5px;font-weight:900;color:var(--ink);line-height:1.3}
+  .role .owner{font-size:11.5px;font-weight:800;color:var(--amber);letter-spacing:.02em}
+  .duty{font-size:12.5px;color:var(--muted);line-height:1.55}
+  .duty b{color:var(--ink);font-weight:800}
+  .sheet-row.human{background:linear-gradient(180deg,rgba(255,90,43,.10),rgba(255,90,43,.02));border-top-color:rgba(255,90,43,.36)}
+  .sheet-row.human .role .tag{color:var(--orange)}
+  .sheet-row.human .role .owner{color:var(--orange)}
+  .sheet-row.human .duty{color:var(--ink);font-weight:700}
+  .sheet-note{margin:10px 2px 0;font-size:11.5px;color:var(--muted);line-height:1.6}
+
+  /* 3 principles */
+  .el{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:10px}
+  .el-h{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+  .el-n{flex:0 0 auto;width:24px;height:24px;border-radius:7px;background:var(--orange-soft);
+    color:var(--orange);font-size:12.5px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .el-t{font-size:15px;font-weight:900;letter-spacing:-.01em}
+  .el-d{margin:0 0 0 33px;font-size:12.5px;color:var(--muted);line-height:1.65}
+  .el-d b{color:var(--ink);font-weight:800}
+
+  /* approval boundary */
+  .boundary{display:grid;grid-template-columns:1fr;gap:10px}
+  .bd-card{border-radius:16px;padding:14px 16px;border:1px solid var(--line);background:var(--card)}
+  .bd-card.auto{border-color:rgba(95,232,163,.38);background:linear-gradient(180deg,var(--green-soft),rgba(95,232,163,.02))}
+  .bd-card.ask{border-color:rgba(255,90,43,.42);background:linear-gradient(180deg,rgba(255,90,43,.10),rgba(255,90,43,.02))}
+  .bd-tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.12em;padding:3px 9px;border-radius:6px;margin-bottom:9px}
+  .bd-card.auto .bd-tag{background:rgba(95,232,163,.16);color:var(--green)}
+  .bd-card.ask .bd-tag{background:var(--orange);color:#fff}
+  .bd-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+  .bd-list li{font-size:12.5px;font-weight:800;color:var(--ink);padding:7px 11px;border-radius:999px;
+    background:rgba(255,255,255,.05);border:1px solid var(--line)}
+  .bd-card.ask .bd-list li{border-color:rgba(255,90,43,.35)}
+  .bd-note{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+
+  /* copy blocks */
+  .tpl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:10px}
+  .tpl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .tpl-name{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:900}
+  .tpl-name i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--orange)}
+  .tpl-name small{font-size:11px;font-weight:600;color:var(--muted)}
+  .tpl-copy{appearance:none;flex:0 0 auto;border:1px solid rgba(255,90,43,.5);background:var(--orange-soft);
+    color:var(--orange);font-family:inherit;font-size:12px;font-weight:800;padding:7px 12px;
+    border-radius:999px;cursor:pointer;white-space:nowrap}
+  .tpl-copy:active{transform:scale(.96)}
+  .tpl-copy.copied{background:rgba(63,191,127,.16);border-color:rgba(63,191,127,.6);color:#69d9a2}
+  .tpl-text{margin:0;padding:12px 13px;border-radius:10px;background:#0e0c0a;border:1px solid var(--line);
+    font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--ink);
+    white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+
+  .notice{margin:16px 0 0;font-size:11.5px;color:var(--muted);line-height:1.65;
+    padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+
+  /* footer */
+  footer{margin-top:38px;padding-top:22px;border-top:1px solid var(--line);text-align:center}
+  .f-brand{font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--orange);margin:0 0 12px}
+  .f-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+  .f-links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    font-size:13px;font-weight:700;color:var(--ink);padding:10px 15px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card)}
+  .f-links a span{color:var(--muted);font-weight:600}
+  .copy{margin:18px 0 0;font-size:11px;color:var(--muted)}
+
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+  /* print / PDF */
+  @media print{
+    @page{margin:14mm}
+    body{background:#fff !important;color:#111 !important}
+    .wrap{max-width:none;padding:0}
+    .no-print{display:none !important}
+    .top{margin-bottom:14px}
+    .brand b,.eyebrow,.sec-title,.f-brand,h1 .o{color:#c93d0f !important}
+    .pill,.meta span,.notice{border-color:#bbb !important;background:#fff !important;color:#333 !important}
+    .lead,.sec-desc,.duty,.el-d,.sheet-note,.bd-note,.actions-note{color:#333 !important}
+    .sheet,.el,.bd-card,.tpl{background:#fff !important;border-color:#bbb !important}
+    .sheet-row{border-top-color:#ddd !important}
+    .role .tag,.el-t,.duty b{color:#111 !important}
+    .role .owner{color:#a35a00 !important}
+    .sheet-row.human{background:#fff7f2 !important;border-top-color:#f0b79f !important}
+    .sheet-row.human .role .tag,.sheet-row.human .role .owner{color:#c93d0f !important}
+    .el-n{background:#ffeadf !important;color:#c93d0f !important}
+    .bd-card.auto .bd-tag{background:#e6f7ee !important;color:#17784a !important}
+    .bd-card.ask .bd-tag{background:#c93d0f !important;color:#fff !important}
+    .bd-list li{background:#fff !important;border-color:#bbb !important;color:#111 !important}
+    .tpl-text{background:#f7f7f7 !important;border-color:#bbb !important;color:#111 !important;white-space:pre-wrap !important}
+    .f-links a{background:#fff !important;border-color:#bbb !important;color:#111 !important}
+    footer{margin-top:22px;padding-top:14px;border-top-color:#bbb !important}
+    .sheet-row,.el,.tpl,.bd-card{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand"><i></i>AGKUN <b>AI 팁 #07</b></div>
+    <div class="pill">무료 자료 · 1장 역할표</div>
+  </div>
+
+  <p class="eyebrow">AI TEAM · ONE-PAGE ROLE SHEET</p>
+  <h1>AI 여러 개 써도<br><span class="o">안 꼬이는</span><br>1장 역할표</h1>
+  <p class="sub">5-AI 역할 분장 표 · 중복·재작업 방지 3원칙 · 승인 경계선</p>
+  <p class="lead">AI를 다섯 개 쓰는데 오히려 더 바빠졌다면, AI 성능 문제가 아니에요. 역할을 한 장에 적지 않아서 같은 일을 두 번 시킨 거예요. 우리가 실제로 쓰는 1장 역할표를 그대로 공유할게요.</p>
+
+  <div class="meta">
+    <span>복붙용 마크다운</span>
+    <span>역할 6줄 + 3원칙 + 경계선</span>
+    <span>2026-12-21 기준</span>
+  </div>
+
+  <div class="actions no-print">
+    <button type="button" class="copy-btn" data-copy-target="mdSheet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+      <span class="copy-label">역할표 마크다운 복사하기</span>
+    </button>
+    <button type="button" class="print-btn" id="printBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>
+      1장으로 인쇄 · PDF 저장
+    </button>
+    <p class="actions-note">복사한 마크다운을 노션·슬랙·메모장에 붙여 넣고 우리 팀 이름으로만 고치면 끝!</p>
+  </div>
+
+  <!-- ===== 섹션 1 · 5-AI 역할 분장 표 ===== -->
+  <div class="sec-title">1 · 5-AI 역할 분장 표</div>
+  <p class="sec-desc">한 사람이 다 맡으면 병목이 생기고, 여럿이 같은 일을 맡으면 두 번 시키게 돼요. 역할마다 책임자를 딱 한 명씩 적어요.</p>
+
+  <div class="sheet" role="table" aria-label="5-AI 역할 분장 표">
+    <div class="sheet-row" role="row">
+      <div class="role"><span class="tag">기획 · 코드</span><span class="owner">Claude</span></div>
+      <div class="duty" role="cell"><b>기획·초안·코드·문서</b> 작성. “무엇을 어떤 순서로 할지”를 잡아요.</div>
+    </div>
+    <div class="sheet-row" role="row">
+      <div class="role"><span class="tag">숫자 · 리스크 검수</span><span class="owner">GPT</span></div>
+      <div class="duty" role="cell"><b>독립 검수.</b> 기획과 다른 눈으로 숫자·약관·위험 요소를 반박하고 약점을 찾아요.</div>
+    </div>
+    <div class="sheet-row" role="row">
+      <div class="role"><span class="tag">조사 · 대량 생성</span><span class="owner">Muse</span></div>
+      <div class="duty" role="cell"><b>자료 조사와 대량 생성.</b> 카피·대본·스틸·목록을 많이 뽑아요. 게시·댓글 같은 외부 쓰기는 하지 않아요.</div>
+    </div>
+    <div class="sheet-row" role="row">
+      <div class="role"><span class="tag">실행 · 게시 · 조율</span><span class="owner">비서 AI</span></div>
+      <div class="duty" role="cell"><b>실제로 움직이는 일.</b> 업로드·게시·소통·편집·발매 실행과 일정 조율을 맡아요.</div>
+    </div>
+    <div class="sheet-row" role="row">
+      <div class="role"><span class="tag">채널 전담</span><span class="owner">예: 블로그 AI</span></div>
+      <div class="duty" role="cell"><b>한 채널만 전담.</b> 예를 들어 블로그 원고·발행처럼, 한 채널을 끝까지 책임져요.</div>
+    </div>
+    <div class="sheet-row human" role="row">
+      <div class="role"><span class="tag">사람</span><span class="owner">최종 결재 · 결제만</span></div>
+      <div class="duty" role="cell"><b>돈이 나가거나, 밖으로 나가거나, 되돌리기 힘든 일</b>만 직접 결정해요. 나머지는 AI가 굴러가게 둬요.</div>
+    </div>
+  </div>
+  <p class="sheet-note">※ 도구 이름은 우리가 실제로 쓰는 조합이에요. 여러분은 쓰고 있는 AI 이름으로 바꿔 넣으면 돼요.</p>
+
+  <!-- ===== 섹션 2 · 3원칙 ===== -->
+  <div class="sec-title">2 · 중복 · 재작업 방지 3원칙</div>
+
+  <div class="el">
+    <div class="el-h"><div class="el-n">1</div><div class="el-t">업무 1건당 Task ID · 책임자 1명</div></div>
+    <p class="el-d">일마다 <b>번호(Task ID)와 책임자 한 명</b>을 붙여요. 같은 일을 두 AI가 동시에 잡으면 결과물이 두 벌, 수정도 두 번이 돼요.</p>
+  </div>
+  <div class="el">
+    <div class="el-h"><div class="el-n">2</div><div class="el-t">기존 파일 · 조사 먼저 읽고 인계</div></div>
+    <p class="el-d">새로 조사하기 전에 <b>이미 있는 파일과 조사 결과부터</b> 읽어요. 넘길 때는 “무엇을 읽었는지”까지 같이 넘겨야 같은 조사를 반복하지 않아요.</p>
+  </div>
+  <div class="el">
+    <div class="el-h"><div class="el-n">3</div><div class="el-t">막히면 대체 경로 1개를 함께 보고</div></div>
+    <p class="el-d">“안 돼요”에서 끝내지 말고, <b>다른 방법 하나</b>를 붙여서 보고해요. 다음 사람이 처음부터 다시 고민하지 않게요.</p>
+  </div>
+
+  <!-- ===== 섹션 3 · 승인 · 안전 경계선 ===== -->
+  <div class="sec-title">3 · 승인 · 안전 경계선</div>
+  <p class="sec-desc">AI가 알아서 해도 되는 일과, 사람이 눌러야 하는 일을 처음부터 나눠 두면 매번 묻지 않아도 안전해요.</p>
+
+  <div class="boundary">
+    <div class="bd-card auto">
+      <span class="bd-tag">자동 OK</span>
+      <ul class="bd-list">
+        <li>조사</li>
+        <li>초안 · 기획</li>
+        <li>검수</li>
+        <li>정리 · 요약</li>
+      </ul>
+      <p class="bd-note">읽고, 쓰고, 검토하는 일은 알아서 돌려도 돼요. 틀려도 되돌리기 쉬워요.</p>
+    </div>
+    <div class="bd-card ask">
+      <span class="bd-tag">승인 필수</span>
+      <ul class="bd-list">
+        <li>결제</li>
+        <li>외부 공개 · DM</li>
+        <li>계정 변경</li>
+        <li>삭제</li>
+      </ul>
+      <p class="bd-note">돈이 나가거나, 다른 사람에게 보이거나, 되돌리기 힘든 일은 사람이 마지막에 확인해요.</p>
+    </div>
+  </div>
+
+  <!-- ===== 복붙용 마크다운 ===== -->
+  <div class="sec-title">4 · 그대로 복사해서 쓰는 마크다운</div>
+  <div class="tpl">
+    <div class="tpl-head">
+      <div class="tpl-name"><i></i>AI 팀 1장 역할표 <small>마크다운</small></div>
+      <button type="button" class="tpl-copy no-print" data-copy-target="mdSheet">복사</button>
+    </div>
+    <p class="tpl-text" id="mdSheet"># AI 팀 1장 역할표
+
+| 역할 | 담당 | 맡는 일 |
+|---|---|---|
+| 기획·코드 | [기획 AI] | 기획·초안·코드·문서 작성 |
+| 숫자·리스크 독립 검수 | [검수 AI] | 숫자·약관·위험 요소를 독립적으로 검수 |
+| 조사·대량 생성 | [조사 AI] | 자료 조사, 카피·대본 등 대량 생성 (외부 게시는 하지 않음) |
+| 실행·게시·조율 | [비서 AI] | 업로드·게시·소통·편집 실행과 일정 조율 |
+| 채널 전담 | [채널 AI] | 한 채널의 원고·발행 전담 (예: 블로그) |
+| 사람 | 대표 | 최종 결재와 결제만 |
+
+## 중복·재작업 방지 3원칙
+1. 업무 1건당 Task ID·책임자 1명
+2. 기존 파일·조사를 먼저 읽고 인계
+3. 막히면 대체 경로 1개를 함께 보고
+
+## 승인·안전 경계선
+- 자동 OK: 조사·초안·검수
+- 승인 필수: 결제·외부 공개/DM·계정 변경·삭제</p>
+  </div>
+
+  <div class="tpl">
+    <div class="tpl-head">
+      <div class="tpl-name"><i></i>내 역할표 만들어 달라는 프롬프트 <small>AI에 붙여 넣기</small></div>
+      <button type="button" class="tpl-copy no-print" data-copy-target="promptBox">복사</button>
+    </div>
+    <p class="tpl-text" id="promptBox">내가 쓰는 AI 도구는 [도구1], [도구2], [도구3]이야. 우리 팀 일을 아래 6개 역할로 나눠서 1장 역할표로 만들어 줘.
+1) 기획·코드  2) 숫자·리스크 독립 검수  3) 조사·대량 생성  4) 실행·게시·조율  5) 채널 전담  6) 사람(최종 결재·결제만)
+- 도구마다 책임자 1명, 겹치는 역할은 하나로 정리해 줘.
+- 표 아래에 3원칙을 넣어 줘: 업무 1건당 Task ID·책임자 1명 / 기존 파일·조사 먼저 읽고 인계 / 막히면 대체 경로 1개 함께 보고.
+- 자동 OK(조사·초안·검수)와 승인 필수(결제·외부 공개/DM·계정 변경·삭제)를 나눠 줘.
+- 마크다운 표로 바로 복사할 수 있게 줘.</p>
+  </div>
+
+  <p class="notice">이 역할표는 AGKUN이 실제로 쓰는 운영 구조를 1장으로 정리한 자료예요. 쓰는 도구와 팀 사정에 맞게 이름만 바꿔 쓰세요.</p>
+
+  <p class="sr-only" id="copyStatus" aria-live="polite"></p>
+
+  <footer>
+    <p class="f-brand">AGKUN</p>
+    <div class="f-links">
+      <a href="https://www.youtube.com/@Agkun_Kim" target="_blank" rel="noopener noreferrer" data-label="AGKUN YouTube">▶ YouTube <span>@Agkun_Kim</span></a>
+      <a href="https://www.instagram.com/agkun_official/" target="_blank" rel="noopener noreferrer" data-label="AGKUN Instagram">◎ Instagram <span>@agkun_official</span></a>
+    </div>
+    <p class="copy">© AGKUN · AI 팁 #07 무료 역할표</p>
+  </footer>
+
+</div>
+<script>
+(function(){
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyFromTarget(targetId, btn){
+    var src = document.getElementById(targetId);
+    if (!src) return;
+    var text = (src.innerText || src.textContent || '').replace(/\r\n/g, '\n').trim();
+    var done = function(ok){
+      var status = document.getElementById('copyStatus');
+      if (ok) {
+        status.textContent = '복사됨';
+        if (btn.classList.contains('copy-btn')) {
+          var lbl = btn.querySelector('.copy-label');
+          var prev = lbl.textContent;
+          lbl.textContent = '복사했어요 ✓';
+          btn.classList.add('copied');
+          setTimeout(function(){ lbl.textContent = prev; btn.classList.remove('copied'); }, 1800);
+        } else {
+          var prev2 = btn.textContent;
+          btn.textContent = '복사됨 ✓';
+          btn.classList.add('copied');
+          setTimeout(function(){ btn.textContent = prev2; btn.classList.remove('copied'); }, 1800);
+        }
+      } else {
+        status.textContent = '복사 실패 — 내용을 길게 눌러 직접 복사해 주세요';
+      }
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy-target]'), function(btn){
+    btn.addEventListener('click', function(){
+      copyFromTarget(btn.getAttribute('data-copy-target'), btn);
+    });
+  });
+
+  var pb = document.getElementById('printBtn');
+  if (pb) pb.addEventListener('click', function(){ window.print(); });
+})();
+</script>
+</body>
+</html>
