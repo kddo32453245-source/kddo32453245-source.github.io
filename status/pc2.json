@@ -2,26 +2,31 @@
  "counts": {
   "fail": 0,
   "late": 0,
-  "ok": 3
+  "ok": 4
  },
  "pc": "PC2",
  "tasks": {
   "extras-kit": {
-   "age_min": 17,
-   "last": "2026-12-20 20:29",
+   "age_min": 22,
+   "last": "2026-12-20 20:58",
+   "state": "ok"
+  },
+  "extras-live": {
+   "age_min": 16,
+   "last": "2026-12-20 21:05",
    "state": "ok"
   },
   "postman": {
    "age_min": 5,
-   "last": "2026-12-20 20:40",
+   "last": "2026-12-20 21:15",
    "state": "ok"
   },
   "worker": {
    "age_min": 5,
-   "last": "2026-12-20 20:40",
+   "last": "2026-12-20 21:15",
    "state": "ok"
   }
  },
- "ts": 1797767156,
- "updated": "2026-12-20 20:45"
+ "ts": 1797769256,
+ "updated": "2026-12-20 21:20"
 }
