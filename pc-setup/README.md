@@ -1,5 +1,15 @@
 # PC 세팅팩 — 임대 PC 2대 (2026-12-18)
 
+> ## ⚠ 새 스크립트 공통 규칙 (AG-20261220-OPT-TECH-01 S4 · 12/20 설치 실패 3회에서 나온 것)
+> 1. **인코딩**: `-File` 로 실행되는 `.ps1` = **UTF-8 BOM**. `irm … | iex` 로 실행되는 설치기 = **BOM 없음**(BOM 이 첫 줄을 깨뜨려 파싱 실패). BOM 이 꼭 필요한 파일을 받아 실행할 땐 `irm URL -OutFile $f; powershell -File $f`.
+> 2. **시간 제한**: 외부 명령은 전부 `Run`(Start-Process + `$null = $p.Handle` + `WaitForExit(ms)` + 초과 시 Kill) 으로. PS 5.1 은 핸들을 먼저 잡지 않으면 ExitCode 가 비어 성공도 실패로 보임.
+> 3. **git 무대기**: `GIT_TERMINAL_PROMPT=0` · `GCM_INTERACTIVE=never` — 로그인 창 대기 = 콘솔 멈춤의 원인.
+> 4. **ffmpeg 종료는 자기 것만**: 명령줄(경로·`-f concat`·`owpoly`)로 골라서. `Get-Process ffmpeg | Stop-Process` 전체 종료 금지(자동 업로드·다른 송출까지 죽음).
+> 5. **대표가 넣는 명령은 한 줄**, 결과는 초록 `OK` 또는 빨간 `X + 캡처해 주세요`. 여러 줄 안내 금지.
+> 6. **생존 신호**: 예약 작업은 끝날 때 `pc-setup/extras/heartbeat.py set <작업명> ok|fail --every-min <주기>` 를 남긴다. main 올리기는 우체부(`AGKUN-Postman`)에게 맡긴다(렌더 워커·주식 알림만 예외).
+> 7. **콘솔 클릭 주의**: 원격 PowerShell 창을 클릭하면 '선택' 모드로 멈춘다 → `Esc`.
+
+
 솔인챈트용으로 빌린 **Windows 임대 PC 2대**(리모트 원격접속)를 바로 쓸 수 있게 만든 원클릭 세팅팩.
 `agkun-hub`(비공개 원본)과 공개 배포 미러(`kddo32453245-source.github.io/pc-setup/`)에 같은 내용이 올라간다.
 

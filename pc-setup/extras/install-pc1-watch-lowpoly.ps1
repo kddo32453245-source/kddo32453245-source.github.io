@@ -25,7 +25,8 @@ $tr = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInt
 $o = New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Minutes 4) -StartWhenAvailable -MultipleInstances IgnoreNew
 Register-ScheduledTask -TaskName 'AGKUN-Watchdog' -Action $a -Trigger $tr -Settings $o -Force | Out-Null
 & $py (Join-Path $w 'watchdog.py') --base $w --test | Out-Null
-Write-Host '   OK 5분마다 감시 (라이브 2 · 사주웹 · 자료실 · Gumroad)' -ForegroundColor Green
+Write-Host '   OK 5분마다 감시 (라이브 2 · PC 2 생존 신호 · 사주웹 · 자료실 · Gumroad) · 6시간마다 스스로 최신판 갱신' -ForegroundColor Green
+try { Unregister-ScheduledTask -TaskName 'AGKUN-Release-Kit' -Confirm:$false -ErrorAction Stop; Write-Host '   OK 안 쓰는 예전 발매 재료 예약(PC 1) 삭제' -ForegroundColor Green } catch { }
 
 # ---------- ② Lowpoly 조각 라이브 ----------
 Write-Host '[2/4] Lowpoly 조각 라이브 폴더 준비' -ForegroundColor Yellow

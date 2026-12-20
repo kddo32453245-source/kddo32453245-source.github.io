@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AGKUN 시스템 현황</title>
+<style>
+  :root{--bg:#111315;--card:#1b1e21;--line:#2a2e33;--fg:#eceae4;--mute:#9aa0a6;--ok:#3ecf8e;--bad:#ff5a36;--warn:#f2b84b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,"Pretendard","Noto Sans KR",sans-serif}
+  header{padding:18px 16px 6px}
+  h1{margin:0;font-size:20px}
+  .sub{color:var(--mute);font-size:13px}
+  .big{margin:12px 16px;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:12px}
+  .dot{width:14px;height:14px;border-radius:50%;flex:none}
+  .big b{font-size:18px}
+  .pills{display:flex;gap:8px;padding:0 16px 10px}
+  .pill{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .pill b{display:block;font-size:20px}
+  .pill span{color:var(--mute);font-size:12px}
+  ul{list-style:none;margin:0;padding:0 16px 20px}
+  li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:8px}
+  .name{font-weight:600}
+  .when{color:var(--mute);font-size:12px}
+  .st{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+  .ok{color:var(--ok)} .fail{color:var(--bad)} .late{color:var(--warn)}
+  footer{color:var(--mute);font-size:11px;padding:0 16px 24px}
+</style>
+</head>
+<body>
+<header><h1>AGKUN 시스템 현황</h1><div class="sub" id="upd">불러오는 중…</div></header>
+<div class="big"><span class="dot" id="dot"></span><div><b id="headline">-</b><div class="sub" id="detail"></div></div></div>
+<div class="pills">
+  <div class="pill"><b class="ok" id="nOk">-</b><span>정상</span></div>
+  <div class="pill"><b class="late" id="nLate">-</b><span>늦음</span></div>
+  <div class="pill"><b class="fail" id="nFail">-</b><span>실패</span></div>
+</div>
+<ul id="list"></ul>
+<footer>PC 2 우체부가 30분마다 갱신 · 라이브 켜짐/꺼짐은 PC 1 관제실이 폰 알림으로 따로 알려 줘요.</footer>
+<script>
+(function(){
+  var NAMES = {
+    'postman':'우체부 (저장소 올리기)', 'worker':'렌더 워커', 'stock':'주식 후보 알림',
+    'extras-live':'라이브 성과 기록', 'extras-links':'링크 점검',
+    'extras-extras':'롱폼 썸네일·자막', 'extras-kit':'발매 재료 만들기'
+  };
+  var LABEL = {ok:'정상', late:'늦음', fail:'실패'};
+  function el(t,c,x){var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;}
+  function ago(m){ if(m==null) return ''; if(m<60) return m+'분 전'; if(m<1440) return Math.round(m/60)+'시간 전'; return Math.round(m/1440)+'일 전'; }
+  fetch('pc2.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+    var age = Math.round((Date.now()/1000 - (d.ts||0))/60);
+    var c = d.counts||{};
+    document.getElementById('upd').textContent = 'PC 2 마지막 신호 ' + (d.updated||'-') + ' (' + ago(age) + ')';
+    document.getElementById('nOk').textContent = c.ok||0;
+    document.getElementById('nLate').textContent = c.late||0;
+    document.getElementById('nFail').textContent = c.fail||0;
+    var dot = document.getElementById('dot'), h = document.getElementById('headline'), det = document.getElementById('detail');
+    if(age > 75){ dot.style.background='var(--bad)'; h.textContent='PC 2 응답 없음'; det.textContent='생존 신호가 '+ago(age)+'에서 멈춤 — PC 2 상태 확인 필요'; }
+    else if((c.fail||0)+(c.late||0) > 0){ dot.style.background='var(--warn)'; h.textContent='일부 작업 확인 필요'; det.textContent='아래 노란·빨간 항목'; }
+    else { dot.style.background='var(--ok)'; h.textContent='모두 정상'; det.textContent='자동 작업 '+(c.ok||0)+'개 정상'; }
+    var ul = document.getElementById('list');
+    var tasks = d.tasks||{}, keys = Object.keys(tasks).sort(function(a,b){ var o={fail:0,late:1,ok:2}; return o[tasks[a].state]-o[tasks[b].state]; });
+    keys.forEach(function(k){
+      var t = tasks[k], li = el('li'), left = el('div');
+      left.appendChild(el('div','name',NAMES[k]||k));
+      left.appendChild(el('div','when','마지막 '+(t.last||'-')+' · '+ago(t.age_min)));
+      li.appendChild(left); li.appendChild(el('span','st '+t.state, LABEL[t.state]||t.state));
+      ul.appendChild(li);
+    });
+  }).catch(function(){
+    document.getElementById('upd').textContent='아직 생존 신호가 없어요 (PC 2 우체부 설치 후 30분 안에 생김)';
+    document.getElementById('dot').style.background='var(--mute)';
+    document.getElementById('headline').textContent='대기 중';
+  });
+})();
+</script>
+</body>
+</html>

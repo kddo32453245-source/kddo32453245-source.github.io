@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import os
 import re
 import sys
 import time
@@ -39,6 +40,9 @@ SITES = [
     ("자료실", "https://kddo32453245-source.github.io/library/"),
     ("Gumroad", "https://kddocean.gumroad.com"),
 ]
+PC2_STATUS = "https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/status/pc2.json"
+SELF_URL = "https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/pc-setup/extras/watchdog.py"
+PC2_STALE_MIN = 75   # 우체부가 30분마다 갱신 + 캐시 여유
 FAILS_TO_ALERT = 2
 REMIND_MIN = 60
 
@@ -66,6 +70,22 @@ def check_all() -> dict[str, tuple[bool, str]]:
             res[name] = (ok, "방송 중" if ok else "방송 꺼짐(라이브 페이지에 방송 없음)")
         except (HTTPError, URLError, TimeoutError, OSError) as e:
             res[name] = (None, f"확인 실패 {type(e).__name__}")  # 내 PC 인터넷 문제일 수 있음 → 판정 보류
+    # PC 2 생존 신호 (우체부가 30분마다 공개 미러에 올림)
+    try:
+        _, body = get(PC2_STATUS + f"?t={int(time.time())}")
+        d = json.loads(body)
+        age = (time.time() - d.get("ts", 0)) / 60
+        bad = d.get("counts", {}).get("fail", 0) + d.get("counts", {}).get("late", 0)
+        if age > PC2_STALE_MIN:
+            res["PC 2"] = (False, f"생존 신호 {age:.0f}분째 없음 — PC 2 멈춤 또는 우체부 정지")
+        else:
+            res["PC 2"] = (True, f"정상 (작업 이상 {bad}개)")
+            res["PC 2 자동 작업"] = (bad == 0, "이상 없음" if bad == 0 else
+                                 "이상: " + ", ".join(f"{k}({v['state']})" for k, v in d.get("tasks", {}).items() if v.get("state") != "ok"))
+    except HTTPError as e:
+        res["PC 2"] = (None if e.code == 404 else False, f"생존 신호 HTTP {e.code}")  # 404 = 아직 우체부 설치 전
+    except (URLError, TimeoutError, OSError, ValueError) as e:
+        res["PC 2"] = (None, f"확인 실패 {type(e).__name__}")
     for name, url in SITES:
         try:
             st, _ = get(url)
@@ -95,6 +115,25 @@ def notify(cfg: dict, title: str, msg: str, prio: str = "default") -> bool:
         return False
 
 
+def self_update(base: Path) -> None:
+    """6시간마다 공개 미러의 최신 watchdog.py 로 스스로 갱신 (문법 검사 통과한 것만)"""
+    stamp = base / "self_update.stamp"
+    if stamp.exists() and time.time() - stamp.stat().st_mtime < 6 * 3600:
+        return
+    stamp.write_text(str(int(time.time())), encoding="utf-8")
+    try:
+        _, new = get(SELF_URL + f"?t={int(time.time())}")
+        me = Path(__file__)
+        if new and new != me.read_text(encoding="utf-8") and "def main" in new:
+            compile(new, "watchdog.py", "exec")
+            tmp = me.with_suffix(".new")
+            tmp.write_text(new, encoding="utf-8")
+            os.replace(tmp, me)
+            print("watchdog: 최신판으로 갱신")
+    except Exception:
+        pass
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=True)
@@ -106,6 +145,7 @@ def main() -> int:
     state = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
     now = time.time()
     stamp = datetime.now(KST).strftime("%m-%d %H:%M")
+    self_update(base)
     if a.test:
         ok = notify(cfg, "AGKUN 관제실", f"[{stamp}] 시험 알림이에요. 이게 보이면 연결 완료.")
         print("시험 알림", "OK" if ok else "실패")
@@ -132,7 +172,7 @@ def main() -> int:
                 s["down"] = True
                 s["last_alert"] = now
                 alerts.append(("꺼짐", name, why))
-            elif s["down"] and now - s.get("last_alert", 0) >= REMIND_MIN * 60:
+            elif s["down"] and name != "PC 2 자동 작업" and now - s.get("last_alert", 0) >= REMIND_MIN * 60:
                 s["last_alert"] = now
                 alerts.append(("계속 꺼짐", name, why))
         state[name] = s
