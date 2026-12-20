@@ -41,11 +41,12 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=True, help="작업 폴더 (incoming\\ · allow.txt · out\\ 가 있는 곳)")
     ap.add_argument("--tools", required=True, help="make_audio_variants.py · whisper_word_subs.py 가 있는 폴더")
+    ap.add_argument("--out-name", default="out", help="결과 폴더 이름 (masters 브랜치는 kits)")
     ap.add_argument("--max", type=int, default=2)
     ap.add_argument("--no-whisper", action="store_true")
     a = ap.parse_args()
     base, tools = Path(a.base), Path(a.tools)
-    inc, outr = base / "incoming", base / "out"
+    inc, outr = base / "incoming", base / a.out_name
     inc.mkdir(parents=True, exist_ok=True)
     outr.mkdir(parents=True, exist_ok=True)
     allow = set()
