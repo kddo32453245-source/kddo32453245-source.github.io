@@ -1,11 +1,53 @@
 {
   "_note": "알림 규칙 시험용 기본 목록 (2026-12-20). 추천·매수 권유 아님. 선정 기준: 국내 상장 · 거래량 많은 지수/섹터 ETF · 레버리지·인버스 제외 · 서로 다른 시장 노출. 대표가 언제든 교체.",
-  "rules": {"ma_long": 200, "confirm_days": 2, "rsi_buy": 30, "dd_alert": 0.15},
+  "rules": {
+    "ma_long": 200,
+    "confirm_days": 2,
+    "rsi_buy": 30,
+    "dd_alert": 0.15
+  },
   "tickers": [
-    {"code": "069500", "name": "KODEX 200", "market": "KR", "why": "코스피 대형주 전체 — 기준선"},
-    {"code": "229200", "name": "KODEX 코스닥150", "market": "KR", "why": "중소형 성장주 — 변동성 큼"},
-    {"code": "091160", "name": "KODEX 반도체", "market": "KR", "why": "국내 핵심 업종"},
-    {"code": "305720", "name": "KODEX 2차전지산업", "market": "KR", "why": "추세 전환이 잦은 업종 — 규칙 반응 확인용"},
-    {"code": "360750", "name": "TIGER 미국S&P500", "market": "KR", "why": "국내 상장 미국 지수 — 한국장 시간에 매매"}
+    {
+      "code": "069500",
+      "name": "KODEX 200",
+      "market": "KR",
+      "why": "코스피 대형주 전체 — 기준선"
+    },
+    {
+      "code": "229200",
+      "name": "KODEX 코스닥150",
+      "market": "KR",
+      "why": "중소형 성장주 — 변동성 큼"
+    },
+    {
+      "code": "091160",
+      "name": "KODEX 반도체",
+      "market": "KR",
+      "why": "국내 핵심 업종"
+    },
+    {
+      "code": "305720",
+      "name": "KODEX 2차전지산업",
+      "market": "KR",
+      "why": "추세 전환이 잦은 업종 — 규칙 반응 확인용"
+    },
+    {
+      "code": "360750",
+      "name": "TIGER 미국S&P500",
+      "market": "KR",
+      "why": "국내 상장 미국 지수 — 한국장 시간에 매매"
+    },
+    {
+      "code": "005930",
+      "name": "삼성전자",
+      "market": "KR",
+      "why": "대표 요청 12/20 · 개별 종목(실적·뉴스 변동 큼)"
+    },
+    {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "market": "KR",
+      "why": "대표 요청 12/20 · 개별 종목(실적·뉴스 변동 큼)"
+    }
   ]
 }
