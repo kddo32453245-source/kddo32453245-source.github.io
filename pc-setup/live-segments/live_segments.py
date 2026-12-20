@@ -103,6 +103,55 @@ def refresh_allow(base: Path, src: str | None) -> None:
         log(base, f"allow: 원본 갱신 실패({type(e).__name__}) — 기존 목록 유지")
 
 
+def fetch_published(base: Path, fetch_base: str | None) -> None:
+    """공개 미러의 index.txt(한 줄에 pc-setup 기준 상대 경로)를 읽어
+    없는 파일만 incoming/ 으로 내려받고, 목록 그 자체를 allow.txt 로 쓴다.
+    (공개 미러에 올라간 것 = 이미 유튜브에 공개된 것만 → 미공개 유출 없음)"""
+    if not fetch_base:
+        return
+    from urllib.request import urlopen
+    root = fetch_base.rstrip("/")
+    try:
+        with urlopen(f"{root}/lowpoly-segments/index.txt?t={int(time.time())}", timeout=30) as r:
+            lines = [l.strip() for l in r.read(200_000).decode("utf-8-sig").splitlines()
+                     if l.strip() and not l.strip().startswith("#")]
+    except Exception as e:
+        log(base, f"fetch: index.txt 받기 실패({type(e).__name__}) — 이번엔 건너뜀")
+        return
+    if not lines:
+        return
+    inc = base / "incoming"
+    inc.mkdir(parents=True, exist_ok=True)
+    names = []
+    for rel in lines:
+        name = Path(rel).stem
+        names.append(name)
+        dst = inc / Path(rel).name
+        if dst.exists() and dst.stat().st_size > 0:
+            continue
+        part = dst.with_name(dst.name + ".part")
+        try:
+            with urlopen(f"{root}/{rel}", timeout=600) as r, open(part, "wb") as f:
+                while True:
+                    b = r.read(1 << 20)
+                    if not b:
+                        break
+                    f.write(b)
+            os.replace(part, dst)
+            old = time.time() - 600
+            os.utime(dst, (old, old))  # 다 받은 파일은 바로 처리되게
+            log(base, f"fetch: 내려받음 {dst.name} ({dst.stat().st_size // 1_000_000}MB)")
+        except Exception as e:
+            log(base, f"fetch: {rel} 실패({type(e).__name__})")
+            try:
+                part.unlink()
+            except OSError:
+                pass
+    tmp = base / "allow.txt.tmp"
+    tmp.write_text("# 공개 미러 index.txt 에서 자동 생성 — 직접 고치지 마세요\n" + "\n".join(names) + "\n", encoding="utf-8")
+    os.replace(tmp, base / "allow.txt")
+
+
 def load_allow(base: Path) -> set[str]:
     p = base / "allow.txt"
     if not p.exists():
@@ -179,6 +228,7 @@ def encode_segment(profile: str, src: Path, out: Path, bg: Path | None) -> int:
 
 def cmd_build(a: argparse.Namespace) -> int:
     base = Path(a.base)
+    fetch_published(base, a.fetch_base)
     refresh_allow(base, a.allow_src)
     allow = load_allow(base)
     state = load_state(base)
@@ -308,6 +358,7 @@ def main() -> int:
     b.add_argument("--bg", help="agkun: 배경 루프 영상 경로")
     b.add_argument("--watch", nargs="*", help="추가 감시 폴더 (예: agkun-hub\\jobs\\out)")
     b.add_argument("--max", type=int, default=0, help="이번 실행에서 최대 몇 개 인코딩 (0=제한 없음)")
+    b.add_argument("--fetch-base", help="공개 미러 pc-setup 주소 — lowpoly-segments/index.txt 의 파일을 받아 incoming/ 에 넣고 허용 목록으로 씀")
     b.add_argument("--allow-src", help="허용 목록 원본(파일 경로 또는 https 주소) — 매번 받아서 allow.txt 갱신")
     b.add_argument("--min-seconds", type=float, default=0, help="이보다 짧은 파일은 제외 (lowpoly: 120 권장)")
     b.add_argument("--exclude", nargs="*", default=["_upload", ".part", "agkun-hook"], help="이름에 들어 있으면 제외")

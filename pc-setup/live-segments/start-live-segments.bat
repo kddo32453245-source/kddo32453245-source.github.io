@@ -25,6 +25,7 @@ set "WATCH="
 set "MAXSEC=41400"
 set "ALLOWSRC="
 set "MINSEC=0"
+set "FETCHBASE="
 if exist "%BASE%\segments.cfg" (
   for /f "usebackq eol=# tokens=1,* delims==" %%A in ("%BASE%\segments.cfg") do (
     if /i "%%A"=="profile" set "PROFILE=%%B"
@@ -33,6 +34,7 @@ if exist "%BASE%\segments.cfg" (
     if /i "%%A"=="max_seconds" set "MAXSEC=%%B"
     if /i "%%A"=="allow_src" set "ALLOWSRC=%%B"
     if /i "%%A"=="min_seconds" set "MINSEC=%%B"
+    if /i "%%A"=="fetch_base" set "FETCHBASE=%%B"
   )
 )
 if defined BG if not exist "%BG%" if exist "%BASE%\%BG%" set "BG=%BASE%\%BG%"
@@ -60,6 +62,7 @@ set "BUILDARGS=build --profile %PROFILE%"
 if defined BG set "BUILDARGS=!BUILDARGS! --bg "%BG%""
 if defined WATCH set "BUILDARGS=!BUILDARGS! --watch "%WATCH%""
 if defined ALLOWSRC set "BUILDARGS=!BUILDARGS! --allow-src "%ALLOWSRC%""
+if defined FETCHBASE set "BUILDARGS=!BUILDARGS! --fetch-base "%FETCHBASE%""
 set "BUILDARGS=!BUILDARGS! --min-seconds %MINSEC%"
 start "segments-build" /b /low %PY% "%BASE%\live_segments.py" --base "%BASE%" !BUILDARGS!
 
