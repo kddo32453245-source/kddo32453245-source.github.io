@@ -96,7 +96,7 @@ try {
         $bgSrc = $null
         foreach ($c in $cands) {
             foreach ($p in @((Join-Path $c ('assets\' + $bgName)), (Join-Path $c $bgName))) {
-                if ((Test-Path -LiteralPath $p) -and ((Get-Item -LiteralPath $p).Length -gt 0)) { $bgSrc = $p; break }
+                if ((Test-Path -LiteralPath $p) -and ((Get-Item -LiteralPath $p).Length -gt 1048576)) { $bgSrc = $p; break }
             }
             if ($bgSrc) { break }
         }
@@ -107,7 +107,9 @@ try {
             # 기존 폴더에 없을 때만 공개 미러(pc1-live/assets)에서 같은 파일을 내려받음 — 기존 폴더는 건드리지 않음
             $bgUrl = 'https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/pc-setup/pc1-live/assets/' + $bgName
             try {
-                Invoke-WebRequest -Uri ($bgUrl + '?t=' + $stamp) -UseBasicParsing -TimeoutSec 180 -OutFile $bgDest
+                $bgPart = $bgDest + '.part'
+                Invoke-WebRequest -Uri ($bgUrl + '?t=' + $stamp) -UseBasicParsing -TimeoutSec 180 -OutFile $bgPart
+                Move-Item -LiteralPath $bgPart -Destination $bgDest -Force
                 Write-Ok '배경 영상을 기존 폴더에서 못 찾아 공개 미러에서 내려받음 (같은 파일)'
             } catch {
                 Write-Note ('배경 영상을 준비하지 못했습니다: ' + $_.Exception.Message)
