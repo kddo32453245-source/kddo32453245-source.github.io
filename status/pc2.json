@@ -2,10 +2,26 @@
  "counts": {
   "fail": 0,
   "late": 0,
-  "ok": 0
+  "ok": 3
  },
  "pc": "PC2",
- "tasks": {},
- "ts": 1797765302,
- "updated": "2026-12-20 20:15"
+ "tasks": {
+  "extras-kit": {
+   "age_min": 17,
+   "last": "2026-12-20 20:29",
+   "state": "ok"
+  },
+  "postman": {
+   "age_min": 5,
+   "last": "2026-12-20 20:40",
+   "state": "ok"
+  },
+  "worker": {
+   "age_min": 5,
+   "last": "2026-12-20 20:40",
+   "state": "ok"
+  }
+ },
+ "ts": 1797767156,
+ "updated": "2026-12-20 20:45"
 }
