@@ -26,10 +26,15 @@ from pathlib import Path
 AUDIO = {".wav", ".mp3", ".m4a", ".flac"}
 
 
+CHILD_ENV = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+
+
 def run(cmd: list[str], timeout: int) -> int:
     kw = {"creationflags": 0x00004000} if os.name == "nt" else {}
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, **kw)
+        # 하위 출력은 UTF-8 로 읽는다 (윈도우 기본 cp949 로 읽으면 한글·이모지에서 UnicodeDecodeError)
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           env=CHILD_ENV, timeout=timeout, **kw)
         if r.returncode != 0:
             sys.stderr.write((r.stderr or r.stdout)[-800:] + "\n")
         return r.returncode
@@ -44,7 +49,13 @@ def main() -> int:
     ap.add_argument("--out-name", default="out", help="결과 폴더 이름 (masters 브랜치는 kits)")
     ap.add_argument("--max", type=int, default=2)
     ap.add_argument("--no-whisper", action="store_true")
+    ap.add_argument("--dry-run", action="store_true", help="처리할 곡만 보여 주고 아무것도 만들지 않음 (검증용)")
     a = ap.parse_args()
+    for st in (sys.stdout, sys.stderr):
+        try:
+            st.reconfigure(encoding="utf-8", errors="replace")  # cp949 콘솔·로그 리다이렉트에서도 멈추지 않게
+        except Exception:
+            pass
     base, tools = Path(a.base), Path(a.tools)
     inc, outr = base / "incoming", base / a.out_name
     inc.mkdir(parents=True, exist_ok=True)
@@ -62,6 +73,12 @@ def main() -> int:
             continue
         out = outr / src.stem
         if (out / "done.json").exists():
+            continue
+        if a.dry_run:
+            print(f"[대상] {src.name}")
+            done += 1
+            if done >= a.max:
+                break
             continue
         out.mkdir(parents=True, exist_ok=True)
         print(f"[시작] {src.name}")
@@ -87,7 +104,7 @@ def main() -> int:
         done += 1
         if done >= a.max:
             break
-    print(f"release_kit: 처리 {done}곡")
+    print(f"release_kit: {'대상' if a.dry_run else '처리'} {done}곡")
     return 0
 
 

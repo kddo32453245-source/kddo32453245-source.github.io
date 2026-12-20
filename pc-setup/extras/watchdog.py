@@ -40,6 +40,14 @@ SITES = [
     ("자료실", "https://kddo32453245-source.github.io/library/"),
     ("Gumroad", "https://kddocean.gumroad.com"),
 ]
+# 봇 확인 화면(403/429)일 때 한 번 더 확인할 공개 페이지 — 이게 열리면 사이트는 정상
+FALLBACK = {
+    "Gumroad": "https://kddocean.gumroad.com/l/saju-practical-guide-ko",
+}
+# 403/429 응답이 '봇 확인 화면'인지 가리는 표시 (Cloudflare 등). 이 표시가 없으면 진짜 접근 오류로 본다
+CHALLENGE_MARKERS = ("cf-chl", "challenge-platform", "just a moment", "attention required",
+                     "cf_chl_opt", "captcha", "verify you are human", "checking your browser")
+UNKNOWN_ALERT_N = 36  # '확인 불가'가 연속 36회(약 3시간)면 한 번 알림 — 꺼짐 알림과 구분
 PC2_STATUS = "https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/status/pc2.json"
 SELF_URL = "https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/pc-setup/extras/watchdog.py"
 PC2_STALE_MIN = 75   # 우체부가 30분마다 갱신 + 캐시 여유
@@ -55,6 +63,47 @@ def get(url: str, timeout: int = 25) -> tuple[int, str]:
         if r.headers.get("Content-Encoding") == "gzip":
             body = gzip.decompress(body)
         return r.status, body.decode("utf-8", "replace")
+
+
+def is_challenge(e: HTTPError) -> bool:
+    """403/429 가 봇 확인 화면인지 (헤더·본문 표시로 판정). 표시가 없으면 False = 진짜 오류"""
+    if e.code not in (403, 429):
+        return False
+    hdr = {k.lower(): str(v).lower() for k, v in (e.headers or {}).items()}
+    if hdr.get("cf-mitigated") == "challenge":
+        return True
+    try:
+        body = e.read(200_000)
+        if (e.headers or {}).get("Content-Encoding") == "gzip":
+            body = gzip.decompress(body)
+        text = body.decode("utf-8", "replace").lower()
+    except Exception:
+        text = ""
+    return any(m in text for m in CHALLENGE_MARKERS)
+
+
+def check_site(name: str, url: str) -> tuple[bool | None, str]:
+    """True=정상 · False=실패(알림 대상) · None=판정 보류(WARN 미확인)"""
+    try:
+        st, _ = get(url)
+        return (200 <= st < 400, f"HTTP {st}")
+    except HTTPError as e:
+        if not is_challenge(e):
+            return (False, f"HTTP {e.code}")  # 봇 확인 화면이 아닌 403 포함 → 진짜 실패
+        fb = FALLBACK.get(name)
+        if fb:
+            try:
+                st2, _ = get(fb)
+                if 200 <= st2 < 400:
+                    return (True, f"HTTP {e.code} 봇 확인(접근 제한) · 상품 페이지 HTTP {st2} 정상")
+            except HTTPError as e2:
+                if not is_challenge(e2):
+                    return (False, f"HTTP {e.code} 봇 확인 · 상품 페이지 HTTP {e2.code} 실패")
+            except (URLError, TimeoutError, OSError):
+                pass
+        return (None, f"WARN 미확인: 봇 확인 화면(HTTP {e.code})")
+    except (URLError, TimeoutError, OSError) as e:
+        return (None, f"확인 실패 {type(e).__name__}")
 
 
 def is_live(html: str) -> bool:
@@ -87,13 +136,7 @@ def check_all() -> dict[str, tuple[bool, str]]:
     except (URLError, TimeoutError, OSError, ValueError) as e:
         res["PC 2"] = (None, f"확인 실패 {type(e).__name__}")
     for name, url in SITES:
-        try:
-            st, _ = get(url)
-            res[name] = (200 <= st < 400, f"HTTP {st}")
-        except HTTPError as e:
-            res[name] = (False, f"HTTP {e.code}")
-        except (URLError, TimeoutError, OSError) as e:
-            res[name] = (None, f"확인 실패 {type(e).__name__}")
+        res[name] = check_site(name, url)
     return res
 
 
@@ -138,20 +181,32 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=True)
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--dry-run", action="store_true", help="점검만 하고 알림·상태 저장 안 함 (검증용)")
+    ap.add_argument("--once", action="store_true", help="1회 점검 (기본 동작과 같음, 호환용)")
     a = ap.parse_args()
+    for st in (sys.stdout, sys.stderr):
+        try:
+            st.reconfigure(encoding="utf-8", errors="replace")  # cp949 콘솔에서도 한글·이모지로 멈추지 않게
+        except Exception:
+            pass
     base = Path(a.base)
     cfg = json.loads((base / "config.json").read_text(encoding="utf-8"))
     sp = base / "state.json"
     state = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
     now = time.time()
     stamp = datetime.now(KST).strftime("%m-%d %H:%M")
-    self_update(base)
+    if not a.dry_run:
+        self_update(base)
     if a.test:
         ok = notify(cfg, "AGKUN 관제실", f"[{stamp}] 시험 알림이에요. 이게 보이면 연결 완료.")
         print("시험 알림", "OK" if ok else "실패")
         return 0 if ok else 1
 
     res = check_all()
+    if a.dry_run:
+        for k, v in res.items():
+            print(f"{k}: {'OK' if v[0] else ('WARN' if v[0] is None else 'FAIL')} — {v[1]}")
+        return 0
     # 내 PC 인터넷이 통째로 안 되면(전부 확인 실패) 알림 없이 끝냄
     if all(v[0] is None for v in res.values()):
         print(f"[{stamp}] 전부 확인 실패 — 이 PC 인터넷 문제로 보고 판정 보류")
@@ -160,13 +215,17 @@ def main() -> int:
     for name, (ok, why) in res.items():
         s = state.get(name, {"down": False, "fails": 0, "last_alert": 0})
         if ok is None:
+            s["unknown"] = s.get("unknown", 0) + 1
+            if s["unknown"] == UNKNOWN_ALERT_N:
+                alerts.append(("확인 불가 지속", name, why))
             state[name] = s
             continue
         if ok:
             if s["down"]:
                 alerts.append(("복구", name, why))
-            s = {"down": False, "fails": 0, "last_alert": 0}
+            s = {"down": False, "fails": 0, "last_alert": 0, "unknown": 0}
         else:
+            s["unknown"] = 0
             s["fails"] = s.get("fails", 0) + 1
             if not s["down"] and s["fails"] >= FAILS_TO_ALERT:
                 s["down"] = True
@@ -177,10 +236,13 @@ def main() -> int:
                 alerts.append(("계속 꺼짐", name, why))
         state[name] = s
     for kind, name, why in alerts:
-        high = kind != "복구"
+        high = kind not in ("복구", "확인 불가 지속")
         notify(cfg, f"AGKUN 관제실 · {name} {kind}", f"[{stamp}] {name}: {why}", "high" if high else "default")
     sp.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
     line = f"[{stamp}] " + " · ".join(f"{k}={'OK' if v[0] else ('?' if v[0] is None else 'X')}" for k, v in res.items())
+    warns = [f"{k}({v[1]})" for k, v in res.items() if v[0] is None and "WARN" in v[1]]
+    if warns:
+        line += " | WARN: " + ", ".join(warns)
     if alerts:
         line += " | 알림: " + ", ".join(f"{n} {k}" for k, n, _ in alerts)
     print(line)
