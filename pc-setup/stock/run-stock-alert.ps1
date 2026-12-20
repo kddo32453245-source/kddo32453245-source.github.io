@@ -97,7 +97,7 @@ try {
 } catch { L '    (표 표시 실패 - latest.json 은 만들어짐)' 'Yellow' }
 
 # 5) 저장소에 올리기 (실패해도 결과는 PC 에 남음)
-if ($NoPush) { L '5/5 저장소 올리기 건너뜀(-NoPush)' 'Yellow' }
+if ($NoPush -or -not (Test-Path (Join-Path $Hub '.git'))) { L '5/5 저장소 올리기 건너뜀 (결과는 이 PC 에만 저장)' 'Yellow' }
 else {
     $gc = Get-Command git -ErrorAction SilentlyContinue
     if (-not $gc) { L 'X git 없음 - 저장소 올리기 건너뜀' 'Yellow' }
