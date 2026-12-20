@@ -1,4 +1,4 @@
-# PC 2 — Lowpoly 라이브 정지(→ PC 1로 이전) + AGKUN 조각 라이브 준비 (AG-20261220-PC-02 §9, 대표 결정 12/20 17:08)
+﻿# PC 2 — Lowpoly 라이브 정지(→ PC 1로 이전) + AGKUN 조각 라이브 준비 (AG-20261220-PC-02 §9, 대표 결정 12/20 17:08)
 # 사용: irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/pc-setup/live-segments/install-pc2-agkun-live.ps1 -UseBasicParsing | iex
 # - AGKUN 음원은 GitHub masters 브랜치(incoming/)에서 자동으로 가져옴 (PC 2 의 agkun-masters 폴더)
 # - 송출은 자동으로 시작하지 않음: 비공개 테스트 뒤 바탕화면 'AGKUN 조각 라이브 시작' 더블클릭
