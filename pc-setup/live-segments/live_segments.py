@@ -80,6 +80,29 @@ def save_state(base: Path, state: dict) -> None:
     os.replace(tmp, d / "segments.json")
 
 
+def refresh_allow(base: Path, src: str | None) -> None:
+    """허용 목록을 원본(파일 경로 또는 https 주소)에서 받아 base/allow.txt 로 갱신.
+    실패하면 기존 allow.txt 를 그대로 둔다(빈 목록으로 덮어쓰지 않음)."""
+    if not src:
+        return
+    try:
+        if src.startswith("https://"):
+            from urllib.request import urlopen
+            with urlopen(src + ("&" if "?" in src else "?") + f"t={int(time.time())}", timeout=30) as r:
+                text = r.read(500_000).decode("utf-8-sig")
+        else:
+            text = Path(src).read_text(encoding="utf-8-sig")
+        names = [l for l in text.splitlines() if l.strip() and not l.strip().startswith("#")]
+        if not names:
+            log(base, "allow: 원본이 비어 있어 기존 목록 유지")
+            return
+        tmp = base / "allow.txt.tmp"
+        tmp.write_text(text, encoding="utf-8")
+        os.replace(tmp, base / "allow.txt")
+    except Exception as e:  # 네트워크·경로 문제
+        log(base, f"allow: 원본 갱신 실패({type(e).__name__}) — 기존 목록 유지")
+
+
 def load_allow(base: Path) -> set[str]:
     p = base / "allow.txt"
     if not p.exists():
@@ -156,6 +179,7 @@ def encode_segment(profile: str, src: Path, out: Path, bg: Path | None) -> int:
 
 def cmd_build(a: argparse.Namespace) -> int:
     base = Path(a.base)
+    refresh_allow(base, a.allow_src)
     allow = load_allow(base)
     state = load_state(base)
     known = {s["src_sha1"] for s in state["segments"]}
@@ -180,6 +204,10 @@ def cmd_build(a: argparse.Namespace) -> int:
                     continue
                 if src.stem not in allow:
                     continue  # 허용 목록에 없는 파일(미발매·미공개)은 조용히 건너뜀
+                if any(x in src.name for x in (a.exclude or [])):
+                    continue  # 쇼츠·업로드용 사본 등 제외
+                if a.min_seconds and probe_duration(src) < a.min_seconds:
+                    continue  # 짧은 영상(쇼츠)은 라이브 조각으로 쓰지 않음
                 # 복사 중인 파일 보호: 2분 이상 크기 변화 없을 때만
                 if time.time() - src.stat().st_mtime < 120:
                     continue
@@ -280,6 +308,9 @@ def main() -> int:
     b.add_argument("--bg", help="agkun: 배경 루프 영상 경로")
     b.add_argument("--watch", nargs="*", help="추가 감시 폴더 (예: agkun-hub\\jobs\\out)")
     b.add_argument("--max", type=int, default=0, help="이번 실행에서 최대 몇 개 인코딩 (0=제한 없음)")
+    b.add_argument("--allow-src", help="허용 목록 원본(파일 경로 또는 https 주소) — 매번 받아서 allow.txt 갱신")
+    b.add_argument("--min-seconds", type=float, default=0, help="이보다 짧은 파일은 제외 (lowpoly: 120 권장)")
+    b.add_argument("--exclude", nargs="*", default=["_upload", ".part", "agkun-hook"], help="이름에 들어 있으면 제외")
     c = sub.add_parser("concat")
     c.add_argument("--max-seconds", type=int, default=41400)
     c.add_argument("--seed", type=int)

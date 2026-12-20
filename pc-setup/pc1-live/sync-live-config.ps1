@@ -113,10 +113,15 @@ function Invoke-SyncPass {
     $changed = $false
     foreach ($k in $restartKeys) { if ([string]$old[$k] -ne [string]$new[$k]) { $changed = $true } }
     if ($changed) {
-        $procs = @(Get-Process -Name 'ffmpeg' -ErrorAction SilentlyContinue)
+        # 이 폴더(AGKUN-Live) 송출 FFmpeg 만 재시작 — 다른 FFmpeg(자동 업로드·조각 송출·렌더)는 건드리지 않음 (2026-12-20 수정)
+        $procs = @()
+        try {
+            # 기존 송출 = 유튜브 rtmp 로 보내는 FFmpeg 중 조각 송출(-f concat)·Lowpoly 가 아닌 것
+            $procs = @(Get-CimInstance Win32_Process -Filter "Name='ffmpeg.exe'" -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -and ($_.CommandLine -like '*rtmp*') -and ($_.CommandLine -notlike '*-f concat*') -and ($_.CommandLine -notlike '*owpoly*') })
+        } catch { Write-Log ('프로세스 조회 실패: ' + $_.Exception.Message) }
         if ($procs.Count -gt 0) {
-            Write-Log ('설정 변경 -> 방송 중 FFmpeg 재시작 (' + $procs.Count + '개)')
-            foreach ($p in $procs) { try { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue } catch { } }
+            Write-Log ('설정 변경 -> AGKUN 송출 FFmpeg 재시작 (' + $procs.Count + '개 · 다른 ffmpeg 는 유지)')
+            foreach ($p in $procs) { try { Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue } catch { } }
         } else {
             Write-Log '설정 변경 저장 (지금은 방송 꺼져 있음 - 다음 시작 때 적용)'
         }

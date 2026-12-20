@@ -23,12 +23,16 @@ set "PROFILE=agkun"
 set "BG="
 set "WATCH="
 set "MAXSEC=41400"
+set "ALLOWSRC="
+set "MINSEC=0"
 if exist "%BASE%\segments.cfg" (
   for /f "usebackq eol=# tokens=1,* delims==" %%A in ("%BASE%\segments.cfg") do (
     if /i "%%A"=="profile" set "PROFILE=%%B"
     if /i "%%A"=="bg" set "BG=%%B"
     if /i "%%A"=="watch" set "WATCH=%%B"
     if /i "%%A"=="max_seconds" set "MAXSEC=%%B"
+    if /i "%%A"=="allow_src" set "ALLOWSRC=%%B"
+    if /i "%%A"=="min_seconds" set "MINSEC=%%B"
   )
 )
 if defined BG if not exist "%BG%" if exist "%BASE%\%BG%" set "BG=%BASE%\%BG%"
@@ -45,11 +49,18 @@ if not defined KEY (
   exit /b 1
 )
 
+rem 0) 예전 3분 동기화 끄기 — 예전 sync 가 설정 바뀔 때 FFmpeg 를 끄면서 이 송출까지 건드리지 않게
+if /i "%PROFILE%"=="agkun" schtasks /Change /TN "AGKUN-Live-ConfigSync" /DISABLE >nul 2>&1
+if /i "%PROFILE%"=="lowpoly" schtasks /Change /TN "Lowpoly-Live-ConfigSync" /DISABLE >nul 2>&1
+if not exist "%BASE%\logs" mkdir "%BASE%\logs"
+
 :loop
 rem 1) 새 조각 만들기 — 백그라운드, 낮은 우선순위 (송출을 기다리게 하지 않음)
 set "BUILDARGS=build --profile %PROFILE%"
 if defined BG set "BUILDARGS=!BUILDARGS! --bg "%BG%""
 if defined WATCH set "BUILDARGS=!BUILDARGS! --watch "%WATCH%""
+if defined ALLOWSRC set "BUILDARGS=!BUILDARGS! --allow-src "%ALLOWSRC%""
+set "BUILDARGS=!BUILDARGS! --min-seconds %MINSEC%"
 start "segments-build" /b /low %PY% "%BASE%\live_segments.py" --base "%BASE%" !BUILDARGS!
 
 rem 2) 목록 새로 섞기 (1초 이내)
