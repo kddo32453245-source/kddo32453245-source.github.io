@@ -1,4 +1,4 @@
-﻿# 주식 후보 알림 — git 없이 한 방 설치·실행 (PC 2) · AG-20261220-STOCK-01
+# 주식 후보 알림 — git 없이 한 방 설치·실행 (PC 2) · AG-20261220-STOCK-01
 # 사용: irm https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-source.github.io/main/pc-setup/stock/get-stock-alert.ps1 -UseBasicParsing | iex
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
