@@ -197,34 +197,38 @@ gtag('config', 'G-QCHPNYB4LP', { page_title: 'AI 완료 검증 카드 (무료)',
 
   /* print / PDF — header + sections 2~4 only, A4 1 page */
   @media print{
-    @page{size:A4;margin:12mm}
-    body{background:#fff !important;color:#111 !important;font-size:12px}
+    @page{size:A4;margin:10mm}
+    body{background:#fff !important;color:#111 !important;font-size:11px}
     .wrap{max-width:none;padding:0}
     .no-print{display:none !important}
-    .top{margin-bottom:10px}
+    .top{margin-bottom:6px !important}
+    .brand{font-size:12px !important}
     .brand b,.eyebrow,.sec-title,.f-brand,h1 .o{color:#c93d0f !important}
-    .pill{border-color:#bbb !important;background:#fff !important;color:#333 !important}
-    h1{font-size:24px !important;line-height:1.15 !important}
-    .sub{margin-top:6px !important;font-size:13px !important;color:#111 !important}
-    .meta{margin-top:8px !important}
-    .meta span{border-color:#bbb !important;background:#fff !important;color:#333 !important}
-    .sec-title{margin:14px 0 8px !important;font-size:11px !important}
-    .sec-desc{color:#333 !important;margin-bottom:8px !important}
-    .tpl{background:#fff !important;border-color:#bbb !important;padding:9px 11px !important;margin-top:7px !important;break-inside:avoid;page-break-inside:avoid}
-    .tpl-head{margin-bottom:5px !important}
-    .tpl-name{font-size:12.5px !important}
-    .tpl-name small{color:#555 !important}
-    .tpl-text{background:#f7f7f7 !important;border-color:#bbb !important;color:#111 !important;font-size:11px !important;line-height:1.6 !important;padding:8px 10px !important}
-    .tpl-text.main{font-size:11.5px !important}
-    .checklist{background:#fff !important;border-color:#bbb !important;padding:0 11px !important;break-inside:avoid;page-break-inside:avoid}
-    .check{border-top-color:#ddd !important;padding:7px 0 !important}
-    .check-box{border-color:#555 !important;background:#fff !important;color:#111 !important;width:15px !important;height:15px !important;border-radius:4px !important;font-size:11px !important}
+    .pill{border-color:#bbb !important;background:#fff !important;color:#333 !important;font-size:10px !important;padding:3px 8px !important}
+    .eyebrow{margin-bottom:4px !important;font-size:9.5px !important}
+    h1{font-size:21px !important;line-height:1.12 !important}
+    .sub{margin-top:4px !important;font-size:12px !important;color:#111 !important}
+    .lead{margin-top:3px !important;font-size:10.5px !important;line-height:1.45 !important;color:#333 !important}
+    .meta{margin-top:5px !important;gap:4px !important}
+    .meta span{border-color:#bbb !important;background:#fff !important;color:#333 !important;font-size:9.5px !important;padding:2px 6px !important}
+    .sec-title{margin:9px 0 4px !important;font-size:10.5px !important}
+    .sec-desc{color:#333 !important;margin-bottom:5px !important;font-size:10.5px !important;line-height:1.45 !important}
+    .tpl{background:#fff !important;border-color:#bbb !important;padding:6px 9px !important;margin-top:4px !important;break-inside:avoid;page-break-inside:avoid}
+    .tpl-head{margin-bottom:3px !important}
+    .tpl-name{font-size:11.5px !important}
+    .tpl-name small{color:#555 !important;font-size:9.5px !important}
+    .tpl-text{background:#f7f7f7 !important;border-color:#bbb !important;color:#111 !important;font-size:10.5px !important;line-height:1.5 !important;padding:5px 8px !important}
+    .tpl-text.main{font-size:11px !important}
+    .checklist{background:#fff !important;border-color:#bbb !important;padding:0 9px !important;break-inside:avoid;page-break-inside:avoid}
+    .check{border-top-color:#ddd !important;padding:4px 0 !important}
+    .check-box{border-color:#555 !important;background:#fff !important;color:#111 !important;width:13px !important;height:13px !important;border-radius:3px !important;font-size:10px !important}
     .check input:checked + .check-box{background:#fff !important;border-color:#555 !important;color:#111 !important}
-    .check-text{font-size:11.5px !important;color:#111 !important}
+    .check-text{font-size:10.5px !important;line-height:1.4 !important;color:#111 !important}
     .check input:checked ~ .check-text{color:#111 !important}
     a[href]::after{content:" (" attr(href) ")";font-size:.85em;color:#555}
-    footer{margin-top:14px !important;padding-top:8px !important;border-top-color:#bbb !important}
-    .f-brand{color:#c93d0f !important}
+    footer{margin-top:8px !important;padding-top:5px !important;border-top-color:#bbb !important}
+    .f-brand{color:#c93d0f !important;margin-bottom:2px !important;font-size:11px !important}
+    .copy{margin-top:4px !important;font-size:9.5px !important}
   }
 </style>
 </head>
