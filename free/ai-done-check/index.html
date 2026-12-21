@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- Google tag (gtag.js) — 방문자 통계용 익명 분석 (GA4: G-QCHPNYB4LP) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QCHPNYB4LP"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-QCHPNYB4LP', { page_title: 'AI 완료 검증 카드 (무료)', page_path: '/free/ai-done-check/' });
+</script>
+<title>AI '완료' 검증 카드 — 복붙 1줄 프롬프트 + 30초 체크리스트 | AGKUN AI 팁 #09</title>
+<meta name="description" content="AI나 스크립트가 &quot;완료&quot;라고 해도, 실패한 단계를 건너뛰고 마지막 단계 성공만 보고 &quot;완료&quot;가 찍혔을 수 있어요. &quot;완료&quot;라는 말 말고 증거를 받으세요. 복붙 1줄 검증 프롬프트, 상황별 프롬프트 3종, 30초 체크리스트 5항목을 담은 무료 카드.">
+<meta name="author" content="AGKUN">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#12100e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AGKUN">
+<meta property="og:title" content="AI '완료' 검증 카드 — 무료">
+<meta property="og:description" content="&quot;완료&quot;라는 말 말고, 증거를 받으세요. 복붙 1줄 + 30초 체크. AI·스크립트의 '완료'를 확인하는 무료 검증 카드.">
+<meta property="og:url" content="https://kddo32453245-source.github.io/free/ai-done-check/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI '완료' 검증 카드 — 무료">
+<meta name="twitter:description" content="AI가 &quot;완료&quot;라고 하면 딱 한 마디, 증거 보여줘. 복붙 1줄 프롬프트 + 30초 체크리스트.">
+<link rel="canonical" href="https://kddo32453245-source.github.io/free/ai-done-check/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312100e'/%3E%3Crect x='18' y='18' width='28' height='28' rx='4' fill='%23ff5a2b'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#12100e; --bg2:#1c1916; --card:#1b1815; --card2:#221e1a;
+    --ink:#f7f2e8; --muted:#a59d92; --line:rgba(255,255,255,.10);
+    --orange:#ff5a2b; --amber:#ffb45e; --green:#5fe8a3; --red:#ff8a73;
+    --orange-soft:rgba(255,90,43,.13); --green-soft:rgba(95,232,163,.10);
+    --mono:'DejaVu Sans Mono','Menlo','Consolas',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;overflow-x:hidden}
+  body{
+    min-height:100vh;
+    background:radial-gradient(120% 60% at 50% 0%, var(--bg2) 0%, var(--bg) 58%) no-repeat, var(--bg);
+    color:var(--ink);
+    font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  a{color:inherit}
+  .wrap{max-width:560px;margin:0 auto;padding:18px 18px 56px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:26px}
+  .brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;letter-spacing:.08em}
+  .brand i{display:inline-block;width:11px;height:11px;border-radius:2px;background:var(--orange)}
+  .brand b{color:var(--orange);font-weight:800;letter-spacing:.02em}
+  .pill{font-size:11.5px;font-weight:700;color:var(--ink);border:1px solid var(--line);
+    background:rgba(255,255,255,.04);border-radius:999px;padding:5px 11px;white-space:nowrap}
+
+  /* hero */
+  .eyebrow{margin:0 0 10px;font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--orange)}
+  h1{margin:0;font-size:clamp(28px,8.2vw,38px);line-height:1.18;font-weight:900;letter-spacing:-.02em}
+  h1 .o{color:var(--orange)}
+  .sub{margin:14px 0 0;font-size:15px;font-weight:700;color:var(--ink)}
+  .lead{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+  .meta span{font-size:11.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);
+    border-radius:8px;padding:4px 9px;background:rgba(255,255,255,.03)}
+
+  /* action buttons */
+  .actions{display:grid;gap:10px;margin:22px 0 8px}
+  .copy-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    padding:17px 14px;border:0;border-radius:16px;cursor:pointer;
+    background:linear-gradient(180deg,#ff6a3c,#ff4f1f);
+    color:#fff;font-family:inherit;font-size:17px;font-weight:900;letter-spacing:-.01em;
+    box-shadow:0 10px 26px rgba(255,90,43,.30), inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .copy-btn:active{transform:scale(.985);filter:brightness(.96)}
+  .copy-btn svg{flex:0 0 auto;width:19px;height:19px}
+  .copy-btn.copied{background:linear-gradient(180deg,#3fbf7f,#2a9d66);box-shadow:0 10px 26px rgba(63,191,127,.28)}
+  .copy-btn.compact{margin-top:11px;padding:14px 14px;font-size:15.5px;border-radius:13px;box-shadow:0 8px 20px rgba(255,90,43,.22), inset 0 1px 0 rgba(255,255,255,.25)}
+  .print-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    padding:15px 14px;border-radius:16px;cursor:pointer;
+    border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    font-family:inherit;font-size:15px;font-weight:800;
+  }
+  .print-btn:active{transform:scale(.985)}
+  .print-btn svg{width:18px;height:18px}
+  .actions-note{margin:2px 2px 0;text-align:center;font-size:12px;color:var(--muted)}
+
+  /* sections */
+  .sec-title{display:flex;align-items:center;gap:8px;margin:34px 0 12px;
+    font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--orange);text-transform:uppercase}
+  .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+  .sec-desc{margin:-4px 2px 12px;font-size:12.5px;color:var(--muted);line-height:1.65}
+
+  /* 1 · actual case */
+  .case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .case ol{margin:0;padding-left:19px}
+  .case li{font-size:13px;color:var(--ink);line-height:1.68;margin-top:7px}
+  .case li:first-child{margin-top:0}
+  .case li b{font-weight:800;color:var(--ink)}
+  .case-k{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--orange-soft);
+    border:1px solid rgba(255,90,43,.3);font-size:12.5px;font-weight:700;line-height:1.6}
+  .log-cap{margin:14px 2px 0;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  .log{background:#0e0c0a;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:7px;
+    font-family:var(--mono);font-size:11.5px;line-height:1.8;color:var(--ink)}
+  .log div{white-space:pre-wrap;word-break:break-word}
+  .log .l-dim{color:var(--muted)}
+  .log .l-err{color:var(--red)}
+  .log .l-last{color:var(--orange);font-weight:800}
+  .log .l-note{color:var(--amber);font-weight:700}
+
+  /* copy blocks */
+  .tpl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:10px}
+  .tpl:first-of-type{margin-top:0}
+  .tpl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .tpl-name{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:900}
+  .tpl-name i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--orange);flex:0 0 auto}
+  .tpl-name small{font-size:11px;font-weight:600;color:var(--muted)}
+  .tpl-copy{appearance:none;flex:0 0 auto;border:1px solid rgba(255,90,43,.5);background:var(--orange-soft);
+    color:var(--orange);font-family:inherit;font-size:12px;font-weight:800;padding:7px 12px;
+    border-radius:999px;cursor:pointer;white-space:nowrap}
+  .tpl-copy:active{transform:scale(.96)}
+  .tpl-copy.copied{background:rgba(63,191,127,.16);border-color:rgba(63,191,127,.6);color:#69d9a2}
+  .tpl-text{margin:0;padding:12px 13px;border-radius:10px;background:#0e0c0a;border:1px solid var(--line);
+    font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--ink);
+    white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+  .tpl-text.main{font-size:12.5px;line-height:1.75}
+
+  /* 4 · checklist */
+  .checklist{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 14px}
+  .check{display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+  .check:first-child{border-top:0}
+  .check input{position:absolute;opacity:0;width:1px;height:1px}
+  .check-box{flex:0 0 auto;width:22px;height:22px;border-radius:7px;border:1.6px solid rgba(255,255,255,.28);
+    background:rgba(255,255,255,.04);margin-top:1px;display:flex;align-items:center;justify-content:center;
+    color:transparent;font-size:13px;font-weight:900;line-height:1;transition:all .12s ease}
+  .check input:focus-visible + .check-box{outline:2px solid var(--orange);outline-offset:2px}
+  .check input:checked + .check-box{background:var(--green);border-color:var(--green);color:#0b2418}
+  .check-text{font-size:13.5px;color:var(--ink);line-height:1.55;font-weight:600}
+  .check input:checked ~ .check-text{color:var(--muted)}
+  .check-progress{margin:10px 2px 0;font-size:12px;font-weight:700;color:var(--muted)}
+  .check-progress.done{color:var(--green)}
+
+  /* 5 · optional commands */
+  .cmd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:10px}
+  .cmd:first-of-type{margin-top:0}
+  .cmd-h{font-size:12.5px;font-weight:800;color:var(--amber);letter-spacing:.02em;margin-bottom:8px}
+  .cmd code{font-family:var(--mono);font-size:12px;background:#0e0c0a;border:1px solid var(--line);border-radius:8px;
+    padding:8px 10px;display:block;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+  .cmd p{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .cmd p b{color:var(--ink);font-weight:800}
+
+  /* 6 · related free sheet */
+  .related{background:linear-gradient(180deg,rgba(255,90,43,.10),rgba(255,90,43,.02));
+    border:1px solid rgba(255,90,43,.36);border-radius:16px;padding:15px 16px}
+  .related p{margin:0;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.6}
+  .related a{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:14px;
+    border-radius:13px;text-decoration:none;background:var(--orange);color:#fff;font-size:15px;font-weight:900;letter-spacing:-.01em}
+  .related a:active{transform:scale(.985)}
+
+  /* 7 · 1/18 kit notice (neutral gray, link-only) */
+  .kit{margin:26px 0 0;padding:17px 16px;border-radius:16px;border:1px solid var(--line);
+    background:rgba(255,255,255,.035)}
+  .kit-badge{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.08em;color:var(--muted);
+    border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+  .kit-d{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.72}
+  .kit-d b{color:var(--ink);font-weight:800}
+  .kit-cta{display:flex;align-items:center;justify-content:center;gap:8px;margin:13px 0 0;padding:13px 14px;
+    border-radius:13px;text-decoration:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    font-size:14.5px;font-weight:800}
+  .kit-cta:active{transform:scale(.985)}
+  .kit-cta svg{width:17px;height:17px;flex:0 0 auto}
+  .kit-sub{margin:8px 2px 0;text-align:center;font-size:11px;color:var(--muted);line-height:1.6}
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);opacity:0;pointer-events:none;
+    background:#f7f2e8;color:#12100e;font-size:13.5px;font-weight:800;padding:11px 18px;border-radius:999px;
+    box-shadow:0 12px 30px rgba(0,0,0,.45);transition:opacity .18s ease, transform .18s ease;z-index:50;white-space:nowrap}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* footer */
+  footer{margin-top:38px;padding-top:22px;border-top:1px solid var(--line);text-align:center}
+  .f-brand{font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--orange);margin:0 0 12px}
+  .f-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+  .f-links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    font-size:13px;font-weight:700;color:var(--ink);padding:10px 15px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card)}
+  .f-links a span{color:var(--muted);font-weight:600}
+  .copy{margin:18px 0 0;font-size:11px;color:var(--muted)}
+  .print-note{margin:6px 0 0;font-size:11px;color:var(--muted)}
+
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+  /* print / PDF — header + sections 2~4 only, A4 1 page */
+  @media print{
+    @page{size:A4;margin:12mm}
+    body{background:#fff !important;color:#111 !important;font-size:12px}
+    .wrap{max-width:none;padding:0}
+    .no-print{display:none !important}
+    .top{margin-bottom:10px}
+    .brand b,.eyebrow,.sec-title,.f-brand,h1 .o{color:#c93d0f !important}
+    .pill{border-color:#bbb !important;background:#fff !important;color:#333 !important}
+    h1{font-size:24px !important;line-height:1.15 !important}
+    .sub{margin-top:6px !important;font-size:13px !important;color:#111 !important}
+    .meta{margin-top:8px !important}
+    .meta span{border-color:#bbb !important;background:#fff !important;color:#333 !important}
+    .sec-title{margin:14px 0 8px !important;font-size:11px !important}
+    .sec-desc{color:#333 !important;margin-bottom:8px !important}
+    .tpl{background:#fff !important;border-color:#bbb !important;padding:9px 11px !important;margin-top:7px !important;break-inside:avoid;page-break-inside:avoid}
+    .tpl-head{margin-bottom:5px !important}
+    .tpl-name{font-size:12.5px !important}
+    .tpl-name small{color:#555 !important}
+    .tpl-text{background:#f7f7f7 !important;border-color:#bbb !important;color:#111 !important;font-size:11px !important;line-height:1.6 !important;padding:8px 10px !important}
+    .tpl-text.main{font-size:11.5px !important}
+    .checklist{background:#fff !important;border-color:#bbb !important;padding:0 11px !important;break-inside:avoid;page-break-inside:avoid}
+    .check{border-top-color:#ddd !important;padding:7px 0 !important}
+    .check-box{border-color:#555 !important;background:#fff !important;color:#111 !important;width:15px !important;height:15px !important;border-radius:4px !important;font-size:11px !important}
+    .check input:checked + .check-box{background:#fff !important;border-color:#555 !important;color:#111 !important}
+    .check-text{font-size:11.5px !important;color:#111 !important}
+    .check input:checked ~ .check-text{color:#111 !important}
+    a[href]::after{content:" (" attr(href) ")";font-size:.85em;color:#555}
+    footer{margin-top:14px !important;padding-top:8px !important;border-top-color:#bbb !important}
+    .f-brand{color:#c93d0f !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand"><i></i>AGKUN <b>AI 팁 #09</b></div>
+    <div class="pill">무료 자료 · 1탭 복사</div>
+  </div>
+
+  <p class="eyebrow">AI DONE CHECK · PROOF CARD</p>
+  <h1>AI '완료'<br><span class="o">검증 카드</span></h1>
+  <p class="sub">"완료"라는 말 말고, 증거를 받으세요. 복붙 1줄 + 30초 체크.</p>
+  <p class="lead">AI나 스크립트가 "완료"라고 해도, 실패한 단계는 건너뛰고 마지막 단계 성공만 보고 "완료"가 찍혔을 수 있어요. 그럴 때 딱 한 마디, "증거 보여줘." 복붙용 1줄 프롬프트와 30초 체크리스트를 그대로 담았어요.</p>
+
+  <div class="meta">
+    <span>복붙 1줄 프롬프트</span>
+    <span>상황별 3종</span>
+    <span>30초 체크리스트 5항목</span>
+    <span>2026-12-21 기준</span>
+  </div>
+
+  <div class="actions no-print">
+    <button type="button" class="copy-btn" data-copy-target="promptMain">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+      <span class="copy-label">1줄 프롬프트 복사하기</span>
+    </button>
+    <button type="button" class="print-btn" id="printBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg>
+      인쇄 · PDF로 저장
+    </button>
+    <p class="actions-note">PDF로 저장할 때는 프롬프트·상황별 3종·체크리스트만 A4 1장으로 깔끔하게 나와요.</p>
+  </div>
+
+  <!-- ===== 섹션 1 · 실제로 있었던 일 ===== -->
+  <div class="sec-title no-print">1 · 실제로 있었던 일</div>
+  <p class="sec-desc no-print">에러 줄 바로 밑에 "올리기 완료"가 찍힌, 실제 업로드 로그에서 있었던 일이에요.</p>
+
+  <div class="case no-print">
+    <ol>
+      <li><b>2026년 12월 20일 19:59</b>, 업로드용 스크립트가 커밋(git commit) 단계에서 실패했어요. 로그에는 <b>UnicodeDecodeError</b>, <b>Author identity unknown</b>, <b>fatal: unable to auto-detect email address</b>가 줄줄이 찍혔어요.</li>
+      <li>그런데 스크립트는 커밋이 성공했는지 <b>확인하지 않았어요.</b> 다음 단계(push) 결과만 보고, 바로 다음 줄에 <b>"올리기 완료"</b>를 출력했어요.</li>
+      <li>실제로 올라간 파일은 <b>0개</b>. 이후 커밋 성공 여부(종료코드)를 확인해서, 실패하면 "완료" 대신 어느 단계가 실패했는지 출력하도록 고쳤어요.</li>
+    </ol>
+    <p class="case-k">원인 한 줄: 실패한 단계는 건너뛰고, 마지막 단계의 성공만 보고 "완료"라고 말한 것.</p>
+  </div>
+
+  <p class="log-cap no-print">실제 로그 인용 · 개인정보(사용자 경로·PC명) 제거, 원문 텍스트 발췌</p>
+  <div class="log no-print" role="figure" aria-label="실제 로그 인용: 커밋 실패 에러 바로 다음 줄에 올리기 완료가 찍힌 부분">
+    <div class="l-dim">… (앞줄 생략)</div>
+    <div class="l-err">UnicodeDecodeError: 'cp949' codec can't decode byte 0xeb …</div>
+    <div class="l-err">Author identity unknown</div>
+    <div class="l-err">*** Please tell me who you are.</div>
+    <div class="l-err">fatal: unable to auto-detect email address (got &lt;PC명&gt;.(none))</div>
+    <div class="l-last">[12-20 19:59:07] 올리기 완료</div>
+  </div>
+
+  <!-- ===== 섹션 2 · 복붙 1줄 프롬프트 ===== -->
+  <div class="sec-title">2 · 복붙 1줄 프롬프트</div>
+  <p class="sec-desc">AI가 "완료"라고 하면, 이 한 줄을 그대로 붙여 넣고 물어보세요.</p>
+
+  <div class="tpl">
+    <div class="tpl-head">
+      <div class="tpl-name"><i></i>메인 · 1줄 검증 프롬프트 <small>AI에 그대로 붙여넣기</small></div>
+      <button type="button" class="tpl-copy no-print" data-copy-target="promptMain">복사</button>
+    </div>
+    <p class="tpl-text main" id="promptMain">방금 "완료"라고 한 작업의 증거를 보여줘: 단계별로 실제 출력 마지막 줄과 성공/실패 여부를 표로 정리하고, 직접 확인 못 한 단계는 "미확인"이라고 적어줘.</p>
+    <button type="button" class="copy-btn compact no-print" data-copy-target="promptMain">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+      <span class="copy-label">이 프롬프트 복사하기</span>
+    </button>
+  </div>
+
+  <!-- ===== 섹션 3 · 상황별 프롬프트 3종 ===== -->
+  <div class="sec-title">3 · 상황별 프롬프트 3종</div>
+  <p class="sec-desc">지금 하고 있는 일에 맞는 것을 골라 쓰세요.</p>
+
+  <div class="tpl">
+    <div class="tpl-head">
+      <div class="tpl-name"><i></i>자동화 · 스크립트 <small>실패를 건너뛰는 코드 찾기</small></div>
+      <button type="button" class="tpl-copy no-print" data-copy-target="promptAuto">복사</button>
+    </div>
+    <p class="tpl-text" id="promptAuto">이 스크립트에서 명령이 실패해도 확인하지 않고 다음으로 넘어가는 곳을 모두 찾아줘. 각 단계가 실패하면 "완료" 대신 어느 단계가 실패했는지 출력하도록 고쳐줘.</p>
+  </div>
+
+  <div class="tpl">
+    <div class="tpl-head">
+      <div class="tpl-name"><i></i>문서 · 작업 목록 <small>요청한 항목 빠짐 확인</small></div>
+      <button type="button" class="tpl-copy no-print" data-copy-target="promptDoc">복사</button>
+    </div>
+    <p class="tpl-text" id="promptDoc">내가 요청한 항목을 하나씩 나열하고, 각각 "반영됨 / 빠짐 / 미확인"으로 표시해줘. 반영됐다면 어디에 반영됐는지 위치도 적어줘.</p>
+  </div>
+
+  <div class="tpl">
+    <div class="tpl-head">
+      <div class="tpl-name"><i></i>업로드 · 게시 <small>열어볼 수 있는 증거 요구</small></div>
+      <button type="button" class="tpl-copy no-print" data-copy-target="promptUpload">복사</button>
+    </div>
+    <p class="tpl-text" id="promptUpload">올렸다면 내가 직접 열어볼 수 있는 증거(링크, 파일명, 커밋 번호, 게시 시각)를 보여줘. 증거가 없으면 "완료"가 아니라 "미확인"이라고 말해줘.</p>
+  </div>
+
+  <!-- ===== 섹션 4 · 30초 체크리스트 ===== -->
+  <div class="sec-title">4 · 30초 체크리스트</div>
+  <p class="sec-desc">"완료"라는 말을 받았을 때, 30초만 이 다섯 가지를 눈으로 확인해 보세요.</p>
+
+  <div class="checklist" role="group" aria-label="30초 체크리스트">
+    <label class="check">
+      <input type="checkbox" class="check-input">
+      <span class="check-box" aria-hidden="true">✓</span>
+      <span class="check-text">"완료" 위쪽 줄에 error · fatal · failed · Traceback 같은 단어가 없는가</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" class="check-input">
+      <span class="check-box" aria-hidden="true">✓</span>
+      <span class="check-text">결과물을 내 눈으로 열어 봤는가 (링크 클릭 / 파일 열기 / 게시물 확인)</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" class="check-input">
+      <span class="check-box" aria-hidden="true">✓</span>
+      <span class="check-text">단계마다 성공·실패가 따로 표시되는가 (마지막 한 줄만 보고 있지 않은가)</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" class="check-input">
+      <span class="check-box" aria-hidden="true">✓</span>
+      <span class="check-text">실패하면 "실패"라고 찍히게 되어 있는가</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" class="check-input">
+      <span class="check-box" aria-hidden="true">✓</span>
+      <span class="check-text">확인 못 한 건 "미확인"으로 남겼는가</span>
+    </label>
+  </div>
+  <p class="check-progress no-print" id="checkCount" aria-live="polite">0 / 5 확인함</p>
+
+  <!-- ===== 섹션 5 · (선택) 명령 한 줄 확인법 ===== -->
+  <div class="sec-title no-print">5 · (선택) 명령 한 줄 확인법</div>
+  <p class="sec-desc no-print">PowerShell·git을 직접 쓰는 분만 보면 되는 선택 항목이에요.</p>
+
+  <div class="cmd no-print">
+    <div class="cmd-h">PowerShell</div>
+    <code>echo $LASTEXITCODE</code>
+    <p>명령 <b>직후에</b> 입력하세요. 결과가 <b>0이 아니면 실패</b>예요.</p>
+  </div>
+  <div class="cmd no-print">
+    <div class="cmd-h">git</div>
+    <code>git log -1 --oneline</code>
+    <p>방금 커밋이 <b>목록에 없으면 커밋이 안 된 것</b>이에요.</p>
+  </div>
+
+  <!-- ===== 섹션 6 · 함께 쓰면 좋은 자료 ===== -->
+  <div class="sec-title no-print">6 · 함께 쓰면 좋은 자료</div>
+  <div class="related no-print">
+    <p>누가 뭘 하는지부터 정하면, 누가 증거를 내야 하는지도 정해집니다.</p>
+    <a href="https://kddo32453245-source.github.io/free/ai-team-role-sheet/" target="_blank" rel="noopener noreferrer" data-label="AI 팀 역할표 받기">AI 팀 역할표 받기 →</a>
+  </div>
+
+  <!-- ===== 섹션 7 · 1/18 키트 공개 예정 알림 (링크형 · 개인정보 수집 없음) ===== -->
+  <div class="kit no-print" id="release-notice">
+    <span class="kit-badge">1/18 공개 예정</span>
+    <p class="kit-d"><b>1월 18일 공개 예정:</b> 「AI 직원 5명, 사람은 승인만: 사고 안 나는 운영 키트」 지금은 판매하지 않습니다. 공개되면 이 페이지에 먼저 알립니다.</p>
+    <a class="kit-cta" href="https://www.youtube.com/@Agkun_Kim" target="_blank" rel="noopener noreferrer" data-label="공개 알림 받기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+      공개 알림 받기
+    </a>
+    <p class="kit-sub">버튼을 누르면 AGKUN 유튜브 채널로 이동해요. 이메일 등 개인정보는 받지 않습니다.</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <p class="sr-only" id="copyStatus" aria-live="polite"></p>
+
+  <!-- ===== 섹션 8 · 푸터 ===== -->
+  <footer>
+    <p class="f-brand">AGKUN</p>
+    <div class="f-links no-print">
+      <a href="https://www.youtube.com/@Agkun_Kim" target="_blank" rel="noopener noreferrer" data-label="AGKUN YouTube">▶ YouTube <span>@Agkun_Kim</span></a>
+      <a href="https://www.instagram.com/agkun_official/" target="_blank" rel="noopener noreferrer" data-label="AGKUN Instagram">◎ Instagram <span>@agkun_official</span></a>
+    </div>
+    <p class="copy">© AGKUN · AI 팁 #09 무료 검증 카드</p>
+    <p class="print-note no-print">상단 '인쇄 · PDF로 저장' 버튼을 누르면 프롬프트와 체크리스트만 A4 1장으로 저장돼요.</p>
+  </footer>
+
+</div>
+<script>
+(function(){
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1900);
+  }
+
+  function copyFromTarget(targetId, btn){
+    var src = document.getElementById(targetId);
+    if (!src) return;
+    var text = (src.innerText || src.textContent || '').replace(/\r\n/g, '\n').trim();
+    var done = function(ok){
+      var status = document.getElementById('copyStatus');
+      if (ok) {
+        if (status) status.textContent = '복사됨';
+        showToast('복사했어요 ✓');
+        if (btn.classList.contains('copy-btn')) {
+          var lbl = btn.querySelector('.copy-label');
+          var prev = lbl.textContent;
+          lbl.textContent = '복사했어요 ✓';
+          btn.classList.add('copied');
+          setTimeout(function(){ lbl.textContent = prev; btn.classList.remove('copied'); }, 1900);
+        } else {
+          var prev2 = btn.textContent;
+          btn.textContent = '복사됨 ✓';
+          btn.classList.add('copied');
+          setTimeout(function(){ btn.textContent = prev2; btn.classList.remove('copied'); }, 1900);
+        }
+      } else {
+        if (status) status.textContent = '복사 실패 — 내용을 길게 눌러 직접 복사해 주세요';
+        showToast('복사 실패 — 길게 눌러 직접 복사해 주세요');
+      }
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy-target]'), function(btn){
+    btn.addEventListener('click', function(){
+      copyFromTarget(btn.getAttribute('data-copy-target'), btn);
+    });
+  });
+
+  var pb = document.getElementById('printBtn');
+  if (pb) pb.addEventListener('click', function(){ window.print(); });
+
+  var checks = Array.prototype.slice.call(document.querySelectorAll('.check-input'));
+  var countEl = document.getElementById('checkCount');
+  function updateCount(){
+    var n = checks.filter(function(c){ return c.checked; }).length;
+    if (!countEl) return;
+    if (n === checks.length) {
+      countEl.textContent = n + ' / ' + checks.length + ' — 증거 확인 완료 ✓';
+      countEl.classList.add('done');
+    } else {
+      countEl.textContent = n + ' / ' + checks.length + ' 확인함';
+      countEl.classList.remove('done');
+    }
+  }
+  checks.forEach(function(c){ c.addEventListener('change', updateCount); });
+  updateCount();
+})();
+</script>
+</body>
+</html>
