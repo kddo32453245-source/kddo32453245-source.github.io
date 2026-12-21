@@ -7,36 +7,36 @@
  "pc": "PC2",
  "tasks": {
   "extras-extras": {
-   "age_min": 886,
+   "age_min": 921,
    "last": "2026-12-21 03:30",
    "state": "ok"
   },
   "extras-kit": {
-   "age_min": 19,
-   "last": "2026-12-21 17:56",
+   "age_min": 24,
+   "last": "2026-12-21 18:26",
    "state": "ok"
   },
   "extras-live": {
-   "age_min": 11,
+   "age_min": 46,
    "last": "2026-12-21 18:05",
    "state": "ok"
   },
   "postman": {
    "age_min": 5,
-   "last": "2026-12-21 18:10",
+   "last": "2026-12-21 18:45",
    "state": "ok"
   },
   "stock": {
-   "age_min": 6,
+   "age_min": 41,
    "last": "2026-12-21 18:10",
    "state": "ok"
   },
   "worker": {
    "age_min": 5,
-   "last": "2026-12-21 18:10",
+   "last": "2026-12-21 18:45",
    "state": "ok"
   }
  },
- "ts": 1797844556,
- "updated": "2026-12-21 18:15"
+ "ts": 1797846656,
+ "updated": "2026-12-21 18:50"
 }
