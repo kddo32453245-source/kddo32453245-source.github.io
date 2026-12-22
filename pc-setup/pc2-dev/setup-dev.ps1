@@ -202,7 +202,8 @@ if ($NoTask) {
         $act = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ('-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $worker + '" -Once')
         $trg1 = New-ScheduledTaskTrigger -AtLogOn
         $trg2 = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(2) -RepetitionInterval (New-TimeSpan -Minutes 3)
-        $set = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 2)
+        # ExecutionTimeLimit 은 최대 작업 timeout(120분)+여유(30분). MultipleInstances=IgnoreNew 라 한 회차가 멈추면 다음 3분 트리거는 그동안 조용히 건너뛰어진다 → 워커 스크립트의 모든 외부 호출(git 포함)에 하드 타임아웃이 있어야 한다.
+        $set = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 150)
         Register-ScheduledTask -TaskName 'AGKUN-Hub-Worker' -Action $act -Trigger @($trg1, $trg2) -Settings $set -Force | Out-Null
         $registered = $true
         Write-Ok '예약 작업 등록: AGKUN-Hub-Worker (로그인 시 + 3분마다)'

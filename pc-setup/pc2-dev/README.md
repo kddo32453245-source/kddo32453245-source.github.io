@@ -43,7 +43,7 @@ claude
 
 - 이어서 `/reload-plugins` → `/codex:setup` 이 뜨면 안내대로 `!codex login` (ChatGPT 계정).
 - 이제 `claude` 안에서 `/codex:review` · `/codex:adversarial-review` 로 GPT 검수를 바로 부를 수 있다.
-- `agkun-hub/.claude/skills/` 의 스킬 28종(`/shorts-v5`, `/lowpoly`, `/yt-script`, `/ig-reel` …)과
+- `agkun-hub/.claude/skills/` 의 스킬 33종(`/shorts-v5`, `/lowpoly`, `/yt-script`, `/ig-reel`, `/claude-youtube`, `/javascript-animation` …)과
   안전 훅(`.claude/hooks/check_agkun_safety.py`)은 저장소에 들어 있어 `agkun-hub` 에서 `claude` 를 열면 그대로 쓸 수 있다.
 
 ## 렌더러 바로 돌리는 법 (또롱이 만든 공용 렌더러)

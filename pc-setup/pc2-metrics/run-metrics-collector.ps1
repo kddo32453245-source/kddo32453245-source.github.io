@@ -244,4 +244,39 @@ try {
 
 $exitCode = 1
 try { $exitCode = Invoke-CollectorRun } catch { Write-Log ('치명 오류: ' + $_.Exception.Message); $exitCode = 1 }
+
+# ---- 생존 신호 기록 (AG-20261222-OPS-AUDIT) ---------------------------------
+# 이 작업은 하루 1회라 heartbeat 에 없으면 멈춰도 아무도 모른다. 수집 결과를 'metrics' 로 남긴다.
+#  - 실패(exit≠0) 또는 유튜브 소스 실패 → fail (관제실 ntfy 알림 대상)
+#  - 그 외 소스만 실패 → ok + msg 에 실패 소스 기록
+#  - every-min 900: 마지막 성공 후 30시간 넘게 갱신 없으면 late (하룻밤 누락 감지)
+try {
+    $hbPy = Find-Python
+    $hbScript = Join-Path $script:RepoPath 'pc-setup\extras\heartbeat.py'
+    if ($hbPy -and (Test-Path $hbScript)) {
+        $hbOk = ($exitCode -eq 0)
+        $hbMsg = ''
+        $lj = Join-Path $script:RepoPath 'metrics\latest.json'
+        if ($hbOk -and (Test-Path $lj)) {
+            $j = (Get-Content -Raw -Path $lj -Encoding UTF8).ToString() | ConvertFrom-Json
+            $failed = @($j.summary.failed | Where-Object { $_ })
+            if ($failed.Count -gt 0) {
+                $hbMsg = 'failed: ' + ($failed -join ',')
+                if (@($failed | Where-Object { $_ -like 'youtube:*' }).Count -gt 0) { $hbOk = $false }
+            }
+        } elseif (-not $hbOk) {
+            $hbMsg = 'exit=' + $exitCode + ' (logs\collector.log)'
+        }
+        $res = 'fail'
+        if ($hbOk) { $res = 'ok' }
+        $hbArgs = '"' + $hbScript + '" --repo-root "' + $script:RepoPath + '" set metrics ' + $res + ' --every-min 900 --msg "' + ($hbMsg -replace '"', '') + '"'
+        $hbStamp = [guid]::NewGuid().ToString('N')
+        $hbOut = Join-Path $env:TEMP ('agkun_metrics_hb_' + $hbStamp + '.out')
+        $hbErr = Join-Path $env:TEMP ('agkun_metrics_hb_' + $hbStamp + '.err')
+        $null = Invoke-Process -Exe $hbPy -ArgString $hbArgs -WorkDir $script:RepoPath -OutFile $hbOut -ErrFile $hbErr -TimeoutSec 30
+        try { Remove-Item -Path $hbOut, $hbErr -Force -ErrorAction SilentlyContinue } catch { }
+        Write-Log ('heartbeat: metrics ' + $res + $(if ($hbMsg) { ' · ' + $hbMsg } else { '' }))
+    }
+} catch { Write-Log ('heartbeat 기록 실패(수집 결과에는 영향 없음): ' + $_.Exception.Message) }
+
 exit $exitCode
