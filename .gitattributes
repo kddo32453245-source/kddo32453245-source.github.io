@@ -1,0 +1,3 @@
+# Windows 배치 파일은 CRLF 바이트 그대로 보관 (LF면 cmd 의 goto 라벨 찾기가 깨질 수 있음 · 2026-12-23)
+*.bat -text
+*.cmd -text
