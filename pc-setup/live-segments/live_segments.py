@@ -66,7 +66,7 @@ def load_state(base: Path) -> dict:
     p = base / "state" / "segments.json"
     if p.exists():
         try:
-            return json.loads(p.read_text(encoding="utf-8"))
+            return json.loads(p.read_text(encoding="utf-8-sig"))
         except (OSError, ValueError):
             pass
     return {"segments": []}

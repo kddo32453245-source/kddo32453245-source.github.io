@@ -190,9 +190,9 @@ def main() -> int:
         except Exception:
             pass
     base = Path(a.base)
-    cfg = json.loads((base / "config.json").read_text(encoding="utf-8"))
+    cfg = json.loads((base / "config.json").read_text(encoding="utf-8-sig"))
     sp = base / "state.json"
-    state = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
+    state = json.loads(sp.read_text(encoding="utf-8-sig")) if sp.exists() else {}
     now = time.time()
     stamp = datetime.now(KST).strftime("%m-%d %H:%M")
     if not a.dry_run:
