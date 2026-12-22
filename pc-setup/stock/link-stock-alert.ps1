@@ -8,7 +8,7 @@ if (-not (Test-Path $s)) { Write-Host "X $s 없음 — 렌더 워커가 아직 �
 Get-ScheduledTask -TaskName 'AGKUN-Stock-Alert-*' -ErrorAction SilentlyContinue | Unregister-ScheduledTask -Confirm:$false
 $plans = @(
   @{ n = '1640'; at = '16:40'; d = @('Monday','Tuesday','Wednesday','Thursday','Friday') },
-  @{ n = '0710'; at = '07:10'; d = @('Tuesday','Wednesday','Thursday','Friday','Saturday') }
+  @{ n = '1810'; at = '18:10'; d = @('Monday','Tuesday','Wednesday','Thursday','Friday') }
 )
 foreach ($t in $plans) {
   $a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$s`" -Scheduled"
