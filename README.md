@@ -5,7 +5,7 @@
 
 - 사이트: <https://kddo32453245-source.github.io/>
 - 음악: [Apple Music](https://music.apple.com/us/artist/agkun/6840833868)
-- YouTube: [@Agku_Kim](https://www.youtube.com/@Agku_Kim)
+- YouTube: [@Agkun_Kim](https://www.youtube.com/@Agkun_Kim)
 - Instagram / Threads: [@agkun_official](https://www.instagram.com/agkun_official/)
 - TikTok: [@agkun_kim](https://www.tiktok.com/@agkun_kim)
 - Suno: [@agkun](https://suno.com/@agkun)
