@@ -1,2 +1,3 @@
 # Lowpoly 라이브 조각 목록 (PC 2 publish_lowpoly.py 가 자동 갱신 · 유튜브 공개분만)
 pc2-lowpoly-live/assets/lowpoly-town-24h-loop-720p30.mp4
+lowpoly-segments/lowpoly-capcut-ep01-03-720p30.mp4
