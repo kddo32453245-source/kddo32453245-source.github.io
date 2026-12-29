@@ -6,8 +6,9 @@ r"""관제실 — 라이브·사이트 감시 + 폰 알림 (PC 1 · 5분마다) 
   - 유튜브 라이브 2개(AGKUN·Lowpoly)가 켜져 있는지
   - 사주웹·자료실·Gumroad 등이 열리는지
 상태가 바뀔 때만 ntfy(무료 푸시)로 폰에 알림:
-  - 2회 연속 실패(약 10분)면 "꺼짐" 알림, 다시 켜지면 "복구" 알림
+  - 2회 연속 실패(약 10분)면 "꺼짐" 알림, 다시 켜지면 "복구" 알림 (1회 실패는 기록만, 복귀하면 리셋)
   - 꺼진 채로 있으면 60분마다 한 번 더 알림
+  - 라이브 판정: '꺼짐'으로 보이면 2초 뒤 한 번 더 확인 (2026-12-29 유튜브 레이아웃 변경 반영)
 알림 주소(ntfy 토픽)는 이 PC 의 config.json 에만 저장 — 저장소·공개 미러에 올리지 않음.
 
 사용
@@ -53,6 +54,7 @@ SELF_URL = "https://raw.githubusercontent.com/kddo32453245-source/kddo32453245-s
 PC2_STALE_MIN = 75   # 우체부가 30분마다 갱신 + 캐시 여유
 FAILS_TO_ALERT = 2
 REMIND_MIN = 60
+LIVE_RECHECK_WAIT_S = 2  # 라이브 페이지가 '꺼짐'으로 보이면 잠깐 기다렸다 한 번 더 확인 (순간 빈 화면 대비)
 
 
 def get(url: str, timeout: int = 25) -> tuple[int, str]:
@@ -107,7 +109,21 @@ def check_site(name: str, url: str) -> tuple[bool | None, str]:
 
 
 def is_live(html: str) -> bool:
-    return bool(re.search(r'"isLiveNow":true', html) or re.search(r'"videoDetails":\{[^}]*"isLive":true', html))
+    """라이브 페이지 HTML 이 '지금 방송 중'인지.
+
+    2026-12-29 유튜브 레이아웃 변경: 라이브 표시가 videoPrimaryInfoRenderer > viewCount >
+    videoViewCountRenderer 안의 "isLive":true 로 옮겨갔다 (isLiveNow·videoDetails.isLive 사라짐).
+    옛 표시도 레이아웃이 되돌아가는 경우를 대비해 함께 본다.
+    """
+    key = '"videoPrimaryInfoRenderer":{"title"'
+    i = html.find(key)
+    while i != -1:  # 이 채널의 현재 영상 기본 정보 블록 안에만 라이브 표시가 있는지
+        if '"isLive":true' in html[i:i + 4000]:
+            return True
+        i = html.find(key, i + 1)
+    if '"isLiveNow":true' in html:
+        return True
+    return bool(re.search(r'"videoDetails":\{[^}]*"isLive":true', html))
 
 
 def check_all() -> dict[str, tuple[bool, str]]:
@@ -116,9 +132,17 @@ def check_all() -> dict[str, tuple[bool, str]]:
         try:
             _, html = get(url)
             ok = is_live(html)
-            res[name] = (ok, "방송 중" if ok else "방송 꺼짐(라이브 페이지에 방송 없음)")
         except (HTTPError, URLError, TimeoutError, OSError) as e:
             res[name] = (None, f"확인 실패 {type(e).__name__}")  # 내 PC 인터넷 문제일 수 있음 → 판정 보류
+            continue
+        if not ok:
+            time.sleep(LIVE_RECHECK_WAIT_S)  # 꺼짐으로 보이면 한 번 더 확인 — 순간 응답 튐(빈 화면) 대비
+            try:
+                _, html2 = get(url)
+                ok = is_live(html2)
+            except (HTTPError, URLError, TimeoutError, OSError):
+                pass
+        res[name] = (ok, "방송 중" if ok else "방송 꺼짐(라이브 페이지에 방송 없음)")
     # PC 2 생존 신호 (우체부가 30분마다 공개 미러에 올림)
     try:
         _, body = get(PC2_STATUS + f"?t={int(time.time())}")
@@ -156,6 +180,38 @@ def notify(cfg: dict, title: str, msg: str, prio: str = "default") -> bool:
             return True
     except (HTTPError, URLError, TimeoutError, OSError):
         return False
+
+
+def evaluate(state: dict, res: dict[str, tuple[bool | None, str]], now: float) -> list[tuple[str, str, str]]:
+    """점검 결과를 상태에 반영하고, 낼 알림 목록 (kind, name, why) 을 돌려준다.
+
+    꺼짐은 FAILS_TO_ALERT(2)회 연속 실패해야 한 번만 알림 · 정상(isLive)으로 돌아오면 실패 카운터 리셋.
+    """
+    alerts: list[tuple[str, str, str]] = []
+    for name, (ok, why) in res.items():
+        s = state.get(name, {"down": False, "fails": 0, "last_alert": 0})
+        if ok is None:
+            s["unknown"] = s.get("unknown", 0) + 1
+            if s["unknown"] == UNKNOWN_ALERT_N:
+                alerts.append(("확인 불가 지속", name, why))
+            state[name] = s
+            continue
+        if ok:
+            if s["down"]:
+                alerts.append(("복구", name, why))
+            state[name] = {"down": False, "fails": 0, "last_alert": 0, "unknown": 0}
+            continue
+        s["unknown"] = 0
+        s["fails"] = s.get("fails", 0) + 1
+        if not s["down"] and s["fails"] >= FAILS_TO_ALERT:
+            s["down"] = True
+            s["last_alert"] = now
+            alerts.append(("꺼짐", name, why))
+        elif s["down"] and name != "PC 2 자동 작업" and now - s.get("last_alert", 0) >= REMIND_MIN * 60:
+            s["last_alert"] = now
+            alerts.append(("계속 꺼짐", name, why))
+        state[name] = s
+    return alerts
 
 
 def self_update(base: Path) -> None:
@@ -211,30 +267,7 @@ def main() -> int:
     if all(v[0] is None for v in res.values()):
         print(f"[{stamp}] 전부 확인 실패 — 이 PC 인터넷 문제로 보고 판정 보류")
         return 0
-    alerts = []
-    for name, (ok, why) in res.items():
-        s = state.get(name, {"down": False, "fails": 0, "last_alert": 0})
-        if ok is None:
-            s["unknown"] = s.get("unknown", 0) + 1
-            if s["unknown"] == UNKNOWN_ALERT_N:
-                alerts.append(("확인 불가 지속", name, why))
-            state[name] = s
-            continue
-        if ok:
-            if s["down"]:
-                alerts.append(("복구", name, why))
-            s = {"down": False, "fails": 0, "last_alert": 0, "unknown": 0}
-        else:
-            s["unknown"] = 0
-            s["fails"] = s.get("fails", 0) + 1
-            if not s["down"] and s["fails"] >= FAILS_TO_ALERT:
-                s["down"] = True
-                s["last_alert"] = now
-                alerts.append(("꺼짐", name, why))
-            elif s["down"] and name != "PC 2 자동 작업" and now - s.get("last_alert", 0) >= REMIND_MIN * 60:
-                s["last_alert"] = now
-                alerts.append(("계속 꺼짐", name, why))
-        state[name] = s
+    alerts = evaluate(state, res, now)
     for kind, name, why in alerts:
         high = kind not in ("복구", "확인 불가 지속")
         notify(cfg, f"AGKUN 관제실 · {name} {kind}", f"[{stamp}] {name}: {why}", "high" if high else "default")
