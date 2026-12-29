@@ -308,7 +308,7 @@ gtag('config', 'G-QCHPNYB4LP', { page_title: 'AI 팁 복붙 자료집', page_pat
     <p class="sub">영상에서 말한 프롬프트와 설치 명령, 역할표까지 그대로 복사해 가세요.</p>
     <p class="lead">댓글에 ‘스킬’·‘뮤즈’·‘협업’을 남긴 분들께 보내드리는 자료예요. 확인한 사실만, 2026-12-29 기준으로 담았어요.</p>
     <div class="meta">
-      <span>EP별 자료집 6편</span>
+      <span>EP별 자료집 7편</span>
       <span>원클릭 복사 버튼</span>
       <span>2026-12-29 실측 기준</span>
     </div>
@@ -318,7 +318,7 @@ gtag('config', 'G-QCHPNYB4LP', { page_title: 'AI 팁 복붙 자료집', page_pat
   <section class="toc" aria-labelledby="tocTitle">
     <div class="toc-top">
       <h2 class="toc-title" id="tocTitle">EP별 자료집 목차</h2>
-      <span class="toc-count" id="tocCount">6편</span>
+      <span class="toc-count" id="tocCount">7편</span>
     </div>
     <label class="search-box" for="guideSearch">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
@@ -373,6 +373,13 @@ gtag('config', 'G-QCHPNYB4LP', { page_title: 'AI 팁 복붙 자료집', page_pat
         <a href="#ep15-16">
           <span class="toc-no">EP.15·16</span>
           <span class="toc-txt"><span class="toc-t">GitHub 초인기 AI 스킬 3대장</span><span class="toc-s">EP.15 효율 ★38만 · EP.16 비주얼 ★42만</span></span>
+          <span class="toc-arrow" aria-hidden="true">↓</span>
+        </a>
+      </li>
+          <li data-q="zero-cost zerocost 제로코스트 3편 0원 조합 handy 핸디 chatterbox 채터박스 hyperframes 하이퍼프레임스 자막 tts 받아쓰기 wispr flow elevenlabs 21달러 winget brew pip">
+        <a href="#zero-cost">
+          <span class="toc-no">3편</span>
+          <span class="toc-txt"><span class="toc-t">3편 — 월 $21 구독 2개, 0원으로 바꾸는 조합</span><span class="toc-s">Handy · Chatterbox · HyperFrames · 설치 4줄 · 한국어 음성 · 자막 영상 · 가격 비교표</span></span>
           <span class="toc-arrow" aria-hidden="true">↓</span>
         </a>
       </li>
@@ -1483,6 +1490,196 @@ claude plugin install hyperframes@hyperframes</pre>
       </div>
     </section>
 
+      <section class="sec" id="zero-cost" data-q="zero-cost zerocost 제로코스트 3편 0원 조합 handy 핸디 whisper 오프라인 받아쓰기 음성인식 offline chatterbox 채터박스 tts 한국어 ko pip install chatterbox-tts hyperframes 하이퍼프레임스 자막 영상 wispr flow elevenlabs 21달러 15달러 6달러 winget brew cjpais.Handy" aria-labelledby="zeroCostTitle">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">07</span>
+        <div>
+          <p class="sec-kicker">3편 — Handy + Chatterbox + HyperFrames · 월 $21 → 0원 조합</p>
+          <h2 id="zeroCostTitle">월 21달러 AI 구독 2개, 0원으로 바꾸는 조합</h2>
+        </div>
+      </div>
+      <p class="sec-desc">받아쓰기(Wispr Flow Pro $15)와 음성(ElevenLabs Starter $6), 한 달에 21달러를 쓰던 일을 오픈소스 3종으로 0원에 해 봤어요. Handy로 인터넷 없이 받아쓰기 → Chatterbox로 한국어 음성 → HyperFrames로 자막 영상. PC 2(CPU) 실측과 솔직 후기를 그대로 담았어요 — Chatterbox 한국어 두 문장은 6.12초 음성에 모델 로드 71.8초 + 합성 72.5초, 공짜로 돌아가는 건 맞지만 유료 일레븐랩스만큼 자연스럽진 않아요(초안·테스트용 OK, 본편 메인 내레이션은 유료/직접 녹음 추천). 2026-12-29 직접 확인한 명령만 담았어요.</p>
+      <p class="flow">흐름 · Handy 설치 → 오프라인 받아쓰기 → Chatterbox 설치 → 한국어 음성 → HyperFrames 자막 영상 → 가격 비교</p>
+
+      <div class="tip">
+        <span class="ic" aria-hidden="true">💡</span>
+        <span><b>명령은 터미널</b>에, <b>요청문은 클로드 코드 입력창</b>에 붙여넣어요. 순서는 Handy → Chatterbox → HyperFrames예요.</span>
+      </div>
+
+      <div class="facts">
+        <span>Handy ★ 44,240</span>
+        <span>Chatterbox ★ 29,365</span>
+        <span>HyperFrames ★ 115,997</span>
+        <span>MIT · Apache-2.0</span>
+        <span>월 $21 → 0원</span>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <div class="step-top"><span class="step-no">카드 01</span><h3 class="step-title">Handy 설치 (Windows) — 한 줄</h3></div>
+          <p class="skill-desc">윈도우 터미널(PowerShell)에 한 줄이면 <b>Handy</b>가 설치돼요. 말한 걸 내 컴퓨터에서만 받아쓰는 오프라인 앱이에요.</p>
+          <div class="cmd-box">
+            <div class="cmd-head">
+              <span class="cmd-label">터미널(PowerShell)에 붙여넣기</span>
+              <button type="button" class="copy-btn" data-copy-target="pZc1" aria-label="Handy 윈도우 설치 명령 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <pre class="cmd" id="pZc1">winget install cjpais.Handy</pre>
+          </div>
+          <p class="fine">winget 패키지 cjpais.Handy 0.10.3 (2026-12-07) · 의존성: Vulkan Runtime · VC++ x64 · winget 패키지는 Handy 개발자가 직접 관리하지 않아요 · 공식 배포: github.com/cjpais/Handy/releases (Handy_0.10.3_x64-setup.exe)</p>
+        </li>
+
+        <li class="step">
+          <div class="step-top"><span class="step-no">카드 02</span><h3 class="step-title">Handy 설치 (macOS) — Homebrew 한 줄</h3></div>
+          <p class="skill-desc">맥은 Homebrew 한 줄이면 돼요. 리눅스는 releases에서 <b>.deb · .rpm · .AppImage</b>를 받아 설치해요.</p>
+          <div class="cmd-box">
+            <div class="cmd-head">
+              <span class="cmd-label">터미널에 붙여넣기 (macOS)</span>
+              <button type="button" class="copy-btn" data-copy-target="pZc2" aria-label="Handy 맥 설치 명령 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <pre class="cmd" id="pZc2">brew install --cask handy</pre>
+          </div>
+          <p class="fine">Homebrew cask handy 0.10.3 · cask도 Handy 개발자가 직접 관리하지 않아요 · 설치 뒤 마이크·손쉬운 사용(접근성) 권한을 허용하고, 설정에서 단축키와 언어를 한국어로 골라요</p>
+        </li>
+
+        <li class="step">
+          <div class="step-top"><span class="step-no">카드 03</span><h3 class="step-title">Chatterbox 설치 — pip 한 줄</h3></div>
+          <p class="skill-desc"><b>Chatterbox</b>는 Resemble AI가 만든 오픈소스 음성 합성(TTS)이에요. pip 한 줄이면 깔려요.</p>
+          <div class="cmd-box">
+            <div class="cmd-head">
+              <span class="cmd-label">터미널에 붙여넣기 (Python 3.10 이상)</span>
+              <button type="button" class="copy-btn" data-copy-target="pZc3" aria-label="Chatterbox 설치 명령 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <pre class="cmd" id="pZc3">pip install chatterbox-tts</pre>
+          </div>
+          <p class="fine">실측: chatterbox-tts 0.1.7 · Python 3.12.16 · torch 2.6.0+cpu에서 설치·import 성공 · <b>PC 2(Windows · CPU · torch 2.6.0+cpu)에서 한국어 두 문장 → 6.12초 · 24kHz WAV 생성(모델 로드 71.8초 + 합성 72.5초)</b> · 한국어(ko) 포함 23개 언어 · 첫 실행 때 모델 약 3.2GB를 HuggingFace에서 자동으로 내려받아요 · V3 최신 모델과 Turbo·Nano는 GitHub에서 소스 설치(git clone → pip install -e .)</p>
+        </li>
+
+        <li class="step">
+          <div class="step-top"><span class="step-no">카드 04</span><h3 class="step-title">HyperFrames 설치 — 클로드 코드에 영상 스킬 붙이기</h3></div>
+          <p class="skill-desc">터미널에 붙여넣고, 목록이 뜨면 <b>Core Skills</b>만 고르면 돼요. 스킬이 <b>.claude/skills/hyperframes</b>에 깔려요.</p>
+          <div class="cmd-box">
+            <div class="cmd-head">
+              <span class="cmd-label">터미널에 붙여넣기</span>
+              <button type="button" class="copy-btn" data-copy-target="pZc4" aria-label="HyperFrames 설치 명령 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <pre class="cmd" id="pZc4">npx skills add heygen-com/hyperframes</pre>
+          </div>
+          <p class="fine">준비물 · Node.js 22.19 이상 (node -v) · FFmpeg (ffmpeg -version) · Claude Code · 자동 설치: npx skills add heygen-com/hyperframes -y --agent claude-code --skill hyperframes · HyperFrames v0.10.81 · Apache-2.0</p>
+        </li>
+
+        <li class="step">
+          <div class="step-top"><span class="step-no">카드 05</span><h3 class="step-title">한국어 음성 예제 — Chatterbox로 한 줄 읽기</h3></div>
+          <p class="skill-desc">Handy로 받아쓴 한국어 글을 그대로 넣으면 돼요. <b>language_id="ko"</b>가 한국어예요. 결과는 <b>korean.wav</b>로 저장돼요. PC 2(CPU)에서 두 문장을 넣어 <b>6.12초 · 24kHz WAV</b>가 나왔어요(모델 로드 71.8초 + 합성 72.5초) — 공짜로 돌아가는 건 맞지만 유료 일레븐랩스만큼 자연스럽진 않아요. 초안·테스트용 OK, 본편 메인 내레이션은 유료/직접 녹음 추천.</p>
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <span class="prompt-label">korean_tts.py 로 저장한 뒤 python korean_tts.py</span>
+              <button type="button" class="copy-btn" data-copy-target="pZc5" aria-label="Chatterbox 한국어 음성 예제 코드 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <p class="prompt multiline" id="pZc5" style="overflow-wrap:anywhere">import torchaudio as ta
+from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+
+model = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+wav = model.generate("인터넷을 껐는데, 받아쓰기가 됩니다.", language_id="ko")
+ta.save("korean.wav", wav, model.sr)</p>
+          </div>
+          <p class="fine">실측(PC 2 · CPU · torch 2.6.0+cpu): 0.1.7의 from_pretrained(device) · generate(text, language_id) 시그니처 확인 · SUPPORTED_LANGUAGES에 ko=Korean 포함(23개 언어) · PC 2에서 "인터넷을 껐는데도 받아쓰기가 됩니다. 월 이십일 달러를 내던 구독, 이제 필요 없습니다." 두 문장 → 6.12초 · 24kHz 모노 WAV (모델 로드 71.8초 + 합성 72.5초 · peak −0.5 dBFS · RMS −18.3 dBFS) · GPU가 있으면 device="cuda" · 솔직 후기: 공짜로 내 PC에서 한국어 음성까지 돌아가는 건 맞지만 유료 일레븐랩스만큼 자연스럽진 않아요 — 초안·테스트용 OK, 본편 메인 내레이션은 유료/직접 녹음 추천</p>
+        </li>
+
+        <li class="step">
+          <div class="step-top"><span class="step-no">카드 06</span><h3 class="step-title">자막 영상 요청문 — HyperFrames로 자막 영상 한 편</h3></div>
+          <p class="skill-desc">만든 음성 파일(<b>korean.wav</b>)을 소리로 깔고 자막을 입혀요. 영상 안 문구는 영상과 같게 맞췄어요.</p>
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <span class="prompt-label">클로드 코드 입력창에 붙여넣기</span>
+              <button type="button" class="copy-btn" data-copy-target="pZc6" aria-label="HyperFrames 자막 영상 요청문 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <p class="prompt multiline" id="pZc6">/hyperframes로 세로 9:16, 6초짜리 자막 영상을 만들어 줘.
+검은 배경 가운데에 "$21 → 0원" 노란 큰 제목이 처음부터 보이게.
+아래에 "인터넷 껐는데, 받아쓰기가 됩니다." 흰 자막.
+korean.wav 파일 소리를 깔고 MP4로 뽑아 줘.</p>
+          </div>
+          <p class="fine">실측: 같은 구성(한국어 제목·자막 + wav)을 HyperFrames v0.10.81로 렌더 → 4.0초 1080×1920 30fps MP4가 10.2초에 생성 · 오디오 AAC 48kHz 스테레오 스트림 확인 · 대비 19/19 WCAG AA 통과 · <b>PC 2 실측: 4.0초 · 280.3KB · 15.9초 렌더(캡처 4.5초 · 인코딩 0.1초)</b> · 큰 제목은 TikTok 오른쪽 안전선(x 780px) 밖 경고가 나와서 폭을 줄이거나 자막을 중앙 아래에 둬요</p>
+        </li>
+
+        <li class="step">
+          <div class="step-top"><span class="step-no">카드 07</span><h3 class="step-title">가격·사양 비교표 — 월 $21 vs 0원</h3></div>
+          <p class="skill-desc">어디에 얼마가 드는지, 무엇이 필요한지 한 장으로 비교해요. 가격은 2026-12-29 공식 요금 페이지에서 확인한 월 결제가예요.</p>
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <span class="prompt-label">비교하며 하나씩 확인</span>
+              <button type="button" class="copy-btn" data-copy-target="pZc7" aria-label="가격·사양 비교표 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <p class="prompt multiline" id="pZc7" style="overflow-wrap:anywhere">[월 $21 → 0원 비교표 · 2026-12-29 기준]
+
+■ 받아쓰기: Wispr Flow Pro $15/월 (연 결제 $12/월)
+  ↔ Handy (MIT) 0원 · 완전 오프라인 · Whisper 모델 선택
+  · Whisper Small Q8 270MB / Large v3 Turbo Q8 886MB
+  · 한국어 지원 모델 20종 (Whisper 계열 · Moonshine Korean 전용 35~78MB · Cohere Transcribe 2 등)
+  · Windows · macOS · Linux
+
+■ 음성(TTS): ElevenLabs Starter $6/월 (30k 크레딧 · Commercial License)
+  ↔ Chatterbox (MIT) 0원 · 23개 언어(ko 포함) · 500M
+  · 모델 약 3.2GB · PC 2 CPU 실측: 6.12초 한국어 음성에 모델 로드 71.8초 + 합성 72.5초
+  · 솔직 후기: 초안·테스트용 OK, 본편 메인 내레이션은 유료/직접 녹음 추천
+  · 2026-08 이후 유지보수 종료(아카이브 · MIT)
+
+■ 자막 영상: HyperFrames (Apache-2.0) 0원
+  · PC 2 실측: 4.0초 9:16 카드 280.3KB · 15.9초 렌더
+  · Node.js 22.19+ · FFmpeg · Claude Code 이용 자격은 별도
+
+합계: $15 + $6 = $21/월 → 0원
+※ 두 유료 서비스 모두 자체 체험 요금제가 있어요.
+   (Wispr Flow Free = 주간 체험 한도 · ElevenLabs Free = 10k 크레딧/월, Commercial License 없음)</p>
+          </div>
+          <p class="fine">가격 출처: wisprflow.ai/pricing · elevenlabs.io/pricing (2026-12-29 확인) · 별점: Handy ★ 44,240 · Chatterbox ★ 29,365 · HyperFrames ★ 115,997 (2026-12-29 20:19 KST GitHub API)</p>
+        </li>
+      </ol>
+
+      <div class="care">
+        <h3>꼭 알아 두세요</h3>
+        <ul>
+          <li><b>준비물</b> · 컴퓨터(윈도우·맥·리눅스) · Python 3.10 이상 · Node.js 22.19 이상 · FFmpeg · Claude Code(이용 자격 별도) · 마이크</li>
+          <li><b>월 $21 근거</b> — Wispr Flow Pro $15(월 결제, 연 결제 $12) + ElevenLabs Starter $6(월 결제, 연 결제 $5) = $21. 두 서비스 모두 자체 체험 요금제가 있어요(ElevenLabs Free는 10k 크레딧/월, Commercial License 없음). 2026-12-29 공식 요금 페이지 확인.</li>
+          <li><b>오픈소스 라이선스</b> — Handy <b>MIT</b> · Chatterbox <b>MIT</b> · HyperFrames <b>Apache-2.0</b>. 코드와 내 컴퓨터에서 만든 결과물은 0원이에요. Claude Code 이용 자격은 별도예요.</li>
+          <li><b>Chatterbox는 2026년 8월에 유지보수가 끝난 연구 아카이브</b>예요. 코드와 모델은 MIT로 계속 내려받을 수 있지만 새 버전과 지원은 없어요. 생성된 음성에는 Perth 워터마크가 들어가요.</li>
+          <li><b>Chatterbox 한국어 음성 실측(PC 2 · CPU · torch 2.6.0+cpu)</b> — "인터넷을 껐는데도 받아쓰기가 됩니다. 월 이십일 달러를 내던 구독, 이제 필요 없습니다." 두 문장이 <b>6.12초 · 24kHz WAV</b>로 나왔어요. 모델 로드 71.8초 + 합성 72.5초. <b>공짜로 내 PC에서 한국어 음성까지 돌아가는 건 맞지만, 유료 일레븐랩스만큼 자연스럽진 않아요</b> → 초안·테스트용 OK, 본편 메인 내레이션은 유료/직접 녹음 추천. CPU 속도는 컴퓨터마다 달라요.</li>
+          <li><b>HyperFrames PC 2 실측</b> — 4.0초 · 1080×1920 · 30fps 9:16 훅 카드가 <b>280.3KB · 15.9초</b>에 렌더됐어요(캡처 4.5초 · 인코딩 0.1초).</li>
+          <li><b>Handy 한국어</b>는 설정에서 언어를 한국어로 고르고 Whisper·Moonshine Korean 같은 모델을 받아 쓰면 돼요. Parakeet 계열은 한국어를 지원하지 않아요. winget·Homebrew 패키지는 Handy 개발자가 직접 관리하지 않아요(README 명시). 마이크 있는 PC용이에요(PC 2에는 마이크가 없어 미설치 → 한국어 받아쓰기 실측은 아직 없어요).</li>
+          <li><b>★ 44,240</b> Handy · <b>★ 29,365</b> Chatterbox · <b>★ 115,997</b> HyperFrames · 2026-12-29 20:19 KST GitHub API 실측 · <a href="https://github.com/cjpais/Handy" target="_blank" rel="noopener noreferrer">github.com/cjpais/Handy ↗</a> · <a href="https://github.com/resemble-ai/chatterbox" target="_blank" rel="noopener noreferrer">github.com/resemble-ai/chatterbox ↗</a> · <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener noreferrer">github.com/heygen-com/hyperframes ↗</a></li>
+        </ul>
+      </div>
+
+      <p class="note-line">2026년 12월 29일 실측 기준이에요(PC 2 CPU 실측 포함). 가격은 바뀔 수 있으니 결제 전에 공식 요금 페이지에서 확인하세요. CPU 속도는 컴퓨터마다 달라요.</p>
+
+      <div class="ch-cta">
+        <p class="ch-cta-t">더 많은 AI 팁은</p>
+        <div class="ch-btns">
+          <a class="ch-btn yt" href="https://www.youtube.com/@agkun_ai" target="_blank" rel="noopener noreferrer">▶ YouTube @agkun_ai</a>
+          <a class="ch-btn ig" href="https://www.instagram.com/agkun_ai_lab/" target="_blank" rel="noopener noreferrer">◎ Instagram @agkun_ai_lab</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="cta">
