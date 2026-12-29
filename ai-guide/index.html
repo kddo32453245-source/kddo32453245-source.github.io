@@ -11,21 +11,21 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-QCHPNYB4LP', { page_title: 'AI 팁 복붙 자료집', page_path: '/ai-guide/' });
 </script>
-<title>AI 팁 복붙 자료집 — 뮤즈 릴스 8단계 · GitHub AI 스킬 3대장 | AGKUN AI Lab</title>
-<meta name="description" content="영상에서 소개한 프롬프트와 설치 명령을 원클릭으로 복사하는 AI 팁 복붙 자료집. 뮤즈(Muse) 릴스 기획 8단계 프롬프트와 GitHub 초인기 AI 스킬 3대장(EP.15 효율 · EP.16 비주얼) 설치·사용 순서를 2026-12-28 실측 기준으로 정리했어요.">
+<title>AI 팁 복붙 자료집 — EP별 프롬프트·설치 명령·역할표 | AGKUN AI Lab</title>
+<meta name="description" content="영상에서 소개한 프롬프트와 설치 명령을 원클릭으로 복사하는 EP별 AI 팁 복붙 자료집. 뮤즈 릴스 8단계, EP.2 AI 보고서 5스킬, EP.3 클로드 스킬 5개, AI 팁 #07 5-AI 역할표, EP.31 내 PC YouTube 자동 업로드, EP.15·16 GitHub AI 스킬 3대장을 2026-12-29 실측 기준으로 정리했어요.">
 <meta name="author" content="AGKUN AI Lab">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0A0B0F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AGKUN AI Lab">
-<meta property="og:title" content="AI 팁 복붙 자료집 — 뮤즈 릴스 8단계 · GitHub AI 스킬 3대장">
-<meta property="og:description" content="복사해서 바로 붙여넣는 AI 팁 자료집. 뮤즈 릴스 기획 8단계 프롬프트 + GitHub AI 스킬 3대장 설치·사용 순서.">
+<meta property="og:title" content="AI 팁 복붙 자료집 — EP별 프롬프트·설치 명령·역할표">
+<meta property="og:description" content="복사해서 바로 붙여넣는 EP별 AI 팁 자료집. 뮤즈 8단계 · EP.2 · EP.3 · AI 팁 #07 · EP.31 · EP.15·16을 한곳에.">
 <meta property="og:url" content="https://kddo32453245-source.github.io/ai-guide/">
 <meta property="og:image" content="https://kddo32453245-source.github.io/assets/img/og-default.jpg">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="AI 팁 복붙 자료집 — 뮤즈 릴스 8단계 · GitHub AI 스킬 3대장">
-<meta name="twitter:description" content="복사해서 바로 붙여넣는 AI 팁 자료집. 뮤즈 릴스 기획 8단계 프롬프트 + GitHub AI 스킬 3대장 설치·사용 순서.">
+<meta name="twitter:title" content="AI 팁 복붙 자료집 — EP별 프롬프트·설치 명령·역할표">
+<meta name="twitter:description" content="복사해서 바로 붙여넣는 EP별 AI 팁 자료집. 뮤즈 8단계 · EP.2 · EP.3 · AI 팁 #07 · EP.31 · EP.15·16을 한곳에.">
 <link rel="canonical" href="https://kddo32453245-source.github.io/ai-guide/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0B0F'/%3E%3Crect x='16' y='16' width='32' height='32' rx='7' fill='%23FFE033'/%3E%3C/svg%3E">
 <style>
@@ -39,6 +39,7 @@ gtag('config', 'G-QCHPNYB4LP', { page_title: 'AI 팁 복붙 자료집', page_pat
     --mono:ui-monospace,'SFMono-Regular','Menlo','Consolas','Liberation Mono',monospace;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{
     margin:0; min-height:100vh; overflow-x:hidden;
@@ -71,20 +72,41 @@ gtag('config', 'G-QCHPNYB4LP', { page_title: 'AI 팁 복붙 자료집', page_pat
   .meta span{font-size:11.5px;font-weight:700;color:var(--cream-soft);border:1px solid var(--line-d);
     border-radius:8px;padding:4px 9px;background:rgba(255,255,255,.03)}
 
-  /* quick jump */
-  .jump{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
-  .jump a{flex:1 1 150px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;
-    padding:10px 12px;border-radius:13px;background:var(--cream);color:var(--ink);
-    font-size:13.5px;font-weight:900;text-decoration:none;letter-spacing:-.01em;border:2px solid var(--cream)}
-  .jump a b{color:var(--ink-soft);font-weight:900;font-size:12px}
-  .jump a:active{transform:scale(.985)}
+  /* TOC + search */
+  .toc{margin-top:22px;background:var(--ink2);border:1px solid var(--line-d);border-radius:var(--radius);padding:16px 14px 14px}
+  .toc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .toc-title{margin:0;font-size:15.5px;font-weight:900;letter-spacing:-.01em;color:var(--cream)}
+  .toc-count{font-size:11.5px;font-weight:900;color:var(--ink);background:var(--yellow);border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .search-box{display:flex;align-items:center;gap:8px;background:var(--ink);border:1.5px solid var(--line-d);border-radius:13px;padding:0 10px 0 12px;min-height:50px;transition:border-color .15s ease}
+  .search-box:focus-within{border-color:var(--yellow)}
+  .search-box svg{flex:0 0 auto;width:18px;height:18px;color:var(--cream-soft)}
+  .search-input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--cream);font-family:inherit;font-size:15px;font-weight:700;padding:12px 0;-webkit-appearance:none;appearance:none}
+  .search-input::placeholder{color:var(--cream-soft);font-weight:600}
+  .search-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  .search-clear{flex:0 0 auto;appearance:none;border:0;background:rgba(255,255,255,.09);color:var(--cream-soft);font-size:11.5px;font-weight:900;border-radius:999px;padding:7px 10px;cursor:pointer;min-height:32px}
+  .search-clear:active{transform:scale(.96)}
+  .fchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .fchip{appearance:none;border:1px solid var(--line-d);background:rgba(255,255,255,.04);color:var(--cream-soft);font-size:12px;font-weight:900;padding:7px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .fchip.is-on{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+  .fchip:active{transform:scale(.96)}
+  .toc-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .toc-list a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid var(--line-d);text-decoration:none}
+  .toc-list a:active{transform:scale(.99)}
+  .toc-no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:28px;padding:0 7px;border-radius:8px;background:var(--yellow);color:var(--ink);font-size:11px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+  .toc-txt{flex:1;min-width:0}
+  .toc-t{display:block;font-size:15px;font-weight:900;color:var(--cream);line-height:1.32;letter-spacing:-.01em}
+  .toc-s{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--cream-soft);line-height:1.45}
+  .toc-arrow{flex:0 0 auto;color:var(--yellow);font-size:16px;font-weight:900;line-height:1}
+  .search-empty{margin:12px 2px 0;font-size:12.5px;font-weight:700;color:var(--cream-soft);text-align:center}
 
   /* section */
-  .sec{margin-top:42px;scroll-margin-top:14px}
+  .sec{margin-top:46px;scroll-margin-top:14px}
   .sec-head{display:flex;align-items:flex-start;gap:12px}
+  .sec-head > div{min-width:0}
   .sec-no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;
     border-radius:13px;background:var(--yellow);color:var(--ink);font-weight:900;font-size:17px;letter-spacing:-.02em}
-  .sec-head h2{margin:0;font-size:clamp(24px,6.8vw,31px);font-weight:900;line-height:1.18;letter-spacing:-.02em}
+  .sec-kicker{margin:1px 0 3px;font-size:11.5px;font-weight:900;letter-spacing:.05em;color:var(--yellow);line-height:1.45}
+  .sec-head h2{margin:0;font-size:clamp(23px,6.4vw,29px);font-weight:900;line-height:1.2;letter-spacing:-.02em}
   .sec-desc{margin:10px 0 0;font-size:13.5px;color:var(--cream-soft);line-height:1.65}
   .flow{margin:8px 0 0;font-size:12px;font-weight:800;color:var(--yellow);letter-spacing:.01em;line-height:1.7}
 
@@ -117,9 +139,10 @@ gtag('config', 'G-QCHPNYB4LP', { page_title: 'AI 팁 복붙 자료집', page_pat
     font-size:12.5px;font-weight:700;color:var(--ink-soft);line-height:1.62}
   .prompt-box{margin-top:12px;background:var(--ink);border-radius:13px;padding:11px 12px 13px}
   .prompt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-  .prompt-label{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--cream-soft)}
+  .prompt-label{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--cream-soft);line-height:1.45}
   .prompt{margin:0;font-size:14.5px;font-weight:600;line-height:1.68;color:var(--cream);letter-spacing:-.005em;
     -webkit-user-select:text;user-select:text}
+  .prompt.multiline{white-space:pre-wrap;font-size:13.5px;line-height:1.72}
 
   /* copy button (small) */
   .copy-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;
@@ -133,7 +156,7 @@ gtag('config', 'G-QCHPNYB4LP', { page_title: 'AI 팁 복붙 자료집', page_pat
   .copy-btn.on-cream.copied{background:#2AA46F;border-color:#2AA46F;color:#fff}
 
   /* skill group */
-  .group{margin-top:28px}
+  .group{margin-top:24px}
   .group-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .ep-tag{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--ink);background:var(--yellow);
     border-radius:7px;padding:4px 8px;white-space:nowrap}
@@ -171,6 +194,69 @@ gtag('config', 'G-QCHPNYB4LP', { page_title: 'AI 팁 복붙 자료집', page_pat
   .use-note{margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--ink-soft);font-weight:600}
   .fine{margin:10px 0 0;font-size:11.5px;line-height:1.62;color:var(--ink-soft)}
 
+  /* dark code card (EP.31 JSON) */
+  .dcode{margin-top:12px;background:var(--ink);border:1px solid var(--line-d);border-radius:15px;padding:12px 13px 13px}
+  .dcode .hint{margin:9px 0 0;font-size:11.5px;font-weight:600;color:var(--cream-soft);line-height:1.6}
+
+  /* sub headings */
+  .sub-h{margin:22px 0 0;font-size:15px;font-weight:900;letter-spacing:-.01em;color:var(--cream);display:flex;align-items:center;gap:7px;line-height:1.4}
+  .sub-h::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--yellow);flex:0 0 auto}
+  .note-line{margin:10px 0 0;font-size:11.5px;font-weight:600;color:var(--cream-soft);line-height:1.65}
+
+  /* role sheet table */
+  .role-card{background:var(--cream);color:var(--ink);border-radius:var(--radius);padding:16px 14px 14px;border:1px solid var(--cream2);margin-top:12px}
+  .role-card h3{margin:0 0 4px;font-size:17.5px;font-weight:900;letter-spacing:-.015em;line-height:1.3}
+  .role-card .lead2{margin:0 0 11px;font-size:12px;font-weight:700;color:var(--ink-soft);line-height:1.6}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--cream3);border-radius:12px}
+  .role-table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5}
+  .role-table th{background:var(--ink);color:var(--yellow);font-size:11px;font-weight:900;letter-spacing:.06em;text-align:left;padding:9px 8px;white-space:nowrap}
+  .role-table td{padding:10px 8px;border-top:1px solid var(--cream3);vertical-align:top;color:var(--ink);font-weight:600}
+  .role-table td.r-role{font-weight:900;width:25%;white-space:nowrap}
+  .role-table td.r-owner{width:25%;font-weight:900;word-break:keep-all;overflow-wrap:normal}
+  .role-table td.r-owner b{display:inline-block;background:var(--cream2);border-radius:6px;padding:2px 6px}
+  .role-table tr.human td{background:rgba(255,224,51,.4)}
+  .role-table tr.human td.r-owner b{background:var(--ink);color:var(--yellow)}
+  .md-details{margin-top:2px}
+  .md-details summary{cursor:pointer;font-size:12px;font-weight:900;color:var(--yellow);padding:4px 0;list-style:none}
+  .md-details summary::-webkit-details-marker{display:none}
+  .md-details summary::before{content:"▸ ";color:var(--yellow)}
+  .md-details[open] summary::before{content:"▾ "}
+  .md-details .cmd{margin-top:8px}
+  .principles{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+  .principles li{display:flex;gap:10px;background:var(--ink2);border:1px solid var(--line-d);border-radius:14px;padding:12px 13px}
+  .principles .pno{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:var(--yellow);color:var(--ink);font-size:13px;font-weight:900}
+  .principles .ptxt{min-width:0}
+  .principles .pt{display:block;font-size:14px;font-weight:900;color:var(--cream);line-height:1.4}
+  .principles .pd{display:block;margin-top:2px;font-size:12px;font-weight:600;color:var(--cream-soft);line-height:1.55}
+  .boundary{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .bdx{flex:1 1 150px;border-radius:14px;padding:12px 13px}
+  .bdx.ok{background:rgba(56,194,133,.14);border:1px solid rgba(56,194,133,.55)}
+  .bdx.gate{background:rgba(255,224,51,.13);border:1px solid rgba(255,224,51,.55)}
+  .bdx b{display:block;font-size:12px;font-weight:900;letter-spacing:.05em;margin-bottom:4px}
+  .bdx.ok b{color:#7BE0B3}
+  .bdx.gate b{color:var(--yellow)}
+  .bdx span{display:block;font-size:13px;font-weight:800;color:var(--cream);line-height:1.55}
+
+  /* EP.31 bits */
+  .jobs{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 0;padding:0;list-style:none}
+  .jobs li{display:inline-flex;align-items:center;gap:6px;background:var(--cream);color:var(--ink);border-radius:11px;padding:8px 11px;font-size:13px;font-weight:900}
+  .jobs li b{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:999px;background:var(--ink);color:var(--yellow);font-size:11.5px;font-weight:900}
+  .gloss{display:flex;flex-direction:column;gap:8px;margin-top:11px}
+  .gloss-item{background:var(--cream);color:var(--ink);border-radius:14px;padding:11px 13px;font-size:12.5px;line-height:1.6;font-weight:600}
+  .gloss-item b{display:block;font-size:14px;font-weight:900;margin-bottom:2px}
+  .gloss-item b i{font-style:normal;color:var(--ink-soft);font-weight:800;font-size:11.5px;margin-left:4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+  .facts span{font-size:11.5px;font-weight:900;color:var(--yellow);border:1px solid rgba(255,224,51,.42);background:rgba(255,224,51,.08);border-radius:999px;padding:5px 10px;white-space:nowrap}
+
+  /* channel CTA (per section) */
+  .ch-cta{margin-top:20px;padding-top:15px;border-top:1px dashed var(--line-d)}
+  .ch-cta-t{margin:0 0 9px;font-size:12px;font-weight:800;color:var(--cream-soft);text-align:center;line-height:1.5}
+  .ch-btns{display:flex;flex-wrap:wrap;gap:8px}
+  .ch-btn{flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:8px 10px;border-radius:12px;font-size:13px;font-weight:900;text-decoration:none;letter-spacing:-.01em;text-align:center;white-space:nowrap}
+  .ch-btn.yt{background:var(--cream);color:var(--ink);border:2px solid var(--cream)}
+  .ch-btn.ig{background:rgba(255,224,51,.12);color:var(--yellow);border:2px solid var(--yellow)}
+  .ch-btn:active{transform:scale(.985)}
+
   /* care box */
   .care{margin-top:18px;border:1px solid var(--line-d);background:var(--ink2);border-radius:var(--radius);padding:15px 16px 14px}
   .care h3{margin:0 0 8px;font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--yellow)}
@@ -200,6 +286,7 @@ gtag('config', 'G-QCHPNYB4LP', { page_title: 'AI 팁 복붙 자료집', page_pat
     .wrap{padding:0 24px 48px}
     .step{padding:18px 18px 16px}
     .skill{padding:18px 18px 16px}
+    .toc{padding:18px 18px 16px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -218,38 +305,101 @@ gtag('config', 'G-QCHPNYB4LP', { page_title: 'AI 팁 복붙 자료집', page_pat
   <section class="hero">
     <p class="eyebrow">AI TIPS · COPY &amp; PASTE</p>
     <h1>AI 팁<br><span class="mark">복붙 자료집</span></h1>
-    <p class="sub">영상에서 말한 프롬프트와 설치 명령, 그대로 복사해 가세요.</p>
-    <p class="lead">댓글에 ‘스킬’이나 ‘뮤즈’를 남긴 분들께 보내드리는 자료예요. 확인한 사실만, 2026-12-28 기준으로 담았어요.</p>
+    <p class="sub">영상에서 말한 프롬프트와 설치 명령, 역할표까지 그대로 복사해 가세요.</p>
+    <p class="lead">댓글에 ‘스킬’·‘뮤즈’·‘협업’을 남긴 분들께 보내드리는 자료예요. 확인한 사실만, 2026-12-29 기준으로 담았어요.</p>
     <div class="meta">
-      <span>뮤즈 릴스 8단계</span>
-      <span>GitHub AI 스킬 6종</span>
+      <span>EP별 자료집 6편</span>
       <span>원클릭 복사 버튼</span>
-      <span>2026-12-28 실측 기준</span>
+      <span>2026-12-29 실측 기준</span>
     </div>
   </section>
 
-  <nav class="jump" aria-label="바로 가기">
-    <a href="#muse"><b>01</b> 뮤즈 릴스 8단계</a>
-    <a href="#skills"><b>02</b> GitHub AI 스킬 3대장</a>
-  </nav>
+  <!-- ===== EP 목차 + 검색 ===== -->
+  <section class="toc" aria-labelledby="tocTitle">
+    <div class="toc-top">
+      <h2 class="toc-title" id="tocTitle">EP별 자료집 목차</h2>
+      <span class="toc-count" id="tocCount">6편</span>
+    </div>
+    <label class="search-box" for="guideSearch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input class="search-input" id="guideSearch" type="search" inputmode="search" enterkeyhint="search" placeholder="EP·스킬 검색 (예: 역할표, docx)" autocomplete="off">
+      <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden>지우기</button>
+    </label>
+    <div class="fchips" role="group" aria-label="빠른 검색">
+      <button type="button" class="fchip is-on" data-f="">전체</button>
+      <button type="button" class="fchip" data-f="스킬">클로드 스킬</button>
+      <button type="button" class="fchip" data-f="보고서">보고서</button>
+      <button type="button" class="fchip" data-f="역할표">역할표</button>
+      <button type="button" class="fchip" data-f="업로드">자동 업로드</button>
+      <button type="button" class="fchip" data-f="github">GitHub</button>
+    </div>
+    <ol class="toc-list" id="tocList">
+      <li data-q="뮤즈 릴스 8단계 프롬프트 인스타 저장물 아웃라이어 벤치마크 대본 기획 muse reel">
+        <a href="#muse8">
+          <span class="toc-no">01</span>
+          <span class="toc-txt"><span class="toc-t">뮤즈 릴스 기획 8단계 프롬프트</span><span class="toc-s">저장물 분류부터 어제 성과 회고까지, 순서대로 복붙</span></span>
+          <span class="toc-arrow" aria-hidden="true">↓</span>
+        </a>
+      </li>
+      <li data-q="ep2 ep.2 ai 보고서 5스킬 im-not-ai 아임 낫 에이아이 docx 독스 워드 xlsx 엑셀 pptx 피피티엑스 skill-creator 스킬 크리에이터 클로드 코드">
+        <a href="#ep2">
+          <span class="toc-no">EP.2</span>
+          <span class="toc-txt"><span class="toc-t">EP.2 — AI 보고서 5스킬</span><span class="toc-s">im-not-ai · docx · xlsx · pptx · skill-creator 설치·사용</span></span>
+          <span class="toc-arrow" aria-hidden="true">↓</span>
+        </a>
+      </li>
+      <li data-q="ep3 ep.3 클로드 처음 쓰시나요 스킬 5개 grill-me 그릴 미 writing-plans 라이팅 플랜즈 verification-before-completion 베리피케이션 systematic-debugging 시스테매틱 디버깅 taste-skill 테이스트 스킬">
+        <a href="#ep3">
+          <span class="toc-no">EP.3</span>
+          <span class="toc-txt"><span class="toc-t">EP.3 — 클로드 처음 쓰시나요? 스킬 5개</span><span class="toc-s">grill-me · writing-plans · 검증 · 디버깅 · taste-skill</span></span>
+          <span class="toc-arrow" aria-hidden="true">↓</span>
+        </a>
+      </li>
+      <li data-q="ai 팁 07 #07 역할표 5-ai 클로드 gpt 뮤즈 피클 블로그 대표 3원칙 승인 경계선 task id">
+        <a href="#tip07">
+          <span class="toc-no">#07</span>
+          <span class="toc-txt"><span class="toc-t">AI 팁 #07 — 5-AI 역할표 1장</span><span class="toc-s">역할표 6줄 · 3원칙 · 승인 경계선 · 내 역할표 프롬프트</span></span>
+          <span class="toc-arrow" aria-hidden="true">↓</span>
+        </a>
+      </li>
+      <li data-q="ep31 ep.31 내 pc 컴퓨터 cpu 유튜브 자동 업로드 youtube data api v3 oauth json 우편함 지시서 yt-inbox 렌더링 예약 공개 첫 댓글">
+        <a href="#ep31">
+          <span class="toc-no">EP.31</span>
+          <span class="toc-txt"><span class="toc-t">EP.31 — 내 PC YouTube 자동 업로드 시작 순서</span><span class="toc-s">시작 5단계 · 요청문 · 지시서 JSON · 주의점</span></span>
+          <span class="toc-arrow" aria-hidden="true">↓</span>
+        </a>
+      </li>
+      <li data-q="ep15 ep16 ep.15 ep.16 github ai 스킬 3대장 caveman claude-mem agent-reach ui-ux-pro-max taste-skill hyperframes 효율 비주얼">
+        <a href="#ep15-16">
+          <span class="toc-no">EP.15·16</span>
+          <span class="toc-txt"><span class="toc-t">GitHub 초인기 AI 스킬 3대장</span><span class="toc-s">EP.15 효율 ★38만 · EP.16 비주얼 ★42만</span></span>
+          <span class="toc-arrow" aria-hidden="true">↓</span>
+        </a>
+      </li>
+    </ol>
+    <p class="search-empty" id="searchEmpty" hidden>찾는 자료가 없어요. 다른 단어로 검색해 보세요.</p>
+  </section>
 
   <main>
 
     <!-- ===== 01 · 뮤즈 8단계 ===== -->
-    <section class="sec" id="muse" aria-labelledby="museTitle">
+    <section class="sec" id="muse8" data-q="뮤즈 릴스 8단계 프롬프트 인스타 저장물 아웃라이어 벤치마크 대본 기획 muse reel" aria-labelledby="museTitle">
       <div class="sec-head">
         <span class="sec-no" aria-hidden="true">01</span>
-        <h2 id="museTitle">뮤즈(Muse) 릴스 기획<br>8단계 프롬프트</h2>
+        <div>
+          <p class="sec-kicker">뮤즈 — 릴스 기획 8단계</p>
+          <h2 id="museTitle">뮤즈(Muse) 릴스 기획 8단계 프롬프트</h2>
+        </div>
       </div>
       <p class="sec-desc">인스타 저장물 정리부터 어제 성과 회고까지, 순서 그대로 시키는 8단계예요.</p>
       <p class="flow">흐름 · 저장물 → 성과 → 벤치마크 → 댓글 → 말투 → 촬영 → 회고</p>
 
       <div class="tip">
         <span class="ic" aria-hidden="true">💡</span>
-        <span>한 단계씩 <b>순서대로</b> 복사해서 붙여넣어요. <b>3번 자리만</b> 내 주제로 바꾸면 어느 채널이든 그대로 써요. (예: AI 팁 · 감성 힙합 · 로블록스 스토리)</span>
+        <span>한 단계씩 <b>순서대로</b> 복사해서 붙여넣어요. <b>3번 자리만</b> 내 주제로 바꾸면 어느 채널이든 그대로 써요. (예: AI 팁 · 감성 힙합 · 카페 일상)</span>
       </div>
 
-      <button type="button" class="copy-all" data-copy-group="muse" aria-label="뮤즈 릴스 기획 8단계 프롬프트 전체 복사하기" data-copied-label="8단계 전체 복사됨 ✓" data-toast="8단계 전체를 복사했어요 ✓">
+      <button type="button" class="copy-all" data-copy-group="muse" aria-label="뮤즈 릴스 기획 8단계 프롬프트 전체 복사하기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
         <span class="btn-lbl">8단계 전체 한 번에 복사하기</span>
       </button>
@@ -401,15 +551,688 @@ gtag('config', 'G-QCHPNYB4LP', { page_title: 'AI 팁 복붙 자료집', page_pat
         </li>
 
       </ol>
+
+      <div class="ch-cta">
+        <p class="ch-cta-t">더 많은 AI 팁은</p>
+        <div class="ch-btns">
+          <a class="ch-btn yt" href="https://www.youtube.com/@agkun_ai" target="_blank" rel="noopener noreferrer">▶ YouTube @agkun_ai</a>
+          <a class="ch-btn ig" href="https://www.instagram.com/agkun_ai_lab/" target="_blank" rel="noopener noreferrer">◎ Instagram @agkun_ai_lab</a>
+        </div>
+      </div>
     </section>
 
-    <!-- ===== 02 · GitHub AI 스킬 3대장 ===== -->
-    <section class="sec" id="skills" aria-labelledby="skillsTitle">
+    <!-- ===== 02 · EP.2 AI 보고서 5스킬 ===== -->
+    <section class="sec" id="ep2" data-q="ep2 ep.2 ai 보고서 5스킬 im-not-ai 아임 낫 에이아이 docx 독스 워드 xlsx 엑셀 pptx 피피티엑스 skill-creator 스킬 크리에이터 클로드 코드" aria-labelledby="ep2Title">
       <div class="sec-head">
         <span class="sec-no" aria-hidden="true">02</span>
-        <h2 id="skillsTitle">GitHub 초인기 AI 스킬<br>3대장 설치·사용 순서</h2>
+        <div>
+          <p class="sec-kicker">EP.2 — AI 보고서 5스킬</p>
+          <h2 id="ep2Title">AI 보고서, 이 5개 없이 내지 마세요</h2>
+        </div>
+      </div>
+      <p class="sec-desc">클로드 코드 스킬 5가지예요. 초안에서 끝내지 말고, 낼 수 있는 파일까지 만드는 스킬이에요.</p>
+      <p class="flow">흐름 · 말투 → 워드 → 엑셀 → 발표 자료 → 내 스킬</p>
+
+      <div class="tip">
+        <span class="ic" aria-hidden="true">💡</span>
+        <span><b>클로드 코드 입력창</b>에 설치 명령을 한 줄씩 그대로 붙여넣고, 설치 뒤엔 평소 말로 부탁하면 돼요.</span>
+      </div>
+
+      <button type="button" class="copy-all" data-copy-group="ep2all" aria-label="EP.2 스킬 5개 설치 명령 전체 복사하기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        <span class="btn-lbl">스킬 5개 설치 명령 한 번에 복사</span>
+      </button>
+
+      <div class="group">
+        <div class="group-head">
+          <span class="ep-tag">EP.2</span>
+          <h3>AI 보고서 5스킬</h3>
+          <span class="stars">설치 명령 5줄</span>
+        </div>
+        <p class="group-desc">1번 말투 → 2·3·4번 문서 묶음 → 5번 내 스킬, 이 순서로 설치해요.</p>
+
+        <article class="skill">
+          <div class="skill-top">
+            <span class="skill-num" aria-hidden="true">1</span>
+            <div class="skill-name">
+              <h3>im-not-ai</h3>
+              <a class="skill-repo" href="https://github.com/epoko77-ai/im-not-ai" target="_blank" rel="noopener noreferrer">epoko77-ai/im-not-ai ↗</a>
+            </div>
+          </div>
+          <div class="chips"><span class="star">말투</span><span>아임 낫 에이아이</span><span>번역투·AI 말투 고치기</span></div>
+          <p class="skill-desc">번역투·AI 말투를 우리말답게 고쳐요.</p>
+          <div class="cmd-box">
+            <div class="cmd-head">
+              <span class="cmd-label">클로드 코드에 두 줄을 그대로</span>
+              <button type="button" class="copy-btn" data-copy-target="pEp2c1" aria-label="im-not-ai 설치 명령 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <pre class="cmd" id="pEp2c1">/plugin marketplace add epoko77-ai/im-not-ai
+/plugin install humanize-korean@im-not-ai</pre>
+          </div>
+          <div class="use-box">
+            <div class="use-head">
+              <span class="use-label">사용 예 · 복붙</span>
+              <button type="button" class="copy-btn on-cream" data-copy-target="pEp2u1" aria-label="im-not-ai 사용 예 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <p><span class="use-prompt" id="pEp2u1">이 글 AI 티 없애줘</span></p>
+            <p class="use-note">영상에서 이 한 줄을 넣고 번역투를 고쳤어요.</p>
+          </div>
+        </article>
+
+        <article class="skill">
+          <div class="skill-top">
+            <span class="skill-num" aria-hidden="true">2</span>
+            <div class="skill-name">
+              <h3>docx</h3>
+              <a class="skill-repo" href="https://github.com/anthropics/skills" target="_blank" rel="noopener noreferrer">anthropics/skills ↗</a>
+            </div>
+          </div>
+          <div class="chips"><span class="star">워드</span><span>독스</span><span>document-skills</span></div>
+          <p class="skill-desc">보고서를 워드 파일로 바로 만들어요.</p>
+          <div class="cmd-box">
+            <div class="cmd-head">
+              <span class="cmd-label">2·3·4번 공통 — 문서 스킬 묶음 두 줄</span>
+              <button type="button" class="copy-btn" data-copy-target="pEp2c2" aria-label="docx 설치 명령 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <pre class="cmd" id="pEp2c2">/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills</pre>
+          </div>
+          <div class="use-box">
+            <div class="use-head">
+              <span class="use-label">사용 예 · 복붙</span>
+              <button type="button" class="copy-btn on-cream" data-copy-target="pEp2u2" aria-label="docx 사용 예 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <p><span class="use-prompt" id="pEp2u2">이 보고서 워드 파일로 만들어 줘</span></p>
+            <p class="use-note">설명란 3단계에 있는 예시 그대로예요.</p>
+          </div>
+        </article>
+
+        <article class="skill">
+          <div class="skill-top">
+            <span class="skill-num" aria-hidden="true">3</span>
+            <div class="skill-name">
+              <h3>xlsx</h3>
+              <a class="skill-repo" href="https://github.com/anthropics/skills" target="_blank" rel="noopener noreferrer">anthropics/skills ↗</a>
+            </div>
+          </div>
+          <div class="chips"><span class="star">엑셀 수식</span><span>엑셀에스엑스</span><span>document-skills</span></div>
+          <p class="skill-desc">엑셀 표랑 수식까지 넣어요.</p>
+          <div class="cmd-box">
+            <div class="cmd-head">
+              <span class="cmd-label">2·3·4번 공통 — 문서 스킬 묶음 두 줄</span>
+              <button type="button" class="copy-btn" data-copy-target="pEp2c3" aria-label="xlsx 설치 명령 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <pre class="cmd" id="pEp2c3">/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills</pre>
+          </div>
+          <div class="use-box">
+            <div class="use-head">
+              <span class="use-label">사용 예 · 복붙</span>
+              <button type="button" class="copy-btn on-cream" data-copy-target="pEp2u3" aria-label="xlsx 사용 예 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <p><span class="use-prompt" id="pEp2u3">이 표 엑셀로 만들고 합계 수식까지 넣어 줘</span></p>
+            <p class="use-note">표는 그대로 두고 합계 칸에 수식이 들어가요. (=SUM)</p>
+          </div>
+        </article>
+
+        <article class="skill">
+          <div class="skill-top">
+            <span class="skill-num" aria-hidden="true">4</span>
+            <div class="skill-name">
+              <h3>pptx</h3>
+              <a class="skill-repo" href="https://github.com/anthropics/skills" target="_blank" rel="noopener noreferrer">anthropics/skills ↗</a>
+            </div>
+          </div>
+          <div class="chips"><span class="star">발표 자료</span><span>피피티엑스</span><span>document-skills</span></div>
+          <p class="skill-desc">고칠 수 있는 발표 자료로 만들어요.</p>
+          <div class="cmd-box">
+            <div class="cmd-head">
+              <span class="cmd-label">2·3·4번 공통 — 문서 스킬 묶음 두 줄</span>
+              <button type="button" class="copy-btn" data-copy-target="pEp2c4" aria-label="pptx 설치 명령 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <pre class="cmd" id="pEp2c4">/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills</pre>
+          </div>
+          <div class="use-box">
+            <div class="use-head">
+              <span class="use-label">사용 예 · 복붙</span>
+              <button type="button" class="copy-btn on-cream" data-copy-target="pEp2u4" aria-label="pptx 사용 예 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <p><span class="use-prompt" id="pEp2u4">이 보고서를 고칠 수 있는 발표 자료로 만들어 줘</span></p>
+            <p class="use-note">제목 글씨를 직접 고칠 수 있는 상태로 만들어 줘요.</p>
+          </div>
+        </article>
+
+        <article class="skill">
+          <div class="skill-top">
+            <span class="skill-num" aria-hidden="true">5</span>
+            <div class="skill-name">
+              <h3>skill-creator</h3>
+              <a class="skill-repo" href="https://github.com/anthropics/claude-plugins-official" target="_blank" rel="noopener noreferrer">anthropics/claude-plugins-official ↗</a>
+            </div>
+          </div>
+          <div class="chips"><span class="star">내 스킬</span><span>스킬 크리에이터</span><span>반복 설명 저장</span></div>
+          <p class="skill-desc">반복 설명을 내 스킬로 저장해요.</p>
+          <div class="cmd-box">
+            <div class="cmd-head">
+              <span class="cmd-label">클로드 코드에 한 줄을 그대로</span>
+              <button type="button" class="copy-btn" data-copy-target="pEp2c5" aria-label="skill-creator 설치 명령 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <pre class="cmd" id="pEp2c5">/plugin install skill-creator@claude-plugins-official</pre>
+          </div>
+          <div class="use-box">
+            <div class="use-head">
+              <span class="use-label">사용 예 · 복붙</span>
+              <button type="button" class="copy-btn on-cream" data-copy-target="pEp2u5" aria-label="skill-creator 사용 예 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <p><span class="use-prompt" id="pEp2u5">방금 한 순서를 스킬로 만들어 줘</span></p>
+            <p class="use-note">방금 한 순서를 그대로 내 스킬로 저장해요.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="care">
+        <h3>꼭 알아 두세요</h3>
+        <ul>
+          <li>화면은 실제 앱 캡처가 아닌 <b>예시 시연</b>이고, 공개 스킬 규격과 로컬 도구로 3회씩 시험 제작한 샘플 결과물이에요.</li>
+          <li>원본 스킬 5종은 이 환경에 설치하지 않았고, 같은 결과물을 로컬 도구로 재현했어요.</li>
+          <li>회사 문서는 회사 규정을 먼저 확인하고, <b>숫자와 사실은 내기 전에 직접 확인</b>하세요.</li>
+        </ul>
+      </div>
+
+      <div class="ch-cta">
+        <p class="ch-cta-t">더 많은 AI 팁은</p>
+        <div class="ch-btns">
+          <a class="ch-btn yt" href="https://www.youtube.com/@agkun_ai" target="_blank" rel="noopener noreferrer">▶ YouTube @agkun_ai</a>
+          <a class="ch-btn ig" href="https://www.instagram.com/agkun_ai_lab/" target="_blank" rel="noopener noreferrer">◎ Instagram @agkun_ai_lab</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 03 · EP.3 클로드 처음 쓰시나요? 스킬 5개 ===== -->
+    <section class="sec" id="ep3" data-q="ep3 ep.3 클로드 처음 쓰시나요 스킬 5개 grill-me 그릴 미 writing-plans 라이팅 플랜즈 verification-before-completion 베리피케이션 systematic-debugging 시스테매틱 디버깅 taste-skill 테이스트 스킬" aria-labelledby="ep3Title">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">03</span>
+        <div>
+          <p class="sec-kicker">EP.3 — 클로드 처음 쓰시나요? 스킬 5개</p>
+          <h2 id="ep3Title">클로드 처음 쓰시나요? 디자이너·비서·계획 붙여 주는 스킬 5개</h2>
+        </div>
+      </div>
+      <p class="sec-desc">클로드 코드 스킬 5가지예요. 원하는 스킬만 대입하면 이렇게 할 수 있어요.</p>
+      <p class="flow">흐름 · 질문 → 계획 → 검증 → 디버깅 → 디자인</p>
+
+      <div class="tip">
+        <span class="ic" aria-hidden="true">💡</span>
+        <span>1번~5번 설치법은 <b>3단계</b>면 끝나요. 아래 명령을 클로드 코드 입력창에 그대로 붙여넣고 엔터!</span>
+      </div>
+
+      <button type="button" class="copy-all" data-copy-group="ep3all" aria-label="EP.3 스킬 5개 설치 명령 전체 복사하기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        <span class="btn-lbl">1~5번 설치 명령 한 번에 복사</span>
+      </button>
+
+      <div class="group">
+        <div class="group-head">
+          <span class="ep-tag">EP.3</span>
+          <h3>클로드 스킬 5개</h3>
+          <span class="stars">설치 명령 4줄</span>
+        </div>
+        <p class="group-desc">1번 grill-me → 2·3·4번 superpowers 한 줄 → 5번 taste-skill, 이 순서로 설치해요.</p>
+
+        <article class="skill">
+          <div class="skill-top">
+            <span class="skill-num" aria-hidden="true">1</span>
+            <div class="skill-name">
+              <h3>grill-me</h3>
+              <a class="skill-repo" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">mattpocock/skills ↗</a>
+            </div>
+          </div>
+          <div class="chips"><span class="star">먼저 질문</span><span>그릴 미</span><span>mattpocock-skills</span></div>
+          <p class="skill-desc">바로 안 만들고 먼저 질문해요.</p>
+          <div class="cmd-box">
+            <div class="cmd-head">
+              <span class="cmd-label">클로드 코드에 한 줄을 그대로</span>
+              <button type="button" class="copy-btn" data-copy-target="pEp3c1" aria-label="grill-me 설치 명령 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <pre class="cmd" id="pEp3c1">/plugin install mattpocock-skills@claude-plugins-official</pre>
+          </div>
+          <div class="use-box">
+            <div class="use-head">
+              <span class="use-label">사용 예 · 복붙</span>
+              <button type="button" class="copy-btn on-cream" data-copy-target="pEp3u1" aria-label="grill-me 사용 예 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <p><span class="use-prompt" id="pEp3u1">안내문 만들어 줘</span></p>
+            <p class="use-note">바로 만들지 않고, 무엇을 알리는 안내문인지부터 질문해요.</p>
+          </div>
+          <p class="fine">사본으로 쓰려면 grill-me 와 grilling 두 폴더를 ~/.claude/skills/ 에 함께 복사해요.</p>
+        </article>
+
+        <article class="skill">
+          <div class="skill-top">
+            <span class="skill-num" aria-hidden="true">2</span>
+            <div class="skill-name">
+              <h3>writing-plans</h3>
+              <a class="skill-repo" href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">obra/superpowers ↗</a>
+            </div>
+          </div>
+          <div class="chips"><span class="star">계획 먼저</span><span>라이팅 플랜즈</span><span>superpowers</span></div>
+          <p class="skill-desc">코드 짜기 전 계획부터 써요.</p>
+          <div class="cmd-box">
+            <div class="cmd-head">
+              <span class="cmd-label">2·3·4번 공통 — superpowers 한 줄</span>
+              <button type="button" class="copy-btn" data-copy-target="pEp3c2" aria-label="writing-plans 설치 명령 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <pre class="cmd" id="pEp3c2">/plugin install superpowers@claude-plugins-official</pre>
+          </div>
+          <div class="use-box">
+            <div class="use-head">
+              <span class="use-label">사용 예 · 복붙</span>
+              <button type="button" class="copy-btn on-cream" data-copy-target="pEp3u2" aria-label="writing-plans 사용 예 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <p><span class="use-prompt" id="pEp3u2">할 일 목록 CSV 도구 만들어 줘</span></p>
+            <p class="use-note">코드부터 짜지 않고, Task 1·2·3 계획을 먼저 써요.</p>
+          </div>
+        </article>
+
+        <article class="skill">
+          <div class="skill-top">
+            <span class="skill-num" aria-hidden="true">3</span>
+            <div class="skill-name">
+              <h3>verification-before-completion</h3>
+              <a class="skill-repo" href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">obra/superpowers ↗</a>
+            </div>
+          </div>
+          <div class="chips"><span class="star">검증</span><span>베리피케이션</span><span>superpowers</span></div>
+          <p class="skill-desc">테스트 통과해야 ‘완료’라고 해요.</p>
+          <div class="cmd-box">
+            <div class="cmd-head">
+              <span class="cmd-label">2·3·4번 공통 — superpowers 한 줄</span>
+              <button type="button" class="copy-btn" data-copy-target="pEp3c3" aria-label="verification-before-completion 설치 명령 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <pre class="cmd" id="pEp3c3">/plugin install superpowers@claude-plugins-official</pre>
+          </div>
+          <div class="use-box">
+            <div class="use-head">
+              <span class="use-label">사용 예 · 복붙</span>
+              <button type="button" class="copy-btn on-cream" data-copy-target="pEp3u3" aria-label="verification-before-completion 사용 예 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <p><span class="use-prompt" id="pEp3u3">split_bill 함수 완성했어요. 이제 배포해도 되죠?</span></p>
+            <p class="use-note">테스트를 돌려 출력과 exit code를 읽은 뒤에만 ‘완료’라고 말해요.</p>
+          </div>
+        </article>
+
+        <article class="skill">
+          <div class="skill-top">
+            <span class="skill-num" aria-hidden="true">4</span>
+            <div class="skill-name">
+              <h3>systematic-debugging</h3>
+              <a class="skill-repo" href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">obra/superpowers ↗</a>
+            </div>
+          </div>
+          <div class="chips"><span class="star">원인부터</span><span>시스테매틱 디버깅</span><span>superpowers</span></div>
+          <p class="skill-desc">감 말고 원인부터 찾아요.</p>
+          <div class="cmd-box">
+            <div class="cmd-head">
+              <span class="cmd-label">2·3·4번 공통 — superpowers 한 줄</span>
+              <button type="button" class="copy-btn" data-copy-target="pEp3c4" aria-label="systematic-debugging 설치 명령 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <pre class="cmd" id="pEp3c4">/plugin install superpowers@claude-plugins-official</pre>
+          </div>
+          <div class="use-box">
+            <div class="use-head">
+              <span class="use-label">사용 예 · 복붙</span>
+              <button type="button" class="copy-btn on-cream" data-copy-target="pEp3u4" aria-label="systematic-debugging 사용 예 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <p><span class="use-prompt" id="pEp3u4">이 표 합계 내면 ValueError가 나요. 원인부터 찾아 줘</span></p>
+            <p class="use-note">오류 읽기·재현 → 데이터 흐름 추적 → 가설 확인 → 수정 → 재검증 순서로 가요.</p>
+          </div>
+        </article>
+
+        <article class="skill">
+          <div class="skill-top">
+            <span class="skill-num" aria-hidden="true">5</span>
+            <div class="skill-name">
+              <h3>taste-skill</h3>
+              <a class="skill-repo" href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener noreferrer">Leonxlnx/taste-skill ↗</a>
+            </div>
+          </div>
+          <div class="chips"><span class="star">디자인 감각</span><span>테이스트 스킬</span><span>taste-skill</span></div>
+          <p class="skill-desc">뻔한 AI 디자인은 안 넘겨요.</p>
+          <div class="cmd-box">
+            <div class="cmd-head">
+              <span class="cmd-label">클로드 코드에 두 줄을 그대로</span>
+              <button type="button" class="copy-btn" data-copy-target="pEp3c5" aria-label="taste-skill 설치 명령 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <pre class="cmd" id="pEp3c5">/plugin marketplace add Leonxlnx/taste-skill
+/plugin install taste-skill@taste-skill</pre>
+          </div>
+          <div class="use-box">
+            <div class="use-head">
+              <span class="use-label">사용 예 · 복붙</span>
+              <button type="button" class="copy-btn on-cream" data-copy-target="pEp3u5" aria-label="taste-skill 사용 예 복사하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="btn-lbl">복사하기</span>
+              </button>
+            </div>
+            <p><span class="use-prompt" id="pEp3u5">골목커피 한 장 소개 페이지 만들어 줘</span></p>
+            <p class="use-note">가게 이름·가격·영업시간처럼 첫 3초에 보여야 할 것부터 챙겨요.</p>
+          </div>
+          <p class="fine">claude.ai 에서는 Customize &gt; Plugins &gt; Manage marketplaces 에 https://github.com/Leonxlnx/taste-skill 을 추가한 뒤 taste-skill을 설치해요. 공식 플러그인 일부 구성에는 훅·스크립트가 포함되니 설치 전에 저장소 출처와 내용을 확인하세요.</p>
+        </article>
+      </div>
+
+      <div class="care">
+        <h3>꼭 알아 두세요</h3>
+        <ul>
+          <li>화면은 실제 클로드 앱 캡처가 아닌, <b>같은 스킬 지침을 적용한 샘플 실행 결과</b>예요.</li>
+          <li>설치 화면은 실제 설치 녹화가 아닌 <b>공식 명령 안내 화면</b>이에요.</li>
+          <li>설치 전에 각 저장소의 출처와 내용을 확인하세요.</li>
+        </ul>
+      </div>
+
+      <div class="ch-cta">
+        <p class="ch-cta-t">더 많은 AI 팁은</p>
+        <div class="ch-btns">
+          <a class="ch-btn yt" href="https://www.youtube.com/@agkun_ai" target="_blank" rel="noopener noreferrer">▶ YouTube @agkun_ai</a>
+          <a class="ch-btn ig" href="https://www.instagram.com/agkun_ai_lab/" target="_blank" rel="noopener noreferrer">◎ Instagram @agkun_ai_lab</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04 · AI 팁 #07 5-AI 역할표 1장 ===== -->
+    <section class="sec" id="tip07" data-q="ai 팁 07 #07 역할표 5-ai 클로드 gpt 뮤즈 피클 블로그 대표 3원칙 승인 경계선 task id" aria-labelledby="tip07Title">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">04</span>
+        <div>
+          <p class="sec-kicker">AI 팁 #07 — 5-AI 역할표 1장</p>
+          <h2 id="tip07Title">AI 다섯 개 쓰는데, 왜 더 바쁠까? 딱 1장이 없다</h2>
+        </div>
+      </div>
+      <p class="sec-desc">AI 5개 + 사람 1명이 일하는 방식이에요. 역할표 1장, 중복·재작업 방지 3원칙, 승인 경계선까지.</p>
+      <p class="flow">흐름 · 역할표 → 3원칙 → 승인 경계선</p>
+
+      <div class="tip">
+        <span class="ic" aria-hidden="true">💡</span>
+        <span>성능 문제가 아니라, <b>역할표 없이 같은 일을 두 번 시킨 것</b>이에요. 아래 역할표를 복사해서 우리 팀 도구 이름만 바꿔 쓰면 돼요.</span>
+      </div>
+
+      <div class="role-card">
+        <h3>1 · 5-AI 역할 분장 표</h3>
+        <p class="lead2">역할마다 책임자를 딱 한 명씩 적어요.</p>
+        <div class="table-scroll">
+          <table class="role-table">
+            <thead><tr><th>역할</th><th>담당</th><th>맡는 일</th></tr></thead>
+            <tbody>
+              <tr><td class="r-role">기획·코드</td><td class="r-owner"><b>Claude</b></td><td>기획·초안·코드·문서</td></tr>
+              <tr><td class="r-role">숫자·리스크 검수</td><td class="r-owner"><b>GPT</b></td><td>독립 검수·약점 반박</td></tr>
+              <tr><td class="r-role">조사·대량 생성</td><td class="r-owner"><b>Muse</b></td><td>자료 조사·대량 생성 (게시·댓글 같은 외부 쓰기는 안 함)</td></tr>
+              <tr><td class="r-role">실행·게시·조율</td><td class="r-owner"><b>피클 (Pickle)</b></td><td>게시·소통·일정 조율·편집 실행</td></tr>
+              <tr><td class="r-role">채널 전담</td><td class="r-owner"><b>블로그 AI</b></td><td>원고·발행 전담</td></tr>
+              <tr class="human"><td class="r-role">사람</td><td class="r-owner"><b>대표 (AGKUN)</b></td><td>최종 결재·결제만</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cmd-box">
+          <div class="cmd-head">
+            <span class="cmd-label">역할표 + 3원칙 + 경계선 · 마크다운으로 통째로</span>
+            <button type="button" class="copy-btn" data-copy-target="pTip07md" aria-label="역할표 마크다운 통째로 복사하기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span class="btn-lbl">복사하기</span>
+            </button>
+          </div>
+          <details class="md-details">
+            <summary>마크다운 원문 보기</summary>
+            <pre class="cmd" id="pTip07md"># AI 팀 1장 역할표
+| 역할 | 담당 | 맡는 일 |
+|---|---|---|
+| 기획·코드 | Claude | 기획·초안·코드·문서 |
+| 숫자·리스크 검수 | GPT | 독립 검수·약점 반박 |
+| 조사·대량 생성 | Muse | 자료 조사·대량 생성 (게시·댓글 같은 외부 쓰기는 안 함) |
+| 실행·게시·조율 | 피클 (Pickle) | 게시·소통·일정 조율·편집 실행 |
+| 채널 전담 | 블로그 AI | 원고·발행 전담 |
+| 사람 | 대표 (AGKUN) | 최종 결재·결제만 |
+## 중복·재작업 방지 3원칙
+1. 업무 1건당 Task ID·책임자 1명
+2. 기존 파일·조사 먼저 읽고 인계
+3. 막히면 대체 경로 1개를 함께 보고
+## 승인·안전 경계선
+- 자동 OK: 조사·초안·검수
+- 승인 필수: 결제·외부 공개/DM·계정 변경·삭제</pre>
+          </details>
+        </div>
+      </div>
+
+      <h3 class="sub-h">2 · 중복·재작업 방지 3원칙</h3>
+      <ol class="principles">
+        <li><span class="pno" aria-hidden="true">1</span><span class="ptxt"><span class="pt">업무 1건당 Task ID · 책임자 1명</span><span class="pd">일마다 번호와 책임자 한 명만 붙여요. 같은 일을 두 AI가 동시에 잡으면 결과물도 두 벌, 수정도 두 번이 돼요.</span></span></li>
+        <li><span class="pno" aria-hidden="true">2</span><span class="ptxt"><span class="pt">기존 파일 · 조사 먼저 읽고 인계</span><span class="pd">새로 조사하기 전에 이미 있는 파일과 조사 결과부터 읽고, 무엇을 읽었는지까지 같이 넘겨요.</span></span></li>
+        <li><span class="pno" aria-hidden="true">3</span><span class="ptxt"><span class="pt">막히면 대체 경로 1개를 함께 보고</span><span class="pd">‘안 돼요’에서 끝내지 말고 다른 방법 하나를 붙여서 보고해요.</span></span></li>
+      </ol>
+
+      <h3 class="sub-h">3 · 승인 · 안전 경계선</h3>
+      <div class="boundary">
+        <div class="bdx ok"><b>자동 OK</b><span>조사 · 초안 · 검수</span></div>
+        <div class="bdx gate"><b>승인 필수</b><span>결제 · 외부 공개/DM · 계정 변경 · 삭제</span></div>
+      </div>
+
+      <h3 class="sub-h">4 · 내 역할표 만들어 달라는 프롬프트</h3>
+      <div class="step" style="margin-top:12px">
+        <div class="prompt-box" style="margin-top:0">
+          <div class="prompt-head">
+            <span class="prompt-label">복붙할 프롬프트</span>
+            <button type="button" class="copy-btn" data-copy-target="pTip07q" aria-label="내 역할표 만들어 달라는 프롬프트 복사하기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span class="btn-lbl">복사하기</span>
+            </button>
+          </div>
+          <p class="prompt multiline" id="pTip07q">내가 쓰는 AI 도구는 [도구1], [도구2], [도구3]이야. 우리 팀 일을 아래 6개 역할로 나눠서 1장 역할표로 만들어 줘.
+1) 기획·코드  2) 숫자·리스크 독립 검수  3) 조사·대량 생성  4) 실행·게시·조율  5) 채널 전담  6) 사람(최종 결재·결제만)
+- 도구마다 책임자 1명, 겹치는 역할은 하나로 정리해 줘.
+- 표 아래에 3원칙을 넣어 줘: 업무 1건당 Task ID·책임자 1명 / 기존 파일·조사 먼저 읽고 인계 / 막히면 대체 경로 1개 함께 보고.
+- 자동 OK(조사·초안·검수)와 승인 필수(결제·외부 공개/DM·계정 변경·삭제)를 나눠 줘.
+- 마크다운 표로 바로 복사할 수 있게 줘.</p>
+        </div>
+      </div>
+
+      <div class="ch-cta">
+        <p class="ch-cta-t">더 많은 AI 팁은</p>
+        <div class="ch-btns">
+          <a class="ch-btn yt" href="https://www.youtube.com/@agkun_ai" target="_blank" rel="noopener noreferrer">▶ YouTube @agkun_ai</a>
+          <a class="ch-btn ig" href="https://www.instagram.com/agkun_ai_lab/" target="_blank" rel="noopener noreferrer">◎ Instagram @agkun_ai_lab</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 05 · EP.31 내 PC YouTube 자동 업로드 시작 순서 ===== -->
+    <section class="sec" id="ep31" data-q="ep31 ep.31 내 pc 컴퓨터 cpu 유튜브 자동 업로드 youtube data api v3 oauth json 우편함 지시서 yt-inbox 렌더링 예약 공개 첫 댓글" aria-labelledby="ep31Title">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">05</span>
+        <div>
+          <p class="sec-kicker">EP.31 — 내 PC YouTube 자동 업로드 시작 순서</p>
+          <h2 id="ep31Title">집에서 놀고 있는 컴퓨터 CPU, 영상 렌더링 시키세요</h2>
+        </div>
+      </div>
+      <p class="sec-desc">영상은 내 컴퓨터가 만들고, 유튜브에는 공식 접수 창구인 API로 보내요. 2026-12-28 세팅 기준이에요.</p>
+      <p class="flow">흐름 · 콘솔 설정 → 출입증 → 요청문 → 우편함 → 일부공개 시험</p>
+
+      <h3 class="sub-h">1 · 컴퓨터 CPU에 맡길 일 5가지</h3>
+      <ol class="jobs">
+        <li><b>1</b>영상 렌더링</li>
+        <li><b>2</b>유튜브 업로드</li>
+        <li><b>3</b>썸네일 넣기</li>
+        <li><b>4</b>예약 공개</li>
+        <li><b>5</b>첫 댓글 달기</li>
+      </ol>
+
+      <h3 class="sub-h">2 · 시작 순서</h3>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-top"><span class="step-no">STEP 01</span><h3 class="step-title">Google Cloud 콘솔에서 프로젝트 만들기</h3></div>
+          <p class="skill-desc">프로젝트를 만들고 <b>YouTube Data API v3</b>를 사용 설정해요.</p>
+        </li>
+        <li class="step">
+          <div class="step-top"><span class="step-no">STEP 02</span><h3 class="step-title">동의 화면은 개인 모드부터 확인</h3></div>
+          <p class="skill-desc">동의 화면이 <b>테스팅(Testing)</b> 상태면 토큰이 7일마다 만료돼요. 개인 모드부터 고르세요.</p>
+        </li>
+        <li class="step">
+          <div class="step-top"><span class="step-no">STEP 03</span><h3 class="step-title">데스크톱 앱용 JSON 받기</h3></div>
+          <p class="skill-desc"><b>데스크톱 앱용 JSON</b>을 받아 내 컴퓨터에만 저장하고, 채널마다 한 번씩 로그인해요.</p>
+        </li>
+        <li class="step">
+          <div class="step-top"><span class="step-no">STEP 04</span><h3 class="step-title">AI에게 요청문 붙여넣기</h3></div>
+          <p class="skill-desc">아래 <b>요청문</b>을 AI에게 붙여 넣어 업로드 프로그램을 부탁하고, 우편함(yt-inbox/)에 영상과 지시서를 넣어요.</p>
+        </li>
+        <li class="step">
+          <div class="step-top"><span class="step-no">STEP 05</span><h3 class="step-title">일부공개로 1편 먼저 시험</h3></div>
+          <p class="skill-desc"><b>일부공개로 1편 먼저 시험</b>해요. 잘 올라가면 그때 예약 공개로 넓혀요.</p>
+        </li>
+      </ol>
+
+      <h3 class="sub-h">3 · AI에게 붙여 넣을 요청문</h3>
+      <div class="step" style="margin-top:12px">
+        <div class="prompt-box" style="margin-top:0">
+          <div class="prompt-head">
+            <span class="prompt-label">복붙할 요청문 · 영상 설명란 첫 줄</span>
+            <button type="button" class="copy-btn" data-copy-target="pEp31q" aria-label="EP.31 요청문 복사하기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span class="btn-lbl">복사하기</span>
+            </button>
+          </div>
+          <p class="prompt" id="pEp31q">내 GitHub 비공개 저장소의 우편함 폴더를 2분마다 확인해서, 영상(MP4)과 지시서(JSON)가 있으면 YouTube Data API v3로 올려 주는 프로그램을 만들어 줘. OAuth 데스크톱 앱 로그인, 제목·설명·썸네일·예약 공개·첫 댓글, 채널 확인 명령(--whoami)을 넣어 줘. 열쇠와 토큰 파일은 저장소 밖 내 컴퓨터 폴더에만 두고, 실패하면 다시 올리지 말고 결과 파일에 적은 뒤 알려 줘.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-h">4 · 지시서.json 예시</h3>
+      <div class="dcode">
+        <div class="cmd-head">
+          <span class="cmd-label">우편함(yt-inbox/)에 영상과 함께 넣는 지시서 1장</span>
+          <button type="button" class="copy-btn" data-copy-target="pEp31json" aria-label="지시서 JSON 예시 복사하기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <span class="btn-lbl">복사하기</span>
+          </button>
+        </div>
+        <pre class="cmd" id="pEp31json">{
+  "video": "영상.mp4",
+  "title": "EP.31 | 집에서 놀고 있는…",
+  "description": "1번부터 5번 중에…",
+  "thumbnail": "썸네일.jpg",
+  "publishAt": "2027-01-06 10:00",
+  "firstComment": "1번부터 5번 중에…"
+}</pre>
+        <p class="hint">video · title · description · thumbnail · publishAt · firstComment — 3 썸네일, 4 예약 공개, 5 첫 댓글도 지시서대로 처리해요.</p>
+      </div>
+
+      <h3 class="sub-h">5 · 처음 보면 헷갈리는 말 6가지</h3>
+      <div class="gloss">
+        <div class="gloss-item"><b>우편함<i>yt-inbox/</i></b>내 비공개 GitHub 저장소 폴더예요. 내 컴퓨터가 2분마다 확인합니다.</div>
+        <div class="gloss-item"><b>지시서<i>JSON 1장</i></b>제목·설명·썸네일·공개 시각·첫 댓글을 적은 JSON 한 장이에요.</div>
+        <div class="gloss-item"><b>출입증<i>OAuth</i></b>처음 한 번만 Google Cloud에서 JSON을 받아 채널에 로그인하면 돼요. 그 뒤로는 24시간 내내 무인으로 돌아가요.</div>
+        <div class="gloss-item"><b>공식 한도<i>하루 100회</i></b>하루 100회짜리 일일 버킷이에요. 보통 크리에이터는 하루 6~8편을 올려도 한도의 10%도 안 됩니다.</div>
+        <div class="gloss-item"><b>2026년 11월 2일 변경</b>예전엔 앱 감사 전엔 비공개로 고정됐는데, 이제는 감사 없이도 공개·예약할 수 있어요.</div>
+        <div class="gloss-item"><b>사람이 할 일 1가지</b>댓글 고정만 API에 없어요. 앱에서 고정 버튼 한 번 톡 누르면 끝이에요.</div>
+      </div>
+
+      <div class="care">
+        <h3>주의점 · 꼭 확인하세요</h3>
+        <ul>
+          <li><b>제목·설명란에 꺾쇠(&lt; &gt;) 문자는 못 써요.</b> 업로드가 거부돼요.</li>
+          <li><b>OAuth 클라이언트 JSON(client_secret.json)과 토큰 파일은 GitHub·메신저·채팅에 올리지 말고</b> 내 컴퓨터 로컬 폴더에만 두세요.</li>
+          <li>동의 화면이 <b>테스팅</b> 상태면 토큰이 7일마다 만료돼요. <b>개인 모드</b>부터 고르세요.</li>
+          <li>채널 선택 화면에서 엉뚱한 채널을 고르면 그 토큰은 그 채널로 올려요. 매번 확인하고 <b>--whoami</b>로 3/3 맞는지 대조하세요.</li>
+          <li><b>publishAt</b>은 현재 + 10분 이상 미래이고 <b>비공개(private)</b>일 때만 돼요. 과거 시각은 즉시 공개돼요.</li>
+          <li>한 번 공개된 영상엔 예약 설정을 못 해요. 업로드 성공 뒤 썸네일·댓글 단계가 실패해도 <b>다시 올리지 말고</b> 결과를 이어 쓰세요.</li>
+          <li>20MB가 넘는 롱폼은 야간 배치로 돌리고, 한 회차에 1건씩 순차로 올려요.</li>
+          <li>삭제·수정 같은 되돌리기 어려운 일은 자동으로 하지 않아요.</li>
+          <li>댓글 고정(pin)은 API에 없어서 공개 뒤 사람이 앱에서 한 번 눌러야 해요.</li>
+        </ul>
+      </div>
+
+      <div class="facts">
+        <span>채널 3개</span>
+        <span>결제 0원</span>
+        <span>하루 100회 공식 한도</span>
+        <span>업로더 2분마다 확인</span>
+        <span>렌더 3분마다 확인</span>
+      </div>
+      <p class="note-line">2026년 12월 28일 세팅 기준이며 결제 금액은 0원입니다. 전기요금과 AI 이용 요금은 별도예요. 일부 장면은 예시 화면이에요.</p>
+
+      <div class="ch-cta">
+        <p class="ch-cta-t">더 많은 AI 팁은</p>
+        <div class="ch-btns">
+          <a class="ch-btn yt" href="https://www.youtube.com/@agkun_ai" target="_blank" rel="noopener noreferrer">▶ YouTube @agkun_ai</a>
+          <a class="ch-btn ig" href="https://www.instagram.com/agkun_ai_lab/" target="_blank" rel="noopener noreferrer">◎ Instagram @agkun_ai_lab</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 06 · EP.15·16 GitHub AI 스킬 3대장 ===== -->
+    <section class="sec" id="ep15-16" data-q="ep15 ep16 ep.15 ep.16 github ai 스킬 3대장 caveman claude-mem agent-reach ui-ux-pro-max taste-skill hyperframes 효율 비주얼" aria-labelledby="skillsTitle">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">06</span>
+        <div>
+          <p class="sec-kicker">EP.15 · EP.16 — GitHub 초인기 AI 스킬 3대장</p>
+          <h2 id="skillsTitle">GitHub 초인기 AI 스킬 3대장 설치·사용 순서</h2>
+        </div>
       </div>
       <p class="sec-desc">EP.15 효율 3대장 + EP.16 비주얼 3대장이에요. 설치 명령은 전부 각 GitHub README 원문 그대로예요.</p>
+      <p class="flow">흐름 · EP.15 효율 ★38만 → EP.16 비주얼 ★42만</p>
 
       <!-- EP.15 -->
       <div class="group">
@@ -651,6 +1474,13 @@ claude plugin install hyperframes@hyperframes</pre>
           <li>caveman의 절감 수치(세션 비용 42.9%↓ · 입력 토큰 16.3%↓ · 캐시 쓰기 57.2%↓)는 제작자 통제 테스트 값(32개 작업 · 작업당 1회 · Sonnet 5.5)이라 실제 청구액과 다를 수 있어요.</li>
         </ul>
       </div>
+      <div class="ch-cta">
+        <p class="ch-cta-t">더 많은 AI 팁은</p>
+        <div class="ch-btns">
+          <a class="ch-btn yt" href="https://www.youtube.com/@agkun_ai" target="_blank" rel="noopener noreferrer">▶ YouTube @agkun_ai</a>
+          <a class="ch-btn ig" href="https://www.instagram.com/agkun_ai_lab/" target="_blank" rel="noopener noreferrer">◎ Instagram @agkun_ai_lab</a>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -659,9 +1489,9 @@ claude plugin install hyperframes@hyperframes</pre>
     <p class="cta-line">더 많은 AI 팁은
       <a href="https://www.youtube.com/@agkun_ai" target="_blank" rel="noopener noreferrer">▶ YouTube <b>@agkun_ai</b></a>
       ·
-      <a href="https://www.instagram.com/agkun_official/" target="_blank" rel="noopener noreferrer">◎ Instagram <b>@agkun_official</b></a>
+      <a href="https://www.instagram.com/agkun_ai_lab/" target="_blank" rel="noopener noreferrer">◎ Instagram <b>@agkun_ai_lab</b></a>
     </p>
-    <p class="cta-fine">© AGKUN AI Lab · AI 팁 복붙 자료집 · 2026-12-28 기준</p>
+    <p class="cta-fine">© AGKUN AI Lab · AI 팁 복붙 자료집 · 2026-12-29 기준</p>
   </footer>
 
 </div>
@@ -671,6 +1501,12 @@ claude plugin install hyperframes@hyperframes</pre>
 
 <script>
 (function(){
+  'use strict';
+
+  function clean(t){
+    return (t || '').replace(/\u00a0/g, ' ').replace(/\r\n/g, '\n').replace(/[ \t]+\n/g, '\n').trim();
+  }
+
   function fallbackCopy(text){
     var ta = document.createElement('textarea');
     ta.value = text;
@@ -698,29 +1534,42 @@ claude plugin install hyperframes@hyperframes</pre>
     toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1900);
   }
 
-  function clean(t){
-    return (t || '').replace(/\u00a0/g, ' ').replace(/\r\n/g, '\n').trim();
+  var COPY_DONE = '복사됐어요!';
+
+  function groupText(group){
+    if (group === 'muse'){
+      var prompts = document.querySelectorAll('#muse8 .step .prompt');
+      var out = ['뮤즈(Muse) 릴스 기획 8단계 프롬프트 — 한 단계씩 순서대로 붙여넣어 주세요.'];
+      Array.prototype.forEach.call(prompts, function(el, i){
+        out.push((i + 1) + '. ' + clean(el.textContent));
+      });
+      return out.join('\n');
+    }
+    var maps = {
+      ep2all: ['pEp2c1', 'pEp2c2', 'pEp2c5'],
+      ep3all: ['pEp3c1', 'pEp3c2', 'pEp3c5']
+    };
+    var ids = maps[group];
+    if (ids){
+      return ids.map(function(id){
+        var el = document.getElementById(id);
+        return el ? clean(el.textContent) : '';
+      }).filter(Boolean).join('\n');
+    }
+    return '';
   }
 
   function buildCopyText(btn){
     var targetId = btn.getAttribute('data-copy-target');
     if (targetId){
       var el = document.getElementById(targetId);
-      return el ? clean(el.innerText || el.textContent) : '';
+      return el ? clean(el.textContent) : '';
     }
     var group = btn.getAttribute('data-copy-group');
-    if (group === 'muse'){
-      var prompts = document.querySelectorAll('#muse .step .prompt');
-      var out = ['뮤즈(Muse) 릴스 기획 8단계 프롬프트 — 한 단계씩 순서대로 붙여넣어 주세요.'];
-      Array.prototype.forEach.call(prompts, function(el, i){
-        out.push((i + 1) + '. ' + clean(el.innerText || el.textContent));
-      });
-      return out.join('\n');
-    }
-    return '';
+    return group ? groupText(group) : '';
   }
 
-  function markCopied(btn, ok, text){
+  function markCopied(btn, ok){
     var status = document.getElementById('copyStatus');
     if (!ok){
       if (status) status.textContent = '복사 실패 — 내용을 길게 눌러 직접 복사해 주세요';
@@ -728,11 +1577,11 @@ claude plugin install hyperframes@hyperframes</pre>
       return;
     }
     if (status) status.textContent = '복사됨';
-    showToast(btn.getAttribute('data-toast') || '복사했어요 ✓');
+    showToast(COPY_DONE);
     var lbl = btn.querySelector('.btn-lbl');
     if (!lbl || btn.classList.contains('copied')) return;
     btn.dataset.prev = lbl.textContent;
-    lbl.textContent = btn.getAttribute('data-copied-label') || '복사했어요 ✓';
+    lbl.textContent = COPY_DONE;
     btn.classList.add('copied');
     clearTimeout(btn._t);
     btn._t = setTimeout(function(){
@@ -748,7 +1597,7 @@ claude plugin install hyperframes@hyperframes</pre>
         markCopied(btn, false);
         return;
       }
-      var done = function(ok){ markCopied(btn, ok, text); };
+      var done = function(ok){ markCopied(btn, ok); };
       if (navigator.clipboard && window.isSecureContext){
         navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
       } else {
@@ -756,6 +1605,65 @@ claude plugin install hyperframes@hyperframes</pre>
       }
     });
   });
+
+  /* ---- EP 목차 검색 · 빠른 필터 ---- */
+  var input = document.getElementById('guideSearch');
+  var clearBtn = document.getElementById('searchClear');
+  var tocItems = Array.prototype.slice.call(document.querySelectorAll('#tocList > li'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.fchip'));
+  var empty = document.getElementById('searchEmpty');
+  var countEl = document.getElementById('tocCount');
+  var total = tocItems.length;
+
+  function applyFilter(){
+    var q = (input && input.value ? input.value : '').trim().toLowerCase();
+    var shown = 0;
+    tocItems.forEach(function(li){
+      var a = li.querySelector('a');
+      var href = a ? a.getAttribute('href') : '';
+      var sec = (href && href.charAt(0) === '#') ? document.getElementById(href.slice(1)) : null;
+      var hay = ((li.getAttribute('data-q') || '') + ' ' + (sec ? ((sec.getAttribute('data-q') || '') + ' ' + sec.textContent) : '')).toLowerCase();
+      var ok = !q || hay.indexOf(q) !== -1;
+      li.hidden = !ok;
+      if (sec) sec.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (empty) empty.hidden = !(q && shown === 0);
+    if (countEl) countEl.textContent = q ? ('검색 ' + shown + '편') : (total + '편');
+    if (clearBtn) clearBtn.hidden = !q;
+  }
+
+  function syncChips(){
+    var v = (input && input.value ? input.value : '').trim().toLowerCase();
+    chips.forEach(function(c){
+      var f = (c.getAttribute('data-f') || '').toLowerCase();
+      c.classList.toggle('is-on', f === v);
+    });
+  }
+
+  if (input){
+    input.addEventListener('input', function(){ syncChips(); applyFilter(); });
+    input.addEventListener('search', function(){ syncChips(); applyFilter(); });
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); input.blur(); }
+    });
+  }
+  if (clearBtn){
+    clearBtn.addEventListener('click', function(){
+      if (input){ input.value = ''; input.focus(); }
+      syncChips(); applyFilter();
+    });
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      var f = c.getAttribute('data-f') || '';
+      if (input) input.value = f;
+      syncChips(); applyFilter();
+    });
+  });
+
+  syncChips();
+  applyFilter();
 })();
 </script>
 </body>
