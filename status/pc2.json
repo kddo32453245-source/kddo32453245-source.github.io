@@ -1,67 +1,67 @@
 {
  "counts": {
-  "fail": 2,
+  "fail": 0,
   "late": 0,
-  "ok": 9
+  "ok": 11
  },
  "pc": "PC2",
  "tasks": {
   "assembler": {
-   "age_min": 987,
+   "age_min": 1021,
    "last": "2026-12-28 18:55",
    "state": "ok"
   },
   "extras-extras": {
-   "age_min": 472,
+   "age_min": 506,
    "last": "2026-12-29 03:30",
    "state": "ok"
   },
   "extras-kit": {
-   "age_min": 25,
-   "last": "2026-12-29 10:56",
+   "age_min": 29,
+   "last": "2026-12-29 11:26",
    "state": "ok"
   },
   "extras-links": {
-   "age_min": 372,
+   "age_min": 406,
    "last": "2026-12-29 05:10",
    "state": "ok"
   },
   "extras-live": {
-   "age_min": 17,
+   "age_min": 51,
    "last": "2026-12-29 11:05",
    "state": "ok"
   },
   "metrics": {
-   "age_min": 712,
+   "age_min": 746,
    "last": "2026-12-28 23:30",
    "state": "ok"
   },
   "own-views": {
-   "age_min": 17,
+   "age_min": 51,
    "last": "2026-12-29 11:05",
    "state": "ok"
   },
   "postman": {
    "age_min": 5,
-   "last": "2026-12-29 11:16",
-   "state": "fail"
+   "last": "2026-12-29 11:50",
+   "state": "ok"
   },
   "stock": {
-   "age_min": 1032,
+   "age_min": 1066,
    "last": "2026-12-28 18:10",
    "state": "ok"
   },
   "worker": {
    "age_min": 5,
-   "last": "2026-12-29 11:16",
+   "last": "2026-12-29 11:50",
    "state": "ok"
   },
   "yt-uploader": {
-   "age_min": 2,
-   "last": "2026-12-29 11:19",
-   "state": "fail"
+   "age_min": 0,
+   "last": "2026-12-29 11:55",
+   "state": "ok"
   }
  },
- "ts": 1798510908,
- "updated": "2026-12-29 11:21"
+ "ts": 1798512955,
+ "updated": "2026-12-29 11:55"
 }
