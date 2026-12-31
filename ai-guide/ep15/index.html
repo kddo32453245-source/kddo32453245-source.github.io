@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- Google tag (gtag.js) — 방문자 통계용 익명 분석 (GA4: G-QCHPNYB4LP) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QCHPNYB4LP"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-QCHPNYB4LP', { page_title: 'EP 15 · AI 팁 복붙 자료집', page_path: '/ai-guide/ep15/' });
+</script>
+<title>EP 15 매출 표 이미지 한 장으로, 눌러 보는 보고서 만들기 | AGKUN AI Lab</title>
+<meta name="description" content="표 이미지 한 장과 아래 요청 문장을 클로드에 같이 넣어 보세요. 초보자 3단계, 복사해 쓸 요청 문장, 샘플 매출 표를 그대로 가져가면 돼요. 2026-12-31 기준이에요.">
+<meta name="author" content="AGKUN AI Lab">
+<!-- 무료자료 DM 전용 개별 챕터 페이지: 전체 허브(https://kddo32453245-source.github.io/ai-guide/)와 같은 내용이라 검색 중복을 막고, 허브만 검색에 노출한다 -->
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0A0B0F">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AGKUN AI Lab">
+<meta property="og:title" content="EP 15 매출 표 이미지 한 장으로, 눌러 보는 보고서 만들기">
+<meta property="og:description" content="표 이미지 한 장과 아래 요청 문장을 클로드에 같이 넣어 보세요. 초보자 3단계, 복사해 쓸 요청 문장, 샘플 매출 표를 그대로 가져가면 돼요. 2026-12-31 기준이에요.">
+<meta property="og:url" content="https://kddo32453245-source.github.io/ai-guide/ep15/">
+<meta property="og:image" content="https://kddo32453245-source.github.io/assets/img/og-default.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="EP 15 매출 표 이미지 한 장으로, 눌러 보는 보고서 만들기">
+<meta name="twitter:description" content="표 이미지 한 장과 아래 요청 문장을 클로드에 같이 넣어 보세요. 초보자 3단계, 복사해 쓸 요청 문장, 샘플 매출 표를 그대로 가져가면 돼요. 2026-12-31 기준이에요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0B0F'/%3E%3Crect x='16' y='16' width='32' height='32' rx='7' fill='%23FFE033'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0A0B0F; --ink2:#14161C; --ink3:#1C1F27;
+    --cream:#FFFBF0; --cream2:#F3ECDA; --cream3:#E6DCC4;
+    --yellow:#FFE033; --orange:#FF6A3C;
+    --ink-soft:#56534B; --cream-soft:#B9B4A6;
+    --line-d:rgba(255,255,255,.14); --line-c:rgba(10,11,15,.14);
+    --ok:#1F8A58; --radius:18px;
+    --mono:ui-monospace,'SFMono-Regular','Menlo','Consolas','Liberation Mono',monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; min-height:100vh; overflow-x:hidden;
+    background:radial-gradient(120% 46% at 50% 0%, #1B1E27 0%, var(--ink) 62%) no-repeat, var(--ink);
+    color:var(--cream);
+    font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all;
+  }
+  a{color:inherit}
+  button{font-family:inherit}
+  .wrap{max-width:620px;margin:0 auto;padding:0 18px 40px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 0 6px}
+  .brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:900;letter-spacing:.08em}
+  .brand i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--yellow);flex:0 0 auto}
+  .brand b{color:var(--yellow);font-weight:900;letter-spacing:.03em}
+  .pill{font-size:11.5px;font-weight:800;color:var(--cream);border:1px solid var(--line-d);
+    background:rgba(255,255,255,.05);border-radius:999px;padding:6px 12px;white-space:nowrap}
+
+  /* hero */
+  .hero{padding:16px 0 4px}
+  .eyebrow{margin:0 0 12px;font-size:11.5px;font-weight:900;letter-spacing:.16em;color:var(--yellow)}
+  h1{margin:0;font-size:clamp(38px,11.4vw,54px);font-weight:900;line-height:1.07;letter-spacing:-.03em;color:var(--cream)}
+  h1 .mark{display:inline-block;background:var(--yellow);color:var(--ink);padding:2px 10px 5px;border-radius:9px;
+    transform:rotate(-1.2deg);margin-top:5px;box-shadow:0 8px 22px rgba(255,224,51,.18)}
+  .sub{margin:18px 0 0;font-size:16px;font-weight:800;color:var(--cream);line-height:1.5}
+  .lead{margin:8px 0 0;font-size:13.5px;color:var(--cream-soft);line-height:1.7}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+  .meta span{font-size:11.5px;font-weight:700;color:var(--cream-soft);border:1px solid var(--line-d);
+    border-radius:8px;padding:4px 9px;background:rgba(255,255,255,.03)}
+
+  /* TOC + search */
+  .toc{margin-top:22px;background:var(--ink2);border:1px solid var(--line-d);border-radius:var(--radius);padding:16px 14px 14px}
+  .toc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .toc-title{margin:0;font-size:15.5px;font-weight:900;letter-spacing:-.01em;color:var(--cream)}
+  .toc-count{font-size:11.5px;font-weight:900;color:var(--ink);background:var(--yellow);border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .search-box{display:flex;align-items:center;gap:8px;background:var(--ink);border:1.5px solid var(--line-d);border-radius:13px;padding:0 10px 0 12px;min-height:50px;transition:border-color .15s ease}
+  .search-box:focus-within{border-color:var(--yellow)}
+  .search-box svg{flex:0 0 auto;width:18px;height:18px;color:var(--cream-soft)}
+  .search-input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--cream);font-family:inherit;font-size:15px;font-weight:700;padding:12px 0;-webkit-appearance:none;appearance:none}
+  .search-input::placeholder{color:var(--cream-soft);font-weight:600}
+  .search-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  .search-clear{flex:0 0 auto;appearance:none;border:0;background:rgba(255,255,255,.09);color:var(--cream-soft);font-size:11.5px;font-weight:900;border-radius:999px;padding:7px 10px;cursor:pointer;min-height:32px}
+  .search-clear:active{transform:scale(.96)}
+  .fchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .fchip{appearance:none;border:1px solid var(--line-d);background:rgba(255,255,255,.04);color:var(--cream-soft);font-size:12px;font-weight:900;padding:7px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .fchip.is-on{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+  .fchip:active{transform:scale(.96)}
+  .toc-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .toc-list a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid var(--line-d);text-decoration:none}
+  .toc-list a:active{transform:scale(.99)}
+  .toc-no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:28px;padding:0 7px;border-radius:8px;background:var(--yellow);color:var(--ink);font-size:11px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+  .toc-txt{flex:1;min-width:0}
+  .toc-cat{display:inline-block;margin:0 0 4px;font-size:10px;font-weight:900;letter-spacing:.05em;color:var(--yellow);
+    background:rgba(255,224,51,.12);border:1px solid rgba(255,224,51,.45);border-radius:6px;padding:2px 6px;line-height:1.3}
+  .toc-t{display:block;font-size:15px;font-weight:900;color:var(--cream);line-height:1.32;letter-spacing:-.01em}
+  .toc-s{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--cream-soft);line-height:1.45}
+  .toc-arrow{flex:0 0 auto;color:var(--yellow);font-size:16px;font-weight:900;line-height:1}
+  .search-empty{margin:12px 2px 0;font-size:12.5px;font-weight:700;color:var(--cream-soft);text-align:center}
+
+  /* section */
+  .sec{margin-top:46px;scroll-margin-top:14px}
+  .sec-head{display:flex;align-items:flex-start;gap:12px}
+  .sec-head > div{min-width:0}
+  .sec-no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 10px;
+    border-radius:13px;background:var(--yellow);color:var(--ink);font-weight:900;font-size:14px;letter-spacing:.01em;white-space:nowrap}
+  .sec-kicker{margin:1px 0 3px;font-size:11.5px;font-weight:900;letter-spacing:.05em;color:var(--yellow);line-height:1.45}
+  .sec-head h2{margin:0;font-size:clamp(23px,6.4vw,29px);font-weight:900;line-height:1.2;letter-spacing:-.02em}
+  .sec-desc{margin:10px 0 0;font-size:13.5px;color:var(--cream-soft);line-height:1.65}
+  .flow{margin:8px 0 0;font-size:12px;font-weight:800;color:var(--yellow);letter-spacing:.01em;line-height:1.7}
+
+  /* tip */
+  .tip{display:flex;gap:9px;margin:14px 0 12px;padding:12px 14px;border-radius:14px;
+    background:rgba(255,224,51,.11);border:1px solid rgba(255,224,51,.42);
+    font-size:13px;line-height:1.65;color:var(--cream)}
+  .tip .ic{flex:0 0 auto;line-height:1.5}
+  .tip b{color:var(--yellow);font-weight:900}
+
+  /* big copy-all */
+  .copy-all{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;
+    border:0;border-radius:16px;cursor:pointer;padding:14px 16px;
+    background:linear-gradient(180deg,#FFE85A,#FFD51E);color:var(--ink);
+    font-size:16px;font-weight:900;letter-spacing:-.01em;
+    box-shadow:0 10px 26px rgba(255,224,51,.22), inset 0 1px 0 rgba(255,255,255,.5);
+    transition:transform .12s ease, filter .12s ease}
+  .copy-all:active{transform:scale(.985);filter:brightness(.97)}
+  .copy-all.copied{background:linear-gradient(180deg,#38C285,#239A66);color:#fff;box-shadow:0 10px 26px rgba(56,194,133,.25)}
+  .copy-all svg{flex:0 0 auto;width:19px;height:19px}
+
+  /* step cards */
+  .steps{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .step{background:var(--cream);color:var(--ink);border-radius:var(--radius);padding:16px 15px 14px;border:1px solid var(--cream2)}
+  .step-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .step-no{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:26px;padding:0 8px;
+    border-radius:8px;background:var(--ink);color:var(--yellow);font-size:11.5px;font-weight:900;letter-spacing:.06em}
+  .step-title{margin:0;font-size:17.5px;font-weight:900;letter-spacing:-.015em;line-height:1.3}
+  .step-orig{margin:9px 0 0;padding-left:11px;border-left:3px solid var(--yellow);
+    font-size:12.5px;font-weight:700;color:var(--ink-soft);line-height:1.62}
+  .prompt-box{margin-top:12px;background:var(--ink);border-radius:13px;padding:11px 12px 13px}
+  .prompt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .prompt-label{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--cream-soft);line-height:1.45}
+  .prompt{margin:0;font-size:14.5px;font-weight:600;line-height:1.68;color:var(--cream);letter-spacing:-.005em;
+    -webkit-user-select:text;user-select:text}
+  .prompt.multiline{white-space:pre-wrap;font-size:13.5px;line-height:1.72}
+
+  /* copy button (small) */
+  .copy-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    min-height:36px;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    border:1.5px solid var(--yellow);background:var(--yellow);color:var(--ink);
+    font-size:12.5px;font-weight:900;letter-spacing:-.01em;transition:transform .12s ease, background .12s ease}
+  .copy-btn:active{transform:scale(.95)}
+  .copy-btn svg{width:14px;height:14px;flex:0 0 auto}
+  .copy-btn.copied{background:#2AA46F;border-color:#2AA46F;color:#fff}
+  .copy-btn.on-cream{border-color:var(--ink);background:var(--ink);color:var(--cream)}
+  .copy-btn.on-cream.copied{background:#2AA46F;border-color:#2AA46F;color:#fff}
+
+  /* skill group */
+  .group{margin-top:24px}
+  .group-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ep-tag{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--ink);background:var(--yellow);
+    border-radius:7px;padding:4px 8px;white-space:nowrap}
+  .group-head h3{margin:0;font-size:20px;font-weight:900;letter-spacing:-.015em;line-height:1.25}
+  .stars{margin-left:auto;font-size:12px;font-weight:900;color:var(--ink);background:var(--cream);
+    border-radius:999px;padding:5px 10px;white-space:nowrap}
+  .group-desc{margin:8px 0 12px;font-size:12.5px;color:var(--cream-soft);line-height:1.6}
+
+  /* skill card */
+  .skill{background:var(--cream);color:var(--ink);border-radius:var(--radius);padding:16px 15px 15px;border:1px solid var(--cream2)}
+  .skill + .skill{margin-top:12px}
+  .skill-top{display:flex;align-items:flex-start;gap:10px}
+  .skill-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+    border-radius:10px;background:var(--ink);color:var(--yellow);font-size:16px;font-weight:900}
+  .skill-name{flex:1;min-width:0}
+  .skill-name h3{margin:0;font-size:19px;font-weight:900;letter-spacing:-.015em;line-height:1.25;overflow-wrap:anywhere}
+  .skill-repo{display:inline-block;margin-top:2px;font-size:12px;font-weight:700;color:var(--ink-soft);
+    text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .chips span{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:7px;
+    background:var(--cream2);color:var(--ink-soft);white-space:nowrap}
+  .chips span.star{background:var(--ink);color:var(--yellow)}
+  .skill-desc{margin:10px 0 0;font-size:13.5px;font-weight:600;line-height:1.66;color:var(--ink)}
+  .cmd-box{margin-top:12px;background:var(--ink);border-radius:13px;padding:11px 12px 12px}
+  .cmd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+  .cmd-label{font-size:11px;font-weight:800;color:var(--cream-soft);line-height:1.45}
+  .cmd{margin:0;font-family:var(--mono);font-size:12.5px;line-height:1.8;color:var(--cream);
+    white-space:pre-wrap;word-break:break-word;-webkit-user-select:text;user-select:text}
+  .use-box{margin-top:10px;border:1.5px dashed rgba(10,11,15,.3);border-radius:13px;padding:10px 12px 11px}
+  .use-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .use-label{font-size:10.5px;font-weight:900;letter-spacing:.09em;color:var(--ink-soft)}
+  .use-prompt{margin:0;display:inline;background:rgba(255,224,51,.55);box-decoration-break:clone;-webkit-box-decoration-break:clone;
+    padding:2px 3px;border-radius:4px;font-size:13.5px;font-weight:800;line-height:1.72;color:var(--ink);
+    -webkit-user-select:text;user-select:text}
+  .use-note{margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--ink-soft);font-weight:600}
+  .fine{margin:10px 0 0;font-size:11.5px;line-height:1.62;color:var(--ink-soft)}
+
+  /* dark code card (설치 명령·지시서) */
+  .dcode{margin-top:12px;background:var(--ink);border:1px solid var(--line-d);border-radius:15px;padding:12px 13px 13px}
+  .dcode .hint{margin:9px 0 0;font-size:11.5px;font-weight:600;color:var(--cream-soft);line-height:1.6}
+
+  /* sub headings */
+  .sub-h{margin:22px 0 0;font-size:15px;font-weight:900;letter-spacing:-.01em;color:var(--cream);display:flex;align-items:center;gap:7px;line-height:1.4}
+  .sub-h::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--yellow);flex:0 0 auto}
+  .note-line{margin:10px 0 0;font-size:11.5px;font-weight:600;color:var(--cream-soft);line-height:1.65}
+
+  /* role sheet table */
+  .role-card{background:var(--cream);color:var(--ink);border-radius:var(--radius);padding:16px 14px 14px;border:1px solid var(--cream2);margin-top:12px}
+  .role-card h3{margin:0 0 4px;font-size:17.5px;font-weight:900;letter-spacing:-.015em;line-height:1.3}
+  .role-card .lead2{margin:0 0 11px;font-size:12px;font-weight:700;color:var(--ink-soft);line-height:1.6}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--cream3);border-radius:12px}
+  .role-table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5}
+  .role-table th{background:var(--ink);color:var(--yellow);font-size:11px;font-weight:900;letter-spacing:.06em;text-align:left;padding:9px 8px;white-space:nowrap}
+  .role-table td{padding:10px 8px;border-top:1px solid var(--cream3);vertical-align:top;color:var(--ink);font-weight:600}
+  .role-table td.r-role{font-weight:900;width:25%;white-space:nowrap}
+  .role-table td.r-owner{width:25%;font-weight:900;word-break:keep-all;overflow-wrap:normal}
+  .role-table td.r-owner b{display:inline-block;background:var(--cream2);border-radius:6px;padding:2px 6px}
+  .role-table tr.human td{background:rgba(255,224,51,.4)}
+  .role-table tr.human td.r-owner b{background:var(--ink);color:var(--yellow)}
+  .md-details{margin-top:2px}
+  .md-details summary{cursor:pointer;font-size:12px;font-weight:900;color:var(--yellow);padding:4px 0;list-style:none}
+  .md-details summary::-webkit-details-marker{display:none}
+  .md-details summary::before{content:"▸ ";color:var(--yellow)}
+  .md-details[open] summary::before{content:"▾ "}
+  .md-details .cmd{margin-top:8px}
+  .principles{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+  .principles li{display:flex;gap:10px;background:var(--ink2);border:1px solid var(--line-d);border-radius:14px;padding:12px 13px}
+  .principles .pno{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:var(--yellow);color:var(--ink);font-size:13px;font-weight:900}
+  .principles .ptxt{min-width:0}
+  .principles .pt{display:block;font-size:14px;font-weight:900;color:var(--cream);line-height:1.4}
+  .principles .pd{display:block;margin-top:2px;font-size:12px;font-weight:600;color:var(--cream-soft);line-height:1.55}
+  .boundary{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .bdx{flex:1 1 150px;border-radius:14px;padding:12px 13px}
+  .bdx.ok{background:rgba(56,194,133,.14);border:1px solid rgba(56,194,133,.55)}
+  .bdx.gate{background:rgba(255,224,51,.13);border:1px solid rgba(255,224,51,.55)}
+  .bdx b{display:block;font-size:12px;font-weight:900;letter-spacing:.05em;margin-bottom:4px}
+  .bdx.ok b{color:#7BE0B3}
+  .bdx.gate b{color:var(--yellow)}
+  .bdx span{display:block;font-size:13px;font-weight:800;color:var(--cream);line-height:1.55}
+
+  /* 컴퓨터 자동 업로드 페이지 부품 */
+  .jobs{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 0;padding:0;list-style:none}
+  .jobs li{display:inline-flex;align-items:center;gap:6px;background:var(--cream);color:var(--ink);border-radius:11px;padding:8px 11px;font-size:13px;font-weight:900}
+  .jobs li b{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:999px;background:var(--ink);color:var(--yellow);font-size:11.5px;font-weight:900}
+  .gloss{display:flex;flex-direction:column;gap:8px;margin-top:11px}
+  .gloss-item{background:var(--cream);color:var(--ink);border-radius:14px;padding:11px 13px;font-size:12.5px;line-height:1.6;font-weight:600}
+  .gloss-item b{display:block;font-size:14px;font-weight:900;margin-bottom:2px}
+  .gloss-item b i{font-style:normal;color:var(--ink-soft);font-weight:800;font-size:11.5px;margin-left:4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+  .facts span{font-size:11.5px;font-weight:900;color:var(--yellow);border:1px solid rgba(255,224,51,.42);background:rgba(255,224,51,.08);border-radius:999px;padding:5px 10px;white-space:nowrap}
+
+  /* channel CTA (per section) */
+  .ch-cta{margin-top:20px;padding-top:15px;border-top:1px dashed var(--line-d)}
+  .ch-cta-t{margin:0 0 9px;font-size:12px;font-weight:800;color:var(--cream-soft);text-align:center;line-height:1.5}
+  .ch-btns{display:flex;flex-wrap:wrap;gap:8px}
+  .ch-btn{flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:8px 10px;border-radius:12px;font-size:13px;font-weight:900;text-decoration:none;letter-spacing:-.01em;text-align:center;white-space:nowrap}
+  .ch-btn.yt{background:var(--cream);color:var(--ink);border:2px solid var(--cream)}
+  .ch-btn.ig{background:rgba(255,224,51,.12);color:var(--yellow);border:2px solid var(--yellow)}
+  .ch-btn:active{transform:scale(.985)}
+
+  /* care box */
+  .care{margin-top:18px;border:1px solid var(--line-d);background:var(--ink2);border-radius:var(--radius);padding:15px 16px 14px}
+  .care h3{margin:0 0 8px;font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--yellow)}
+  .care ul{margin:0;padding-left:17px}
+  .care li{font-size:12.5px;line-height:1.7;color:var(--cream-soft);margin-top:6px}
+  .care li:first-child{margin-top:0}
+  .care b{color:var(--cream);font-weight:800}
+
+  /* footer CTA */
+  .cta{margin-top:46px;padding:24px 6px 18px;border-top:1px solid var(--line-d);text-align:center}
+  .cta-line{margin:0;font-size:14px;font-weight:800;color:var(--cream);line-height:1.9}
+  .cta-line a{display:inline-flex;align-items:center;gap:5px;color:var(--ink);background:var(--yellow);
+    text-decoration:none;font-weight:900;padding:7px 12px;border-radius:10px;margin:3px 2px;white-space:nowrap;font-size:13.5px}
+  .cta-line a:active{transform:scale(.97)}
+  .cta-fine{margin:14px 0 0;font-size:11.5px;color:var(--cream-soft);line-height:1.6}
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;
+    background:var(--cream);color:var(--ink);font-size:13.5px;font-weight:900;padding:11px 18px;border-radius:999px;
+    box-shadow:0 12px 30px rgba(0,0,0,.5);transition:opacity .18s ease, transform .18s ease;z-index:50;
+    white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+  @media (min-width:640px){
+    .wrap{padding:0 24px 48px}
+    .step{padding:18px 18px 16px}
+    .skill{padding:18px 18px 16px}
+    .toc{padding:18px 18px 16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+
+  /* ===== 개별 챕터 페이지 (epNN) 전용 ===== */
+  .ep-hero{padding:14px 0 2px}
+  .ep-hero .eyebrow{margin:0 0 10px}
+  .ep-hero h1{margin:0;font-size:clamp(26px,7.4vw,33px);font-weight:900;line-height:1.24;letter-spacing:-.025em;color:var(--cream)}
+  .ep-hero .sub{margin:12px 0 0;font-size:14.5px;font-weight:900;color:var(--yellow);line-height:1.5}
+  .ep-hero .lead{margin:10px 0 0;font-size:13.5px;color:var(--cream-soft);line-height:1.72}
+  .ep-hero .flow{margin:10px 0 0;font-size:12px;font-weight:800;color:var(--yellow);line-height:1.7}
+  .ep-body{margin-top:20px}
+  .ep-body .sec{margin-top:0;scroll-margin-top:0}
+  .ep-body > .tip:first-child{margin-top:0}
+  .cta-line b{font-weight:900}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand"><i></i>AGKUN <b>AI Lab</b></div>
+    <div class="pill">AI 팁 복붙 자료집 · EP 15</div>
+  </header>
+
+  <section class="hero ep-hero">
+    <p class="eyebrow">EP 15 · 업무·콘텐츠 도구</p>
+    <h1 id="excelReportTitle">매출 표 이미지 한 장으로, 눌러 보는 보고서 만들기</h1>
+    <p class="sub">업무·콘텐츠 도구 — 매출 표 이미지 1장 → 눌러 보는 보고서</p>
+    <p class="lead">표 이미지 한 장과 아래 요청 문장을 클로드에 같이 넣어 보세요. 초보자 3단계, 복사해 쓸 요청 문장, 샘플 매출 표를 그대로 가져가면 돼요. 2026-12-31 기준이에요.</p>
+    <p class="flow">흐름 · 표 이미지 준비 → 요청 문장 복사 → 클로드에 사진과 함께 넣기</p>
+  </section>
+
+  <main class="ep-body">
+  <section class="sec" id="excel-report" aria-labelledby="excelReportTitle">
+<div class="tip">
+        <span class="ic" aria-hidden="true">💡</span>
+        <span><b>영상 속 표와 보고서는 직접 만든 예시예요.</b> 표는 자체 제작한 <b>예시 매출 표 이미지</b>이고, 보고서는 그 예시 표로 실제로 눌러 보며 만든 동작 화면이에요. 클로드가 만들어 주는 결과 모양은 조금 다를 수 있어요.</span>
+      </div>
+
+      <h3 class="sub-h">1 · 초보자 3단계</h3>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-top"><span class="step-no">STEP 01</span><h3 class="step-title">매출 표 이미지 준비하기</h3></div>
+          <p class="skill-desc">내 <b>매출 표</b>를 이미지로 준비해요. 아래 <b>샘플 표</b>를 엑셀이나 구글 시트에 붙여넣고 표 부분만 캡처해도 되고, 이미 있는 매출 표 사진을 그대로 써도 돼요.</p>
+        </li>
+        <li class="step">
+          <div class="step-top"><span class="step-no">STEP 02</span><h3 class="step-title">요청 문장을 복사해서 사진과 함께 넣기</h3></div>
+          <p class="skill-desc">아래 <b>복사해 쓸 요청 문장</b>을 복사해서 클로드에 표 이미지와 함께 넣어요. 표에서 꼭 보고 싶은 것을 한 줄 더해도 돼요.</p>
+        </li>
+        <li class="step">
+          <div class="step-top"><span class="step-no">STEP 03</span><h3 class="step-title">버튼을 눌러 보고 숫자 맞춰 보기</h3></div>
+          <p class="skill-desc">결과를 열어 <b>월별 버튼</b>과 <b>온라인·매장</b>을 눌러 보고, 표의 합계와 보고서 숫자가 같은지 <b>꼭 한 번</b> 맞춰 보세요.</p>
+        </li>
+      </ol>
+
+      <h3 class="sub-h">2 · 복사해 쓸 요청 문장</h3>
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span class="prompt-label">복붙할 요청 문장 · 표 이미지와 함께 클로드에</span>
+          <button type="button" class="copy-btn" data-copy-target="pExcelReq" aria-label="매출 표 이미지 보고서 요청 문장 복사하기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <span class="btn-lbl">복사하기</span>
+          </button>
+        </div>
+        <p class="prompt multiline" id="pExcelReq">첨부한 매출 표 이미지를 읽어서, 월별로 눌러 보는 보고서를 만들어 줘.
+- 위쪽에 연간·1~12월 버튼을 두고, 버튼을 누르면 매출 숫자와 월별 막대 차트가 바로 바뀌게 해 줘.
+- 전체·온라인·매장을 골라서 볼 수 있는 버튼도 넣어 줘.
+- 고른 달이 어땠는지 한 줄 설명도 붙여 줘.
+- 내 컴퓨터 브라우저에서 바로 열어 볼 수 있는 파일 하나로 만들어 줘.
+- 표에 없는 숫자는 지어내지 말고, 읽기 어려운 부분이 있으면 먼저 물어봐 줘.</p>
+      </div>
+      <p class="fine">요청 문장 끝에 내 표에 맞는 말을 한 줄 더해도 돼요 · 표에 없는 숫자는 지어내지 말라고 꼭 적어 두세요</p>
+
+      <h3 class="sub-h">3 · 샘플 매출 표 — 한입 베이커리 2026년 월별 매출</h3>
+      <div class="role-card">
+        <h3>한입 베이커리 · 2026년 월별 매출 (예시)</h3>
+        <p class="lead2">예시 데이터예요 — 실제 회사·개인의 매출이 아닙니다. 표 부분만 이미지로 캡처해 쓰면 돼요.</p>
+        <div class="table-scroll">
+          <table class="role-table">
+            <thead><tr><th>월</th><th>온라인 매출</th><th>매장 매출</th><th>합계</th><th>주문 건수</th><th>신규 고객</th></tr></thead>
+            <tbody>
+              <tr><td class="r-role">1월</td><td>2,480,000</td><td>3,120,000</td><td><b>5,600,000</b></td><td>412</td><td>86</td></tr>
+              <tr><td class="r-role">2월</td><td>2,150,000</td><td>2,890,000</td><td><b>5,040,000</b></td><td>371</td><td>64</td></tr>
+              <tr><td class="r-role">3월</td><td>1,860,000</td><td>2,420,000</td><td><b>4,280,000</b></td><td>318</td><td>58</td></tr>
+              <tr><td class="r-role">4월</td><td>2,040,000</td><td>2,650,000</td><td><b>4,690,000</b></td><td>346</td><td>61</td></tr>
+              <tr><td class="r-role">5월</td><td>2,380,000</td><td>3,010,000</td><td><b>5,390,000</b></td><td>398</td><td>79</td></tr>
+              <tr><td class="r-role">6월</td><td>2,020,000</td><td>2,540,000</td><td><b>4,560,000</b></td><td>337</td><td>55</td></tr>
+              <tr><td class="r-role">7월</td><td>2,460,000</td><td>2,880,000</td><td><b>5,340,000</b></td><td>392</td><td>74</td></tr>
+              <tr><td class="r-role">8월</td><td>2,610,000</td><td>3,050,000</td><td><b>5,660,000</b></td><td>419</td><td>83</td></tr>
+              <tr><td class="r-role">9월</td><td>2,190,000</td><td>2,600,000</td><td><b>4,790,000</b></td><td>351</td><td>60</td></tr>
+              <tr><td class="r-role">10월</td><td>2,730,000</td><td>3,180,000</td><td><b>5,910,000</b></td><td>436</td><td>92</td></tr>
+              <tr><td class="r-role">11월</td><td>2,940,000</td><td>3,360,000</td><td><b>6,300,000</b></td><td>468</td><td>101</td></tr>
+              <tr><td class="r-role">12월</td><td>3,410,000</td><td>3,890,000</td><td><b>7,300,000</b></td><td>541</td><td>128</td></tr>
+              <tr class="human"><td class="r-role">합계</td><td>29,270,000</td><td>35,590,000</td><td><b>64,860,000</b></td><td>4,789</td><td>941</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+          <span style="font-size:11.5px;font-weight:700;color:var(--ink-soft);line-height:1.5">표 데이터를 마크다운 표로 복사할 수 있어요</span>
+          <button type="button" class="copy-btn on-cream" data-copy-target="pExcelTable" aria-label="샘플 매출 표 데이터 복사하기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <span class="btn-lbl">표 데이터 복사</span>
+          </button>
+        </div>
+        <details class="md-details" style="margin-top:8px">
+          <summary style="color:var(--ink-soft)">복사될 표(마크다운) 보기</summary>
+          <div class="dcode" style="margin-top:6px"><pre class="cmd" id="pExcelTable">| 월 | 온라인 매출 | 매장 매출 | 합계 | 주문 건수 | 신규 고객 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1월 | 2,480,000 | 3,120,000 | 5,600,000 | 412 | 86 |
+| 2월 | 2,150,000 | 2,890,000 | 5,040,000 | 371 | 64 |
+| 3월 | 1,860,000 | 2,420,000 | 4,280,000 | 318 | 58 |
+| 4월 | 2,040,000 | 2,650,000 | 4,690,000 | 346 | 61 |
+| 5월 | 2,380,000 | 3,010,000 | 5,390,000 | 398 | 79 |
+| 6월 | 2,020,000 | 2,540,000 | 4,560,000 | 337 | 55 |
+| 7월 | 2,460,000 | 2,880,000 | 5,340,000 | 392 | 74 |
+| 8월 | 2,610,000 | 3,050,000 | 5,660,000 | 419 | 83 |
+| 9월 | 2,190,000 | 2,600,000 | 4,790,000 | 351 | 60 |
+| 10월 | 2,730,000 | 3,180,000 | 5,910,000 | 436 | 92 |
+| 11월 | 2,940,000 | 3,360,000 | 6,300,000 | 468 | 101 |
+| 12월 | 3,410,000 | 3,890,000 | 7,300,000 | 541 | 128 |
+| 합계 | 29,270,000 | 35,590,000 | 64,860,000 | 4,789 | 941 |</pre></div>
+        </details>
+      </div>
+      <p class="note-line">표 안 숫자는 전부 예시 데이터예요. 3월 합계 4,280,000 = 1,860,000 + 2,420,000 처럼 보고서 숫자와 한 번 맞춰 보세요.</p>
+
+      <div class="care">
+        <h3>꼭 알아 두세요</h3>
+        <ul>
+          <li><b>예시 데이터는 샘플이에요.</b> 한입 베이커리 매출은 자체 제작한 예시라 실제 회사·개인 자료가 아니에요.</li>
+          <li><b>표 사진이 흐리면 숫자를 잘못 읽을 수 있어요.</b> 결과를 받으면 표와 보고서 숫자를 꼭 대조하세요.</li>
+          <li><b>회사 매출처럼 민감한 자료는</b> 쓰는 서비스의 데이터 정책을 먼저 확인하세요.</li>
+          <li><b>결과 모양은 요청과 AI에 따라 달라질 수 있어요.</b> 버튼 이름·차트 구성은 예시예요.</li>
+          <li><b>영상에서 말한 무료 자료가 이 페이지예요.</b> 요청 문장과 샘플 매출 표를 그대로 복사해 가세요.</li>
+        </ul>
+      </div>
+
+      <div class="facts">
+        <span>표 이미지 1장</span>
+        <span>요청 문장 1개</span>
+        <span>샘플 표 12개월</span>
+        <span>결제 0원</span>
+      </div>
+      <p class="note-line">2026년 12월 31일 기준이에요. 예시 데이터(한입 베이커리 2026년 월별 매출)는 자체 제작한 샘플이며 실제 회사·개인의 매출이 아닙니다. 영상 속 표는 예시 매출 표 이미지, 보고서는 실제로 눌러 본 화면이에요.</p>
+  </section>
+  </main>
+
+  <footer class="cta">
+    <p class="cta-line">다른 AI 활용법이 궁금하다면 <a href="https://www.instagram.com/agkun_ai_lab/" target="_blank" rel="noopener noreferrer">@agkun_ai_lab</a> 팔로우하고 최신 릴스에 댓글 남겨 주세요!</p>
+    <p class="cta-fine">© AGKUN AI Lab · AI 팁 복붙 자료집 · EP 15 · 2026-12-31 기준</p>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" id="copyStatus" aria-live="polite"></p>
+
+<script>
+(function(){
+  'use strict';
+
+  function clean(t){
+    return (t || '').replace(/\u00a0/g, ' ').replace(/\r\n/g, '\n').replace(/[ \t]+\n/g, '\n').trim();
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1900);
+  }
+
+  var COPY_DONE = '복사됐어요!';
+
+  function groupText(group){
+    if (group === 'muse'){
+      var prompts = document.querySelectorAll('#muse8 .step .prompt');
+      var out = ['뮤즈(Muse) 릴스 기획 8단계 프롬프트 — 한 단계씩 순서대로 붙여넣어 주세요.'];
+      Array.prototype.forEach.call(prompts, function(el, i){
+        out.push((i + 1) + '. ' + clean(el.textContent));
+      });
+      return out.join('\n');
+    }
+    var maps = {
+      ep2all: ['pEp2c1', 'pEp2c2', 'pEp2c5'],
+      ep3all: ['pEp3c1', 'pEp3c2', 'pEp3c5']
+    };
+    var ids = maps[group];
+    if (ids){
+      return ids.map(function(id){
+        var el = document.getElementById(id);
+        return el ? clean(el.textContent) : '';
+      }).filter(Boolean).join('\n');
+    }
+    return '';
+  }
+
+  function buildCopyText(btn){
+    var targetId = btn.getAttribute('data-copy-target');
+    if (targetId){
+      var el = document.getElementById(targetId);
+      return el ? clean(el.textContent) : '';
+    }
+    var group = btn.getAttribute('data-copy-group');
+    return group ? groupText(group) : '';
+  }
+
+  function markCopied(btn, ok){
+    var status = document.getElementById('copyStatus');
+    if (!ok){
+      if (status) status.textContent = '복사 실패 — 내용을 길게 눌러 직접 복사해 주세요';
+      showToast('복사 실패 — 길게 눌러 직접 복사해 주세요');
+      return;
+    }
+    if (status) status.textContent = '복사됨';
+    showToast(COPY_DONE);
+    var lbl = btn.querySelector('.btn-lbl');
+    if (!lbl || btn.classList.contains('copied')) return;
+    btn.dataset.prev = lbl.textContent;
+    lbl.textContent = COPY_DONE;
+    btn.classList.add('copied');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){
+      lbl.textContent = btn.dataset.prev;
+      btn.classList.remove('copied');
+    }, 1900);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy-target], [data-copy-group]'), function(btn){
+    btn.addEventListener('click', function(){
+      var text = buildCopyText(btn);
+      if (!text){
+        markCopied(btn, false);
+        return;
+      }
+      var done = function(ok){ markCopied(btn, ok); };
+      if (navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+      } else {
+        done(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

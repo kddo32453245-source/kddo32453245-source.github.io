@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- Google tag (gtag.js) — 방문자 통계용 익명 분석 (GA4: G-QCHPNYB4LP) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QCHPNYB4LP"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-QCHPNYB4LP', { page_title: 'EP 17 · AI 팁 복붙 자료집', page_path: '/ai-guide/ep17/' });
+</script>
+<title>EP 17 「왼쪽은 AI티, 오른쪽은 사람 같죠?」 0원 카드뉴스 2단계 | AGKUN AI Lab</title>
+<meta name="description" content="영상에서 소개한 0원 카드뉴스 방법을 한 페이지에 정리했어요. 무료 AI에게 문구를 먼저 받고(1단계), 여백 40%·큰 제목·포인트 색 한 가지로 꾸미는(2단계) 두 단계예요. 복사해 쓸 요청 문장 2개와 영상에 나온 예시 카드뉴스 4장 문구를 그대로 가져가세요.…">
+<meta name="author" content="AGKUN AI Lab">
+<!-- 무료자료 DM 전용 개별 챕터 페이지: 전체 허브(https://kddo32453245-source.github.io/ai-guide/)와 같은 내용이라 검색 중복을 막고, 허브만 검색에 노출한다 -->
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0A0B0F">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AGKUN AI Lab">
+<meta property="og:title" content="EP 17 「왼쪽은 AI티, 오른쪽은 사람 같죠?」 0원 카드뉴스 2단계">
+<meta property="og:description" content="영상에서 소개한 0원 카드뉴스 방법을 한 페이지에 정리했어요. 무료 AI에게 문구를 먼저 받고(1단계), 여백 40%·큰 제목·포인트 색 한 가지로 꾸미는(2단계) 두 단계예요. 복사해 쓸 요청 문장 2개와 영상에 나온 예시 카드뉴스 4장 문구를 그대로 가져가세요.…">
+<meta property="og:url" content="https://kddo32453245-source.github.io/ai-guide/ep17/">
+<meta property="og:image" content="https://kddo32453245-source.github.io/assets/img/og-default.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="EP 17 「왼쪽은 AI티, 오른쪽은 사람 같죠?」 0원 카드뉴스 2단계">
+<meta name="twitter:description" content="영상에서 소개한 0원 카드뉴스 방법을 한 페이지에 정리했어요. 무료 AI에게 문구를 먼저 받고(1단계), 여백 40%·큰 제목·포인트 색 한 가지로 꾸미는(2단계) 두 단계예요. 복사해 쓸 요청 문장 2개와 영상에 나온 예시 카드뉴스 4장 문구를 그대로 가져가세요.…">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0B0F'/%3E%3Crect x='16' y='16' width='32' height='32' rx='7' fill='%23FFE033'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0A0B0F; --ink2:#14161C; --ink3:#1C1F27;
+    --cream:#FFFBF0; --cream2:#F3ECDA; --cream3:#E6DCC4;
+    --yellow:#FFE033; --orange:#FF6A3C;
+    --ink-soft:#56534B; --cream-soft:#B9B4A6;
+    --line-d:rgba(255,255,255,.14); --line-c:rgba(10,11,15,.14);
+    --ok:#1F8A58; --radius:18px;
+    --mono:ui-monospace,'SFMono-Regular','Menlo','Consolas','Liberation Mono',monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; min-height:100vh; overflow-x:hidden;
+    background:radial-gradient(120% 46% at 50% 0%, #1B1E27 0%, var(--ink) 62%) no-repeat, var(--ink);
+    color:var(--cream);
+    font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all;
+  }
+  a{color:inherit}
+  button{font-family:inherit}
+  .wrap{max-width:620px;margin:0 auto;padding:0 18px 40px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 0 6px}
+  .brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:900;letter-spacing:.08em}
+  .brand i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--yellow);flex:0 0 auto}
+  .brand b{color:var(--yellow);font-weight:900;letter-spacing:.03em}
+  .pill{font-size:11.5px;font-weight:800;color:var(--cream);border:1px solid var(--line-d);
+    background:rgba(255,255,255,.05);border-radius:999px;padding:6px 12px;white-space:nowrap}
+
+  /* hero */
+  .hero{padding:16px 0 4px}
+  .eyebrow{margin:0 0 12px;font-size:11.5px;font-weight:900;letter-spacing:.16em;color:var(--yellow)}
+  h1{margin:0;font-size:clamp(38px,11.4vw,54px);font-weight:900;line-height:1.07;letter-spacing:-.03em;color:var(--cream)}
+  h1 .mark{display:inline-block;background:var(--yellow);color:var(--ink);padding:2px 10px 5px;border-radius:9px;
+    transform:rotate(-1.2deg);margin-top:5px;box-shadow:0 8px 22px rgba(255,224,51,.18)}
+  .sub{margin:18px 0 0;font-size:16px;font-weight:800;color:var(--cream);line-height:1.5}
+  .lead{margin:8px 0 0;font-size:13.5px;color:var(--cream-soft);line-height:1.7}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+  .meta span{font-size:11.5px;font-weight:700;color:var(--cream-soft);border:1px solid var(--line-d);
+    border-radius:8px;padding:4px 9px;background:rgba(255,255,255,.03)}
+
+  /* TOC + search */
+  .toc{margin-top:22px;background:var(--ink2);border:1px solid var(--line-d);border-radius:var(--radius);padding:16px 14px 14px}
+  .toc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .toc-title{margin:0;font-size:15.5px;font-weight:900;letter-spacing:-.01em;color:var(--cream)}
+  .toc-count{font-size:11.5px;font-weight:900;color:var(--ink);background:var(--yellow);border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .search-box{display:flex;align-items:center;gap:8px;background:var(--ink);border:1.5px solid var(--line-d);border-radius:13px;padding:0 10px 0 12px;min-height:50px;transition:border-color .15s ease}
+  .search-box:focus-within{border-color:var(--yellow)}
+  .search-box svg{flex:0 0 auto;width:18px;height:18px;color:var(--cream-soft)}
+  .search-input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--cream);font-family:inherit;font-size:15px;font-weight:700;padding:12px 0;-webkit-appearance:none;appearance:none}
+  .search-input::placeholder{color:var(--cream-soft);font-weight:600}
+  .search-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  .search-clear{flex:0 0 auto;appearance:none;border:0;background:rgba(255,255,255,.09);color:var(--cream-soft);font-size:11.5px;font-weight:900;border-radius:999px;padding:7px 10px;cursor:pointer;min-height:32px}
+  .search-clear:active{transform:scale(.96)}
+  .fchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .fchip{appearance:none;border:1px solid var(--line-d);background:rgba(255,255,255,.04);color:var(--cream-soft);font-size:12px;font-weight:900;padding:7px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .fchip.is-on{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+  .fchip:active{transform:scale(.96)}
+  .toc-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .toc-list a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid var(--line-d);text-decoration:none}
+  .toc-list a:active{transform:scale(.99)}
+  .toc-no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:28px;padding:0 7px;border-radius:8px;background:var(--yellow);color:var(--ink);font-size:11px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+  .toc-txt{flex:1;min-width:0}
+  .toc-cat{display:inline-block;margin:0 0 4px;font-size:10px;font-weight:900;letter-spacing:.05em;color:var(--yellow);
+    background:rgba(255,224,51,.12);border:1px solid rgba(255,224,51,.45);border-radius:6px;padding:2px 6px;line-height:1.3}
+  .toc-t{display:block;font-size:15px;font-weight:900;color:var(--cream);line-height:1.32;letter-spacing:-.01em}
+  .toc-s{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--cream-soft);line-height:1.45}
+  .toc-arrow{flex:0 0 auto;color:var(--yellow);font-size:16px;font-weight:900;line-height:1}
+  .search-empty{margin:12px 2px 0;font-size:12.5px;font-weight:700;color:var(--cream-soft);text-align:center}
+
+  /* section */
+  .sec{margin-top:46px;scroll-margin-top:14px}
+  .sec-head{display:flex;align-items:flex-start;gap:12px}
+  .sec-head > div{min-width:0}
+  .sec-no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 10px;
+    border-radius:13px;background:var(--yellow);color:var(--ink);font-weight:900;font-size:14px;letter-spacing:.01em;white-space:nowrap}
+  .sec-kicker{margin:1px 0 3px;font-size:11.5px;font-weight:900;letter-spacing:.05em;color:var(--yellow);line-height:1.45}
+  .sec-head h2{margin:0;font-size:clamp(23px,6.4vw,29px);font-weight:900;line-height:1.2;letter-spacing:-.02em}
+  .sec-desc{margin:10px 0 0;font-size:13.5px;color:var(--cream-soft);line-height:1.65}
+  .flow{margin:8px 0 0;font-size:12px;font-weight:800;color:var(--yellow);letter-spacing:.01em;line-height:1.7}
+
+  /* tip */
+  .tip{display:flex;gap:9px;margin:14px 0 12px;padding:12px 14px;border-radius:14px;
+    background:rgba(255,224,51,.11);border:1px solid rgba(255,224,51,.42);
+    font-size:13px;line-height:1.65;color:var(--cream)}
+  .tip .ic{flex:0 0 auto;line-height:1.5}
+  .tip b{color:var(--yellow);font-weight:900}
+
+  /* big copy-all */
+  .copy-all{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;
+    border:0;border-radius:16px;cursor:pointer;padding:14px 16px;
+    background:linear-gradient(180deg,#FFE85A,#FFD51E);color:var(--ink);
+    font-size:16px;font-weight:900;letter-spacing:-.01em;
+    box-shadow:0 10px 26px rgba(255,224,51,.22), inset 0 1px 0 rgba(255,255,255,.5);
+    transition:transform .12s ease, filter .12s ease}
+  .copy-all:active{transform:scale(.985);filter:brightness(.97)}
+  .copy-all.copied{background:linear-gradient(180deg,#38C285,#239A66);color:#fff;box-shadow:0 10px 26px rgba(56,194,133,.25)}
+  .copy-all svg{flex:0 0 auto;width:19px;height:19px}
+
+  /* step cards */
+  .steps{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .step{background:var(--cream);color:var(--ink);border-radius:var(--radius);padding:16px 15px 14px;border:1px solid var(--cream2)}
+  .step-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .step-no{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:26px;padding:0 8px;
+    border-radius:8px;background:var(--ink);color:var(--yellow);font-size:11.5px;font-weight:900;letter-spacing:.06em}
+  .step-title{margin:0;font-size:17.5px;font-weight:900;letter-spacing:-.015em;line-height:1.3}
+  .step-orig{margin:9px 0 0;padding-left:11px;border-left:3px solid var(--yellow);
+    font-size:12.5px;font-weight:700;color:var(--ink-soft);line-height:1.62}
+  .prompt-box{margin-top:12px;background:var(--ink);border-radius:13px;padding:11px 12px 13px}
+  .prompt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .prompt-label{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--cream-soft);line-height:1.45}
+  .prompt{margin:0;font-size:14.5px;font-weight:600;line-height:1.68;color:var(--cream);letter-spacing:-.005em;
+    -webkit-user-select:text;user-select:text}
+  .prompt.multiline{white-space:pre-wrap;font-size:13.5px;line-height:1.72}
+
+  /* copy button (small) */
+  .copy-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    min-height:36px;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    border:1.5px solid var(--yellow);background:var(--yellow);color:var(--ink);
+    font-size:12.5px;font-weight:900;letter-spacing:-.01em;transition:transform .12s ease, background .12s ease}
+  .copy-btn:active{transform:scale(.95)}
+  .copy-btn svg{width:14px;height:14px;flex:0 0 auto}
+  .copy-btn.copied{background:#2AA46F;border-color:#2AA46F;color:#fff}
+  .copy-btn.on-cream{border-color:var(--ink);background:var(--ink);color:var(--cream)}
+  .copy-btn.on-cream.copied{background:#2AA46F;border-color:#2AA46F;color:#fff}
+
+  /* skill group */
+  .group{margin-top:24px}
+  .group-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ep-tag{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--ink);background:var(--yellow);
+    border-radius:7px;padding:4px 8px;white-space:nowrap}
+  .group-head h3{margin:0;font-size:20px;font-weight:900;letter-spacing:-.015em;line-height:1.25}
+  .stars{margin-left:auto;font-size:12px;font-weight:900;color:var(--ink);background:var(--cream);
+    border-radius:999px;padding:5px 10px;white-space:nowrap}
+  .group-desc{margin:8px 0 12px;font-size:12.5px;color:var(--cream-soft);line-height:1.6}
+
+  /* skill card */
+  .skill{background:var(--cream);color:var(--ink);border-radius:var(--radius);padding:16px 15px 15px;border:1px solid var(--cream2)}
+  .skill + .skill{margin-top:12px}
+  .skill-top{display:flex;align-items:flex-start;gap:10px}
+  .skill-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+    border-radius:10px;background:var(--ink);color:var(--yellow);font-size:16px;font-weight:900}
+  .skill-name{flex:1;min-width:0}
+  .skill-name h3{margin:0;font-size:19px;font-weight:900;letter-spacing:-.015em;line-height:1.25;overflow-wrap:anywhere}
+  .skill-repo{display:inline-block;margin-top:2px;font-size:12px;font-weight:700;color:var(--ink-soft);
+    text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .chips span{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:7px;
+    background:var(--cream2);color:var(--ink-soft);white-space:nowrap}
+  .chips span.star{background:var(--ink);color:var(--yellow)}
+  .skill-desc{margin:10px 0 0;font-size:13.5px;font-weight:600;line-height:1.66;color:var(--ink)}
+  .cmd-box{margin-top:12px;background:var(--ink);border-radius:13px;padding:11px 12px 12px}
+  .cmd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+  .cmd-label{font-size:11px;font-weight:800;color:var(--cream-soft);line-height:1.45}
+  .cmd{margin:0;font-family:var(--mono);font-size:12.5px;line-height:1.8;color:var(--cream);
+    white-space:pre-wrap;word-break:break-word;-webkit-user-select:text;user-select:text}
+  .use-box{margin-top:10px;border:1.5px dashed rgba(10,11,15,.3);border-radius:13px;padding:10px 12px 11px}
+  .use-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .use-label{font-size:10.5px;font-weight:900;letter-spacing:.09em;color:var(--ink-soft)}
+  .use-prompt{margin:0;display:inline;background:rgba(255,224,51,.55);box-decoration-break:clone;-webkit-box-decoration-break:clone;
+    padding:2px 3px;border-radius:4px;font-size:13.5px;font-weight:800;line-height:1.72;color:var(--ink);
+    -webkit-user-select:text;user-select:text}
+  .use-note{margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--ink-soft);font-weight:600}
+  .fine{margin:10px 0 0;font-size:11.5px;line-height:1.62;color:var(--ink-soft)}
+
+  /* dark code card (설치 명령·지시서) */
+  .dcode{margin-top:12px;background:var(--ink);border:1px solid var(--line-d);border-radius:15px;padding:12px 13px 13px}
+  .dcode .hint{margin:9px 0 0;font-size:11.5px;font-weight:600;color:var(--cream-soft);line-height:1.6}
+
+  /* sub headings */
+  .sub-h{margin:22px 0 0;font-size:15px;font-weight:900;letter-spacing:-.01em;color:var(--cream);display:flex;align-items:center;gap:7px;line-height:1.4}
+  .sub-h::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--yellow);flex:0 0 auto}
+  .note-line{margin:10px 0 0;font-size:11.5px;font-weight:600;color:var(--cream-soft);line-height:1.65}
+
+  /* role sheet table */
+  .role-card{background:var(--cream);color:var(--ink);border-radius:var(--radius);padding:16px 14px 14px;border:1px solid var(--cream2);margin-top:12px}
+  .role-card h3{margin:0 0 4px;font-size:17.5px;font-weight:900;letter-spacing:-.015em;line-height:1.3}
+  .role-card .lead2{margin:0 0 11px;font-size:12px;font-weight:700;color:var(--ink-soft);line-height:1.6}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--cream3);border-radius:12px}
+  .role-table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5}
+  .role-table th{background:var(--ink);color:var(--yellow);font-size:11px;font-weight:900;letter-spacing:.06em;text-align:left;padding:9px 8px;white-space:nowrap}
+  .role-table td{padding:10px 8px;border-top:1px solid var(--cream3);vertical-align:top;color:var(--ink);font-weight:600}
+  .role-table td.r-role{font-weight:900;width:25%;white-space:nowrap}
+  .role-table td.r-owner{width:25%;font-weight:900;word-break:keep-all;overflow-wrap:normal}
+  .role-table td.r-owner b{display:inline-block;background:var(--cream2);border-radius:6px;padding:2px 6px}
+  .role-table tr.human td{background:rgba(255,224,51,.4)}
+  .role-table tr.human td.r-owner b{background:var(--ink);color:var(--yellow)}
+  .md-details{margin-top:2px}
+  .md-details summary{cursor:pointer;font-size:12px;font-weight:900;color:var(--yellow);padding:4px 0;list-style:none}
+  .md-details summary::-webkit-details-marker{display:none}
+  .md-details summary::before{content:"▸ ";color:var(--yellow)}
+  .md-details[open] summary::before{content:"▾ "}
+  .md-details .cmd{margin-top:8px}
+  .principles{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+  .principles li{display:flex;gap:10px;background:var(--ink2);border:1px solid var(--line-d);border-radius:14px;padding:12px 13px}
+  .principles .pno{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:var(--yellow);color:var(--ink);font-size:13px;font-weight:900}
+  .principles .ptxt{min-width:0}
+  .principles .pt{display:block;font-size:14px;font-weight:900;color:var(--cream);line-height:1.4}
+  .principles .pd{display:block;margin-top:2px;font-size:12px;font-weight:600;color:var(--cream-soft);line-height:1.55}
+  .boundary{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .bdx{flex:1 1 150px;border-radius:14px;padding:12px 13px}
+  .bdx.ok{background:rgba(56,194,133,.14);border:1px solid rgba(56,194,133,.55)}
+  .bdx.gate{background:rgba(255,224,51,.13);border:1px solid rgba(255,224,51,.55)}
+  .bdx b{display:block;font-size:12px;font-weight:900;letter-spacing:.05em;margin-bottom:4px}
+  .bdx.ok b{color:#7BE0B3}
+  .bdx.gate b{color:var(--yellow)}
+  .bdx span{display:block;font-size:13px;font-weight:800;color:var(--cream);line-height:1.55}
+
+  /* 컴퓨터 자동 업로드 페이지 부품 */
+  .jobs{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 0;padding:0;list-style:none}
+  .jobs li{display:inline-flex;align-items:center;gap:6px;background:var(--cream);color:var(--ink);border-radius:11px;padding:8px 11px;font-size:13px;font-weight:900}
+  .jobs li b{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:999px;background:var(--ink);color:var(--yellow);font-size:11.5px;font-weight:900}
+  .gloss{display:flex;flex-direction:column;gap:8px;margin-top:11px}
+  .gloss-item{background:var(--cream);color:var(--ink);border-radius:14px;padding:11px 13px;font-size:12.5px;line-height:1.6;font-weight:600}
+  .gloss-item b{display:block;font-size:14px;font-weight:900;margin-bottom:2px}
+  .gloss-item b i{font-style:normal;color:var(--ink-soft);font-weight:800;font-size:11.5px;margin-left:4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+  .facts span{font-size:11.5px;font-weight:900;color:var(--yellow);border:1px solid rgba(255,224,51,.42);background:rgba(255,224,51,.08);border-radius:999px;padding:5px 10px;white-space:nowrap}
+
+  /* channel CTA (per section) */
+  .ch-cta{margin-top:20px;padding-top:15px;border-top:1px dashed var(--line-d)}
+  .ch-cta-t{margin:0 0 9px;font-size:12px;font-weight:800;color:var(--cream-soft);text-align:center;line-height:1.5}
+  .ch-btns{display:flex;flex-wrap:wrap;gap:8px}
+  .ch-btn{flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:8px 10px;border-radius:12px;font-size:13px;font-weight:900;text-decoration:none;letter-spacing:-.01em;text-align:center;white-space:nowrap}
+  .ch-btn.yt{background:var(--cream);color:var(--ink);border:2px solid var(--cream)}
+  .ch-btn.ig{background:rgba(255,224,51,.12);color:var(--yellow);border:2px solid var(--yellow)}
+  .ch-btn:active{transform:scale(.985)}
+
+  /* care box */
+  .care{margin-top:18px;border:1px solid var(--line-d);background:var(--ink2);border-radius:var(--radius);padding:15px 16px 14px}
+  .care h3{margin:0 0 8px;font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--yellow)}
+  .care ul{margin:0;padding-left:17px}
+  .care li{font-size:12.5px;line-height:1.7;color:var(--cream-soft);margin-top:6px}
+  .care li:first-child{margin-top:0}
+  .care b{color:var(--cream);font-weight:800}
+
+  /* footer CTA */
+  .cta{margin-top:46px;padding:24px 6px 18px;border-top:1px solid var(--line-d);text-align:center}
+  .cta-line{margin:0;font-size:14px;font-weight:800;color:var(--cream);line-height:1.9}
+  .cta-line a{display:inline-flex;align-items:center;gap:5px;color:var(--ink);background:var(--yellow);
+    text-decoration:none;font-weight:900;padding:7px 12px;border-radius:10px;margin:3px 2px;white-space:nowrap;font-size:13.5px}
+  .cta-line a:active{transform:scale(.97)}
+  .cta-fine{margin:14px 0 0;font-size:11.5px;color:var(--cream-soft);line-height:1.6}
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;
+    background:var(--cream);color:var(--ink);font-size:13.5px;font-weight:900;padding:11px 18px;border-radius:999px;
+    box-shadow:0 12px 30px rgba(0,0,0,.5);transition:opacity .18s ease, transform .18s ease;z-index:50;
+    white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+  @media (min-width:640px){
+    .wrap{padding:0 24px 48px}
+    .step{padding:18px 18px 16px}
+    .skill{padding:18px 18px 16px}
+    .toc{padding:18px 18px 16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+
+  /* ===== 개별 챕터 페이지 (epNN) 전용 ===== */
+  .ep-hero{padding:14px 0 2px}
+  .ep-hero .eyebrow{margin:0 0 10px}
+  .ep-hero h1{margin:0;font-size:clamp(26px,7.4vw,33px);font-weight:900;line-height:1.24;letter-spacing:-.025em;color:var(--cream)}
+  .ep-hero .sub{margin:12px 0 0;font-size:14.5px;font-weight:900;color:var(--yellow);line-height:1.5}
+  .ep-hero .lead{margin:10px 0 0;font-size:13.5px;color:var(--cream-soft);line-height:1.72}
+  .ep-hero .flow{margin:10px 0 0;font-size:12px;font-weight:800;color:var(--yellow);line-height:1.7}
+  .ep-body{margin-top:20px}
+  .ep-body .sec{margin-top:0;scroll-margin-top:0}
+  .ep-body > .tip:first-child{margin-top:0}
+  .cta-line b{font-weight:900}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand"><i></i>AGKUN <b>AI Lab</b></div>
+    <div class="pill">AI 팁 복붙 자료집 · EP 17</div>
+  </header>
+
+  <section class="hero ep-hero">
+    <p class="eyebrow">EP 17 · 업무·콘텐츠 도구</p>
+    <h1 id="cardnewsTitle">「왼쪽은 AI티, 오른쪽은 사람 같죠?」 0원 카드뉴스 2단계</h1>
+    <p class="sub">업무·콘텐츠 도구 — 0원 카드뉴스 (왼쪽 AI티 vs 오른쪽 사람 같죠?)</p>
+    <p class="lead">영상에서 소개한 0원 카드뉴스 방법을 한 페이지에 정리했어요. 무료 AI에게 문구를 먼저 받고(1단계), 여백 40%·큰 제목·포인트 색 한 가지로 꾸미는(2단계) 두 단계예요. 복사해 쓸 요청 문장 2개와 영상에 나온 예시 카드뉴스 4장 문구를 그대로 가져가세요. 2026-12-31 기준이에요.</p>
+    <p class="flow">흐름 · 1단계 문구 뽑기 → 2단계 꾸미기 → 왼쪽·오른쪽 비교하며 고치기</p>
+  </section>
+
+  <main class="ep-body">
+  <section class="sec" id="cardnews-0won" aria-labelledby="cardnewsTitle">
+<div class="tip">
+        <span class="ic" aria-hidden="true">💡</span>
+        <span><b>영상 속 카드뉴스는 직접 만든 예시예요.</b> 같은 문구를 왼쪽(AI티)과 오른쪽(사람 같죠?) 두 가지 방식으로 직접 만든 4:5 카드예요. 같은 방법으로 만들어도 도구와 AI에 따라 결과 모양은 조금 다를 수 있어요.</span>
+      </div>
+
+      <h3 class="sub-h">1 · 2단계 한눈에</h3>
+      <div class="role-card">
+        <h3>0원 카드뉴스, 딱 두 단계</h3>
+        <p class="lead2">1단계는 무료 AI 대화창에서, 2단계는 무료 디자인 도구나 무료 이미지 편집 도구에서 하면 돼요. 유료 가입은 필요 없어요.</p>
+        <div class="table-scroll">
+          <table class="role-table">
+            <thead><tr><th>단계</th><th>하는 일</th><th>복사해 쓸 요청 문장</th></tr></thead>
+            <tbody>
+              <tr><td class="r-role"><b>1단계</b><br>문구 뽑기</td><td>AI한테 <b>한 줄 핵심 + 두 줄 결론 + 쉬운 말</b>로 4장 문구를 뽑아 달라고 해요.</td><td>요청 문장 ①</td></tr>
+              <tr><td class="r-role"><b>2단계</b><br>꾸미기</td><td><b>여백 40% 이상 · 큰 제목 · 포인트 색 한 가지</b>로 꾸며요. 이모지·점선 상자·작은 글씨는 넣지 않아요.</td><td>요청 문장 ②</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 class="sub-h">2 · 왼쪽(AI티) vs 오른쪽(사람 같죠?) — 같은 문구, 다른 배치</h3>
+      <div class="role-card">
+        <h3>무엇이 다를까요?</h3>
+        <p class="lead2">두 카드는 같은 문구를 담고 있어요. 배치만 바꿨는데 느낌이 달라져요.</p>
+        <div class="table-scroll">
+          <table class="role-table">
+            <thead><tr><th></th><th>왼쪽 · AI티</th><th>오른쪽 · 사람 같죠?</th></tr></thead>
+            <tbody>
+              <tr><td class="r-role">배경</td><td>보라→분홍 그라디언트</td><td>차분한 크림색 한 가지</td></tr>
+              <tr><td class="r-role">제목</td><td>작은 글씨, 여러 줄</td><td>크고 굵은 제목 한 줄</td></tr>
+              <tr><td class="r-role">여백</td><td>글자·상자·장식으로 꽉 참</td><td>빈칸 40% 이상 (영상 예시 카드는 빈칸 94%)</td></tr>
+              <tr><td class="r-role">색</td><td>보라·분홍·노랑·초록 여러 색</td><td>포인트 색 한 가지(파랑)</td></tr>
+              <tr><td class="r-role">장식</td><td>이모지·점선 상자 잔뜩</td><td>이모지 0개, 선 하나</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 class="sub-h">3 · 복사해 쓸 요청 문장 2개</h3>
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span class="prompt-label">요청 문장 ① · 4장 문구 뽑기 (1단계)</span>
+          <button type="button" class="copy-btn" data-copy-target="pCardReq1" aria-label="카드뉴스 4장 문구 뽑기 요청 문장 복사하기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <span class="btn-lbl">복사하기</span>
+          </button>
+        </div>
+        <p class="prompt multiline" id="pCardReq1">내 주제로 인스타 카드뉴스 4장 문구를 뽑아 줘.
+주제: (여기에 내 주제를 적어 줘)
+
+규칙:
+- 카드 한 장에 "한 줄 핵심" 1줄과 "두 줄 결론" 2줄만 써 줘.
+- 초등학생도 1초 만에 알아듣는 쉬운 말로 써 줘. 어려운 말, 영어, 전문용어는 쓰지 마.
+- 4장 순서는 1장 표지, 2장 1단계, 3장 2단계, 4장 3단계로 해 줘.
+- 과장이나 "무조건", "보장" 같은 말은 쓰지 마.
+- 다정하고 담백한 말투로 써 줘.</p>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span class="prompt-label">요청 문장 ② · 사람 같은 카드뉴스로 꾸미기 (2단계)</span>
+          <button type="button" class="copy-btn" data-copy-target="pCardReq2" aria-label="사람 같은 카드뉴스로 꾸미기 요청 문장 복사하기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <span class="btn-lbl">복사하기</span>
+          </button>
+        </div>
+        <p class="prompt multiline" id="pCardReq2">위 4장 문구를 "사람이 만든 것 같은 카드뉴스"로 꾸미는 방법을 알려 줘.
+규칙:
+- 카드 비율은 4:5(1080×1350)로 해 줘.
+- 제목은 카드마다 한 줄, 크고 굵게. 제목만 봐도 무슨 말인지 알게 해 줘.
+- 글자는 제목과 두 줄 결론까지만 쓰고, 나머지 칸은 비워 둬. 여백(빈칸)이 40% 이상 되게 해 줘.
+- 색은 포인트 색 한 가지하고, 나머지는 배경색과 검정 글자만 써 줘.
+- 이모지, 이모티콘, 점선 상자, 작은 글씨는 넣지 마.
+- 카드마다 제목과 결론을 같은 위치에 같은 크기로 놓아 줘.</p>
+      </div>
+      <p class="fine">요청 문장 끝에 내 주제에 맞는 말을 한 줄 더해도 돼요 · 어려운 말은 빼고 "쉬운 말로"를 꼭 넣어 주세요</p>
+
+      <h3 class="sub-h">4 · 영상 속 예시 카드뉴스 4장 문구 (그대로 복사해 가세요)</h3>
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span class="prompt-label">예시 4장 문구 · 0원 카드뉴스</span>
+          <button type="button" class="copy-btn" data-copy-target="pCardSample" aria-label="예시 카드뉴스 4장 문구 복사하기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <span class="btn-lbl">복사하기</span>
+          </button>
+        </div>
+        <p class="prompt multiline" id="pCardSample">[0원 카드뉴스 · 예시 4장]
+
+1장 · 한 줄 핵심: 돈 0원으로 카드뉴스 만들기
+두 줄 결론: AI한테 문구를 먼저 받고, / 여백을 비우면 누가 봐도 사람이 만든 것 같아져요
+
+2장 · 한 줄 핵심: 1단계, 문구는 AI한테
+두 줄 결론: 한 줄 핵심에 두 줄 결론, / 쉬운 말로 네 장 부탁하세요
+
+3장 · 한 줄 핵심: 2단계, 여백 40%
+두 줄 결론: 글자는 줄이고 빈칸은 남기면 / 한눈에 쏙 들어와요
+
+4장 · 한 줄 핵심: 3단계, 색은 한 가지
+두 줄 결론: 포인트 색 하나만 쓰면 / 깔끔하고 산만하지 않아요</p>
+      </div>
+
+      <div class="care">
+        <h3>꼭 알아 두세요</h3>
+        <ul>
+          <li><b>왼쪽·오른쪽 카드는 같은 문구로 직접 만든 예시예요.</b> 같은 방법으로 만들어도 도구와 AI에 따라 결과 모양은 달라질 수 있어요.</li>
+          <li><b>여백 40%는 "카드의 40% 이상을 비워 둔다"는 기준이에요.</b> 숫자를 딱 맞추기보다 빈칸을 넉넉하게 남기는 게 중요해요. 영상 속 오른쪽 예시 카드는 빈칸이 94%였어요.</li>
+          <li><b>영상 속 요청 화면은 예시 화면이에요.</b> 실제 대화 화면이 아니에요.</li>
+          <li><b>무료로 할 수 있어요.</b> 무료 AI 대화창과 무료 디자인 도구만 있으면 되고, 유료 가입은 필요 없어요.</li>
+          <li><b>댓글에 '카드뉴스'를 남기면</b> 이 페이지의 요청 문장 2개와 예시 4장 문구를 DM으로 보내 드려요.</li>
+        </ul>
+      </div>
+
+      <div class="facts">
+        <span>0원</span>
+        <span>2단계</span>
+        <span>요청 문장 2개</span>
+        <span>예시 카드뉴스 4장</span>
+      </div>
+      <p class="note-line">2026년 12월 31일 기준이에요. 영상 속 카드뉴스와 요청 화면은 직접 만든 예시예요. 무료 AI·도구의 기능과 사용량은 바뀔 수 있으니 쓰기 전에 공식 페이지에서 확인하세요.</p>
+  </section>
+  </main>
+
+  <footer class="cta">
+    <p class="cta-line">다른 AI 활용법이 궁금하다면 <a href="https://www.instagram.com/agkun_ai_lab/" target="_blank" rel="noopener noreferrer">@agkun_ai_lab</a> 팔로우하고 최신 릴스에 댓글 남겨 주세요!</p>
+    <p class="cta-fine">© AGKUN AI Lab · AI 팁 복붙 자료집 · EP 17 · 2026-12-31 기준</p>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" id="copyStatus" aria-live="polite"></p>
+
+<script>
+(function(){
+  'use strict';
+
+  function clean(t){
+    return (t || '').replace(/\u00a0/g, ' ').replace(/\r\n/g, '\n').replace(/[ \t]+\n/g, '\n').trim();
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1900);
+  }
+
+  var COPY_DONE = '복사됐어요!';
+
+  function groupText(group){
+    if (group === 'muse'){
+      var prompts = document.querySelectorAll('#muse8 .step .prompt');
+      var out = ['뮤즈(Muse) 릴스 기획 8단계 프롬프트 — 한 단계씩 순서대로 붙여넣어 주세요.'];
+      Array.prototype.forEach.call(prompts, function(el, i){
+        out.push((i + 1) + '. ' + clean(el.textContent));
+      });
+      return out.join('\n');
+    }
+    var maps = {
+      ep2all: ['pEp2c1', 'pEp2c2', 'pEp2c5'],
+      ep3all: ['pEp3c1', 'pEp3c2', 'pEp3c5']
+    };
+    var ids = maps[group];
+    if (ids){
+      return ids.map(function(id){
+        var el = document.getElementById(id);
+        return el ? clean(el.textContent) : '';
+      }).filter(Boolean).join('\n');
+    }
+    return '';
+  }
+
+  function buildCopyText(btn){
+    var targetId = btn.getAttribute('data-copy-target');
+    if (targetId){
+      var el = document.getElementById(targetId);
+      return el ? clean(el.textContent) : '';
+    }
+    var group = btn.getAttribute('data-copy-group');
+    return group ? groupText(group) : '';
+  }
+
+  function markCopied(btn, ok){
+    var status = document.getElementById('copyStatus');
+    if (!ok){
+      if (status) status.textContent = '복사 실패 — 내용을 길게 눌러 직접 복사해 주세요';
+      showToast('복사 실패 — 길게 눌러 직접 복사해 주세요');
+      return;
+    }
+    if (status) status.textContent = '복사됨';
+    showToast(COPY_DONE);
+    var lbl = btn.querySelector('.btn-lbl');
+    if (!lbl || btn.classList.contains('copied')) return;
+    btn.dataset.prev = lbl.textContent;
+    lbl.textContent = COPY_DONE;
+    btn.classList.add('copied');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){
+      lbl.textContent = btn.dataset.prev;
+      btn.classList.remove('copied');
+    }, 1900);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy-target], [data-copy-group]'), function(btn){
+    btn.addEventListener('click', function(){
+      var text = buildCopyText(btn);
+      if (!text){
+        markCopied(btn, false);
+        return;
+      }
+      var done = function(ok){ markCopied(btn, ok); };
+      if (navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+      } else {
+        done(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
