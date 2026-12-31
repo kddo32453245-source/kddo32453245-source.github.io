@@ -1,77 +1,77 @@
 {
  "counts": {
-  "fail": 3,
+  "fail": 1,
   "late": 0,
-  "ok": 10
+  "ok": 12
  },
  "pc": "PC2",
  "tasks": {
   "assembler": {
-   "age_min": 4836,
+   "age_min": 4871,
    "last": "2026-12-28 18:55",
    "state": "ok"
   },
   "extras-extras": {
-   "age_min": 1,
+   "age_min": 36,
    "last": "2027-01-01 03:30",
    "state": "ok"
   },
   "extras-kit": {
-   "age_min": 4,
-   "last": "2027-01-01 03:26",
+   "age_min": 9,
+   "last": "2027-01-01 03:56",
    "state": "ok"
   },
   "extras-links": {
-   "age_min": 1341,
+   "age_min": 1376,
    "last": "2026-12-31 05:10",
    "state": "ok"
   },
   "extras-live": {
-   "age_min": 26,
-   "last": "2027-01-01 03:05",
+   "age_min": 1,
+   "last": "2027-01-01 04:05",
    "state": "ok"
   },
   "ig-uploader": {
-   "age_min": 1,
-   "last": "2027-01-01 03:29",
-   "state": "fail"
+   "age_min": 0,
+   "last": "2027-01-01 04:05",
+   "state": "ok"
   },
   "metrics": {
-   "age_min": 241,
+   "age_min": 276,
    "last": "2026-12-31 23:30",
    "state": "ok"
   },
   "own-views": {
-   "age_min": 26,
-   "last": "2027-01-01 03:05",
+   "age_min": 1,
+   "last": "2027-01-01 04:05",
    "state": "fail"
   },
   "postman": {
    "age_min": 5,
-   "last": "2027-01-01 03:26",
+   "last": "2027-01-01 04:00",
    "state": "ok"
   },
   "roblox-auto": {
-   "age_min": 4,
-   "last": "2027-01-01 03:27",
+   "age_min": 1,
+   "last": "2027-01-01 04:05",
    "state": "ok"
   },
   "stock": {
-   "age_min": 561,
+   "age_min": 596,
    "last": "2026-12-31 18:10",
    "state": "ok"
   },
   "worker": {
    "age_min": 5,
-   "last": "2027-01-01 03:25",
+   "last": "2027-01-01 04:00",
    "state": "ok"
   },
   "yt-uploader": {
-   "age_min": 1,
-   "last": "2027-01-01 03:29",
-   "state": "fail"
+   "age_min": 0,
+   "last": "2027-01-01 04:05",
+   "state": "ok"
   }
  },
- "ts": 1798741859,
- "updated": "2027-01-01 03:30"
+ "ts": 1798743957,
+ "updated": "2027-01-01 04:05"
 }
