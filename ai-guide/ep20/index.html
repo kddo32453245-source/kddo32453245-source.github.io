@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- Google tag (gtag.js) — 방문자 통계용 익명 분석 (GA4: G-QCHPNYB4LP) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QCHPNYB4LP"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-QCHPNYB4LP', { page_title: 'EP 20 · AI 팁 복붙 자료집', page_path: '/ai-guide/ep20/' });
+</script>
+<title>EP 20 클로드에게 제목 맡길 땐 빈칸부터 주세요 | AGKUN AI Lab</title>
+<meta name="description" content="클로드에 “제목 지어 줘” 대신 빈칸 공식을 주면 달라져요. 제목 후킹 5가지 패턴(숫자의 칼·반전의 망치·고통의 창·비밀의 미끼·권위의 방패)과 빈칸 공식, 클로드에 그대로 붙여 넣는 문장, 전·후 제목 사례, 올리기 전 체크 5개. 2027-01-01 기준.">
+<meta name="author" content="AGKUN AI Lab">
+<!-- 무료자료 DM 전용 개별 챕터 페이지: 전체 허브(https://kddo32453245-source.github.io/ai-guide/)와 같은 내용이라 검색 중복을 막고, 허브만 검색에 노출한다 -->
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0A0B0F">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AGKUN AI Lab">
+<meta property="og:title" content="EP 20 클로드에게 제목 맡길 땐 빈칸부터 주세요">
+<meta property="og:description" content="클로드에 “제목 지어 줘” 대신 빈칸 공식을 주면 달라져요. 제목 후킹 5가지 패턴(숫자의 칼·반전의 망치·고통의 창·비밀의 미끼·권위의 방패)과 빈칸 공식, 클로드에 그대로 붙여 넣는 문장, 전·후 제목 사례, 올리기 전 체크 5개. 2027-01-01 기준.">
+<meta property="og:url" content="https://kddo32453245-source.github.io/ai-guide/ep20/">
+<meta property="og:image" content="https://kddo32453245-source.github.io/assets/img/og-default.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="EP 20 클로드에게 제목 맡길 땐 빈칸부터 주세요">
+<meta name="twitter:description" content="클로드에 “제목 지어 줘” 대신 빈칸 공식을 주면 달라져요. 제목 후킹 5가지 패턴(숫자의 칼·반전의 망치·고통의 창·비밀의 미끼·권위의 방패)과 빈칸 공식, 클로드에 그대로 붙여 넣는 문장, 전·후 제목 사례, 올리기 전 체크 5개. 2027-01-01 기준.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0B0F'/%3E%3Crect x='16' y='16' width='32' height='32' rx='7' fill='%23FFE033'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0A0B0F; --ink2:#14161C; --ink3:#1C1F27;
+    --cream:#FFFBF0; --cream2:#F3ECDA; --cream3:#E6DCC4;
+    --yellow:#FFE033; --orange:#FF6A3C;
+    --ink-soft:#56534B; --cream-soft:#B9B4A6;
+    --line-d:rgba(255,255,255,.14); --line-c:rgba(10,11,15,.14);
+    --ok:#1F8A58; --radius:18px;
+    --mono:ui-monospace,'SFMono-Regular','Menlo','Consolas','Liberation Mono',monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; min-height:100vh; overflow-x:hidden;
+    background:radial-gradient(120% 46% at 50% 0%, #1B1E27 0%, var(--ink) 62%) no-repeat, var(--ink);
+    color:var(--cream);
+    font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all;
+  }
+  a{color:inherit}
+  button{font-family:inherit}
+  .wrap{max-width:620px;margin:0 auto;padding:0 18px 40px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 0 6px}
+  .brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:900;letter-spacing:.08em}
+  .brand i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--yellow);flex:0 0 auto}
+  .brand b{color:var(--yellow);font-weight:900;letter-spacing:.03em}
+  .pill{font-size:11.5px;font-weight:800;color:var(--cream);border:1px solid var(--line-d);
+    background:rgba(255,255,255,.05);border-radius:999px;padding:6px 12px;white-space:nowrap}
+
+  /* hero */
+  .hero{padding:16px 0 4px}
+  .eyebrow{margin:0 0 12px;font-size:11.5px;font-weight:900;letter-spacing:.16em;color:var(--yellow)}
+  h1{margin:0;font-size:clamp(38px,11.4vw,54px);font-weight:900;line-height:1.07;letter-spacing:-.03em;color:var(--cream)}
+  h1 .mark{display:inline-block;background:var(--yellow);color:var(--ink);padding:2px 10px 5px;border-radius:9px;
+    transform:rotate(-1.2deg);margin-top:5px;box-shadow:0 8px 22px rgba(255,224,51,.18)}
+  .sub{margin:18px 0 0;font-size:16px;font-weight:800;color:var(--cream);line-height:1.5}
+  .lead{margin:8px 0 0;font-size:13.5px;color:var(--cream-soft);line-height:1.7}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+  .meta span{font-size:11.5px;font-weight:700;color:var(--cream-soft);border:1px solid var(--line-d);
+    border-radius:8px;padding:4px 9px;background:rgba(255,255,255,.03)}
+
+  /* TOC + search */
+  .toc{margin-top:22px;background:var(--ink2);border:1px solid var(--line-d);border-radius:var(--radius);padding:16px 14px 14px}
+  .toc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .toc-title{margin:0;font-size:15.5px;font-weight:900;letter-spacing:-.01em;color:var(--cream)}
+  .toc-count{font-size:11.5px;font-weight:900;color:var(--ink);background:var(--yellow);border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .search-box{display:flex;align-items:center;gap:8px;background:var(--ink);border:1.5px solid var(--line-d);border-radius:13px;padding:0 10px 0 12px;min-height:50px;transition:border-color .15s ease}
+  .search-box:focus-within{border-color:var(--yellow)}
+  .search-box svg{flex:0 0 auto;width:18px;height:18px;color:var(--cream-soft)}
+  .search-input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--cream);font-family:inherit;font-size:15px;font-weight:700;padding:12px 0;-webkit-appearance:none;appearance:none}
+  .search-input::placeholder{color:var(--cream-soft);font-weight:600}
+  .search-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  .search-clear{flex:0 0 auto;appearance:none;border:0;background:rgba(255,255,255,.09);color:var(--cream-soft);font-size:11.5px;font-weight:900;border-radius:999px;padding:7px 10px;cursor:pointer;min-height:32px}
+  .search-clear:active{transform:scale(.96)}
+  .fchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .fchip{appearance:none;border:1px solid var(--line-d);background:rgba(255,255,255,.04);color:var(--cream-soft);font-size:12px;font-weight:900;padding:7px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .fchip.is-on{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+  .fchip:active{transform:scale(.96)}
+  .toc-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .toc-list a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid var(--line-d);text-decoration:none}
+  .toc-list a:active{transform:scale(.99)}
+  .toc-no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:28px;padding:0 7px;border-radius:8px;background:var(--yellow);color:var(--ink);font-size:11px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+  .toc-txt{flex:1;min-width:0}
+  .toc-cat{display:inline-block;margin:0 0 4px;font-size:10px;font-weight:900;letter-spacing:.05em;color:var(--yellow);
+    background:rgba(255,224,51,.12);border:1px solid rgba(255,224,51,.45);border-radius:6px;padding:2px 6px;line-height:1.3}
+  .toc-t{display:block;font-size:15px;font-weight:900;color:var(--cream);line-height:1.32;letter-spacing:-.01em}
+  .toc-s{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--cream-soft);line-height:1.45}
+  .toc-arrow{flex:0 0 auto;color:var(--yellow);font-size:16px;font-weight:900;line-height:1}
+  .search-empty{margin:12px 2px 0;font-size:12.5px;font-weight:700;color:var(--cream-soft);text-align:center}
+
+  /* section */
+  .sec{margin-top:46px;scroll-margin-top:14px}
+  .sec-head{display:flex;align-items:flex-start;gap:12px}
+  .sec-head > div{min-width:0}
+  .sec-no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 10px;
+    border-radius:13px;background:var(--yellow);color:var(--ink);font-weight:900;font-size:14px;letter-spacing:.01em;white-space:nowrap}
+  .sec-kicker{margin:1px 0 3px;font-size:11.5px;font-weight:900;letter-spacing:.05em;color:var(--yellow);line-height:1.45}
+  .sec-head h2{margin:0;font-size:clamp(23px,6.4vw,29px);font-weight:900;line-height:1.2;letter-spacing:-.02em}
+  .sec-desc{margin:10px 0 0;font-size:13.5px;color:var(--cream-soft);line-height:1.65}
+  .flow{margin:8px 0 0;font-size:12px;font-weight:800;color:var(--yellow);letter-spacing:.01em;line-height:1.7}
+
+  /* tip */
+  .tip{display:flex;gap:9px;margin:14px 0 12px;padding:12px 14px;border-radius:14px;
+    background:rgba(255,224,51,.11);border:1px solid rgba(255,224,51,.42);
+    font-size:13px;line-height:1.65;color:var(--cream)}
+  .tip .ic{flex:0 0 auto;line-height:1.5}
+  .tip b{color:var(--yellow);font-weight:900}
+
+  /* big copy-all */
+  .copy-all{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;
+    border:0;border-radius:16px;cursor:pointer;padding:14px 16px;
+    background:linear-gradient(180deg,#FFE85A,#FFD51E);color:var(--ink);
+    font-size:16px;font-weight:900;letter-spacing:-.01em;
+    box-shadow:0 10px 26px rgba(255,224,51,.22), inset 0 1px 0 rgba(255,255,255,.5);
+    transition:transform .12s ease, filter .12s ease}
+  .copy-all:active{transform:scale(.985);filter:brightness(.97)}
+  .copy-all.copied{background:linear-gradient(180deg,#38C285,#239A66);color:#fff;box-shadow:0 10px 26px rgba(56,194,133,.25)}
+  .copy-all svg{flex:0 0 auto;width:19px;height:19px}
+
+  /* step cards */
+  .steps{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .step{background:var(--cream);color:var(--ink);border-radius:var(--radius);padding:16px 15px 14px;border:1px solid var(--cream2)}
+  .step-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .step-no{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:26px;padding:0 8px;
+    border-radius:8px;background:var(--ink);color:var(--yellow);font-size:11.5px;font-weight:900;letter-spacing:.06em}
+  .step-title{margin:0;font-size:17.5px;font-weight:900;letter-spacing:-.015em;line-height:1.3}
+  .step-orig{margin:9px 0 0;padding-left:11px;border-left:3px solid var(--yellow);
+    font-size:12.5px;font-weight:700;color:var(--ink-soft);line-height:1.62}
+  .prompt-box{margin-top:12px;background:var(--ink);border-radius:13px;padding:11px 12px 13px}
+  .prompt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .prompt-label{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--cream-soft);line-height:1.45}
+  .prompt{margin:0;font-size:14.5px;font-weight:600;line-height:1.68;color:var(--cream);letter-spacing:-.005em;
+    -webkit-user-select:text;user-select:text}
+  .prompt.multiline{white-space:pre-wrap;font-size:13.5px;line-height:1.72}
+
+  /* copy button (small) */
+  .copy-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    min-height:36px;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    border:1.5px solid var(--yellow);background:var(--yellow);color:var(--ink);
+    font-size:12.5px;font-weight:900;letter-spacing:-.01em;transition:transform .12s ease, background .12s ease}
+  .copy-btn:active{transform:scale(.95)}
+  .copy-btn svg{width:14px;height:14px;flex:0 0 auto}
+  .copy-btn.copied{background:#2AA46F;border-color:#2AA46F;color:#fff}
+  .copy-btn.on-cream{border-color:var(--ink);background:var(--ink);color:var(--cream)}
+  .copy-btn.on-cream.copied{background:#2AA46F;border-color:#2AA46F;color:#fff}
+
+  /* skill group */
+  .group{margin-top:24px}
+  .group-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ep-tag{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--ink);background:var(--yellow);
+    border-radius:7px;padding:4px 8px;white-space:nowrap}
+  .group-head h3{margin:0;font-size:20px;font-weight:900;letter-spacing:-.015em;line-height:1.25}
+  .stars{margin-left:auto;font-size:12px;font-weight:900;color:var(--ink);background:var(--cream);
+    border-radius:999px;padding:5px 10px;white-space:nowrap}
+  .group-desc{margin:8px 0 12px;font-size:12.5px;color:var(--cream-soft);line-height:1.6}
+
+  /* skill card */
+  .skill{background:var(--cream);color:var(--ink);border-radius:var(--radius);padding:16px 15px 15px;border:1px solid var(--cream2)}
+  .skill + .skill{margin-top:12px}
+  .skill-top{display:flex;align-items:flex-start;gap:10px}
+  .skill-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+    border-radius:10px;background:var(--ink);color:var(--yellow);font-size:16px;font-weight:900}
+  .skill-name{flex:1;min-width:0}
+  .skill-name h3{margin:0;font-size:19px;font-weight:900;letter-spacing:-.015em;line-height:1.25;overflow-wrap:anywhere}
+  .skill-repo{display:inline-block;margin-top:2px;font-size:12px;font-weight:700;color:var(--ink-soft);
+    text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .chips span{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:7px;
+    background:var(--cream2);color:var(--ink-soft);white-space:nowrap}
+  .chips span.star{background:var(--ink);color:var(--yellow)}
+  .skill-desc{margin:10px 0 0;font-size:13.5px;font-weight:600;line-height:1.66;color:var(--ink)}
+  .cmd-box{margin-top:12px;background:var(--ink);border-radius:13px;padding:11px 12px 12px}
+  .cmd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+  .cmd-label{font-size:11px;font-weight:800;color:var(--cream-soft);line-height:1.45}
+  .cmd{margin:0;font-family:var(--mono);font-size:12.5px;line-height:1.8;color:var(--cream);
+    white-space:pre-wrap;word-break:break-word;-webkit-user-select:text;user-select:text}
+  .use-box{margin-top:10px;border:1.5px dashed rgba(10,11,15,.3);border-radius:13px;padding:10px 12px 11px}
+  .use-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .use-label{font-size:10.5px;font-weight:900;letter-spacing:.09em;color:var(--ink-soft)}
+  .use-prompt{margin:0;display:inline;background:rgba(255,224,51,.55);box-decoration-break:clone;-webkit-box-decoration-break:clone;
+    padding:2px 3px;border-radius:4px;font-size:13.5px;font-weight:800;line-height:1.72;color:var(--ink);
+    -webkit-user-select:text;user-select:text}
+  .use-note{margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--ink-soft);font-weight:600}
+  .fine{margin:10px 0 0;font-size:11.5px;line-height:1.62;color:var(--ink-soft)}
+
+  /* dark code card (설치 명령·지시서) */
+  .dcode{margin-top:12px;background:var(--ink);border:1px solid var(--line-d);border-radius:15px;padding:12px 13px 13px}
+  .dcode .hint{margin:9px 0 0;font-size:11.5px;font-weight:600;color:var(--cream-soft);line-height:1.6}
+
+  /* sub headings */
+  .sub-h{margin:22px 0 0;font-size:15px;font-weight:900;letter-spacing:-.01em;color:var(--cream);display:flex;align-items:center;gap:7px;line-height:1.4}
+  .sub-h::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--yellow);flex:0 0 auto}
+  .note-line{margin:10px 0 0;font-size:11.5px;font-weight:600;color:var(--cream-soft);line-height:1.65}
+
+  /* role sheet table */
+  .role-card{background:var(--cream);color:var(--ink);border-radius:var(--radius);padding:16px 14px 14px;border:1px solid var(--cream2);margin-top:12px}
+  .role-card h3{margin:0 0 4px;font-size:17.5px;font-weight:900;letter-spacing:-.015em;line-height:1.3}
+  .role-card .lead2{margin:0 0 11px;font-size:12px;font-weight:700;color:var(--ink-soft);line-height:1.6}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--cream3);border-radius:12px}
+  .role-table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5}
+  .role-table th{background:var(--ink);color:var(--yellow);font-size:11px;font-weight:900;letter-spacing:.06em;text-align:left;padding:9px 8px;white-space:nowrap}
+  .role-table td{padding:10px 8px;border-top:1px solid var(--cream3);vertical-align:top;color:var(--ink);font-weight:600}
+  .role-table td.r-role{font-weight:900;width:25%;white-space:nowrap}
+  .role-table td.r-owner{width:25%;font-weight:900;word-break:keep-all;overflow-wrap:normal}
+  .role-table td.r-owner b{display:inline-block;background:var(--cream2);border-radius:6px;padding:2px 6px}
+  .role-table tr.human td{background:rgba(255,224,51,.4)}
+  .role-table tr.human td.r-owner b{background:var(--ink);color:var(--yellow)}
+  .md-details{margin-top:2px}
+  .md-details summary{cursor:pointer;font-size:12px;font-weight:900;color:var(--yellow);padding:4px 0;list-style:none}
+  .md-details summary::-webkit-details-marker{display:none}
+  .md-details summary::before{content:"▸ ";color:var(--yellow)}
+  .md-details[open] summary::before{content:"▾ "}
+  .md-details .cmd{margin-top:8px}
+  .principles{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+  .principles li{display:flex;gap:10px;background:var(--ink2);border:1px solid var(--line-d);border-radius:14px;padding:12px 13px}
+  .principles .pno{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:var(--yellow);color:var(--ink);font-size:13px;font-weight:900}
+  .principles .ptxt{min-width:0}
+  .principles .pt{display:block;font-size:14px;font-weight:900;color:var(--cream);line-height:1.4}
+  .principles .pd{display:block;margin-top:2px;font-size:12px;font-weight:600;color:var(--cream-soft);line-height:1.55}
+  .boundary{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .bdx{flex:1 1 150px;border-radius:14px;padding:12px 13px}
+  .bdx.ok{background:rgba(56,194,133,.14);border:1px solid rgba(56,194,133,.55)}
+  .bdx.gate{background:rgba(255,224,51,.13);border:1px solid rgba(255,224,51,.55)}
+  .bdx b{display:block;font-size:12px;font-weight:900;letter-spacing:.05em;margin-bottom:4px}
+  .bdx.ok b{color:#7BE0B3}
+  .bdx.gate b{color:var(--yellow)}
+  .bdx span{display:block;font-size:13px;font-weight:800;color:var(--cream);line-height:1.55}
+
+  /* 컴퓨터 자동 업로드 페이지 부품 */
+  .jobs{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 0;padding:0;list-style:none}
+  .jobs li{display:inline-flex;align-items:center;gap:6px;background:var(--cream);color:var(--ink);border-radius:11px;padding:8px 11px;font-size:13px;font-weight:900}
+  .jobs li b{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:999px;background:var(--ink);color:var(--yellow);font-size:11.5px;font-weight:900}
+  .gloss{display:flex;flex-direction:column;gap:8px;margin-top:11px}
+  .gloss-item{background:var(--cream);color:var(--ink);border-radius:14px;padding:11px 13px;font-size:12.5px;line-height:1.6;font-weight:600}
+  .gloss-item b{display:block;font-size:14px;font-weight:900;margin-bottom:2px}
+  .gloss-item b i{font-style:normal;color:var(--ink-soft);font-weight:800;font-size:11.5px;margin-left:4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+  .facts span{font-size:11.5px;font-weight:900;color:var(--yellow);border:1px solid rgba(255,224,51,.42);background:rgba(255,224,51,.08);border-radius:999px;padding:5px 10px;white-space:nowrap}
+
+  /* channel CTA (per section) */
+  .ch-cta{margin-top:20px;padding-top:15px;border-top:1px dashed var(--line-d)}
+  .ch-cta-t{margin:0 0 9px;font-size:12px;font-weight:800;color:var(--cream-soft);text-align:center;line-height:1.5}
+  .ch-btns{display:flex;flex-wrap:wrap;gap:8px}
+  .ch-btn{flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:8px 10px;border-radius:12px;font-size:13px;font-weight:900;text-decoration:none;letter-spacing:-.01em;text-align:center;white-space:nowrap}
+  .ch-btn.yt{background:var(--cream);color:var(--ink);border:2px solid var(--cream)}
+  .ch-btn.ig{background:rgba(255,224,51,.12);color:var(--yellow);border:2px solid var(--yellow)}
+  .ch-btn:active{transform:scale(.985)}
+
+  /* care box */
+  .care{margin-top:18px;border:1px solid var(--line-d);background:var(--ink2);border-radius:var(--radius);padding:15px 16px 14px}
+  .care h3{margin:0 0 8px;font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--yellow)}
+  .care ul{margin:0;padding-left:17px}
+  .care li{font-size:12.5px;line-height:1.7;color:var(--cream-soft);margin-top:6px}
+  .care li:first-child{margin-top:0}
+  .care b{color:var(--cream);font-weight:800}
+
+  /* footer CTA */
+  .cta{margin-top:46px;padding:24px 6px 18px;border-top:1px solid var(--line-d);text-align:center}
+  .cta-line{margin:0;font-size:14px;font-weight:800;color:var(--cream);line-height:1.9}
+  .cta-line a{display:inline-flex;align-items:center;gap:5px;color:var(--ink);background:var(--yellow);
+    text-decoration:none;font-weight:900;padding:7px 12px;border-radius:10px;margin:3px 2px;white-space:nowrap;font-size:13.5px}
+  .cta-line a:active{transform:scale(.97)}
+  .cta-fine{margin:14px 0 0;font-size:11.5px;color:var(--cream-soft);line-height:1.6}
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;
+    background:var(--cream);color:var(--ink);font-size:13.5px;font-weight:900;padding:11px 18px;border-radius:999px;
+    box-shadow:0 12px 30px rgba(0,0,0,.5);transition:opacity .18s ease, transform .18s ease;z-index:50;
+    white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+  @media (min-width:640px){
+    .wrap{padding:0 24px 48px}
+    .step{padding:18px 18px 16px}
+    .skill{padding:18px 18px 16px}
+    .toc{padding:18px 18px 16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+
+  /* ===== 개별 챕터 페이지 (epNN) 전용 ===== */
+  .ep-hero{padding:14px 0 2px}
+  .ep-hero .eyebrow{margin:0 0 10px}
+  .ep-hero h1{margin:0;font-size:clamp(26px,7.4vw,33px);font-weight:900;line-height:1.24;letter-spacing:-.025em;color:var(--cream)}
+  .ep-hero .sub{margin:12px 0 0;font-size:14.5px;font-weight:900;color:var(--yellow);line-height:1.5}
+  .ep-hero .lead{margin:10px 0 0;font-size:13.5px;color:var(--cream-soft);line-height:1.72}
+  .ep-hero .flow{margin:10px 0 0;font-size:12px;font-weight:800;color:var(--yellow);line-height:1.7}
+  .ep-body{margin-top:20px}
+  .ep-body .sec{margin-top:0;scroll-margin-top:0}
+  .ep-body > .tip:first-child{margin-top:0}
+  .cta-line b{font-weight:900}
+  @media (max-width:360px){ .pill{font-size:11px;padding:5px 9px} .brand{font-size:13px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand"><i></i>AGKUN <b>AI Lab</b></div>
+    <div class="pill">EP 20 · 복붙 자료집</div>
+  </header>
+
+  <section class="hero ep-hero">
+    <p class="eyebrow">EP 20 · AI 팁</p>
+    <h1 id="ep20Title">클로드에게 제목 맡길 땐 빈칸부터 주세요</h1>
+    <p class="sub">제목 빈칸 공식 5가지 + 클로드에 그대로 붙여 넣는 문장</p>
+    <p class="lead">클로드에게 “제목 지어 줘”라고만 하면 뻔한 제목이 나와요. 대신 빈칸이 있는 공식을 주고 내 주제를 넣으면 누르고 싶은 제목이 나와요. 다섯 가지 중 하나만 골라 써도 돼요.</p>
+    <p class="flow">흐름 · 30초 요약 → 복붙용 문장 → 빈칸 공식 5가지 → 번호 고르기 → 직접 해본 예시 → 전·후 제목 → 체크 5개 → 다시 부탁하기 → 출처</p>
+  </section>
+
+  <main class="ep-body">
+  <section class="sec" id="ep20" aria-labelledby="ep20Title">
+      <div class="tip">
+        <span class="ic" aria-hidden="true">💡</span>
+        <span><b>30초 요약 — 다섯 개 다 외울 필요 없어요. 하나만 고르세요.</b> 클로드에 “제목 지어 줘”라고만 하면 뻔한 제목이 나와요. 대신 빈칸이 있는 공식 5가지 중 내 주제에 맞는 하나를 골라 빈칸을 채워 주면, 클로드가 누르고 싶은 제목을 만들어 줘요. ① 숫자의 칼 ② 반전의 망치 ③ 고통의 창 ④ 비밀의 미끼 ⑤ 권위의 방패. 잘된 제목을 그대로 베끼지 말고, 영상에 없는 숫자는 꼭 빼세요.</span>
+      </div>
+
+      <h3 class="sub-h">1 · 클로드에 그대로 붙여 넣는 문장</h3>
+<div class="skill">
+        <div class="skill-top">
+          <span class="skill-num">📋</span>
+          <div class="skill-name">
+            <h3>빈칸 공식 5개로 제목 받기</h3>
+          </div>
+        </div>
+        <div class="chips"><span>클로드 채팅창에 붙여 넣기</span><span>[ ]만 내 주제로 바꾸기</span></div>
+        <p class="skill-desc">맨 아래 두 줄만 내 것으로 바꾸면 돼요. 대괄호 안은 예시니까 지우고 내 내용을 넣어요.</p>
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span class="prompt-label">긴 버전 — 공식 5개를 한 번에</span>
+            <button type="button" class="copy-btn" data-copy-target="pEp20Prompt" aria-label="빈칸 공식 프롬프트 긴 버전 복사하기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span class="btn-lbl">복사하기</span>
+            </button>
+          </div>
+          <p class="prompt multiline" id="pEp20Prompt">아래 빈칸 공식 5개로 내 주제에 맞는 제목을 하나씩 지어 줘.
+내 콘텐츠에 실제로 있는 숫자와 경험만 써 줘. 없는 숫자와 경력은 지어내지 마.
+
+1. 숫자의 칼: [숫자]가지만 지켜도 [목표] / [작은 숫자]로 시작해서 [큰 결과]
+2. 반전의 망치: [믿었던 것]이 틀렸습니다! / [의외의 것]이 [상황] 필수템인 이유
+3. 고통의 창: [상황] 때 이거 절대 쓰지 마 / [유행방법]? 제발 따라 하지 마세요
+4. 비밀의 미끼: [잘나가는 사람]이 절대 안 알려 주는 것 / [가게·계정] [무엇]의 비밀
+5. 권위의 방패: [분야] [숫자]년 차가 추천하는 [이것] / [유명인]이 [기간]을 찾아 헤맨 [이것]
+
+주제: [내 영상 주제]
+실제로 있는 사실: [영상에 실제로 나오는 숫자·경험]</p>
+        </div>
+      </div>
+      <div class="dcode">
+        <div class="cmd-head">
+          <span class="cmd-label">짧은 버전 — 한 문장으로</span>
+          <button type="button" class="copy-btn" data-copy-target="pEp20PromptShort" aria-label="짧은 프롬프트 복사하기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span class="btn-lbl">복사하기</span>
+            </button>
+        </div>
+        <p class="prompt multiline" id="pEp20PromptShort">아래 빈칸 공식 5개로 내 주제에 맞는 제목을 하나씩 지어 줘. 내 콘텐츠에 실제로 있는 숫자와 경험만 써 줘. 주제: [ ] / 실제로 있는 사실: [ ]</p>
+      </div>
+
+      <h3 class="sub-h">2 · 제목 빈칸 공식 5가지 — 하나만 골라 쓰기</h3>
+      <p class="note-line">패턴 이름과 빈칸 공식은 인스타그램 @toonttogi 님 공개 게시물을 참고해 정리했어요. 예시 제목도 그 게시물에 있던 문형이에요.</p>
+<div class="skill">
+        <div class="skill-top">
+          <span class="skill-num">01</span>
+          <div class="skill-name">
+            <h3>숫자의 칼</h3>
+          </div>
+        </div>
+        <div class="chips"><span>구체적인 숫자로 믿음·규모감</span><span>빈칸 공식 2개</span></div>
+        <p class="skill-desc">몇 가지인지, 얼마인지 숫자를 먼저 보여 주면 믿음과 규모감이 생겨요.</p>
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span class="prompt-label">빈칸 공식 · 대괄호만 내 내용으로</span>
+            <button type="button" class="copy-btn" data-copy-target="pEp20F1" aria-label="숫자의 칼 빈칸 공식 복사하기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span class="btn-lbl">복사하기</span>
+            </button>
+          </div>
+          <p class="prompt multiline" id="pEp20F1">[작은 숫자]로 시작해서 [큰 결과]
+[숫자]가지만 지켜도 [목표]</p>
+        </div>
+        <p class="skill-desc"><b>예시</b> · 월 10만 원으로 시작해서 1년에 500만 원 모은 방법 / 3가지만 지켜도 주방 정리 10분 컷</p>
+        <p class="fine">주의 · 본문에 없는 과장된 숫자는 빼기.</p>
+      </div>
+<div class="skill">
+        <div class="skill-top">
+          <span class="skill-num">02</span>
+          <div class="skill-name">
+            <h3>반전의 망치</h3>
+          </div>
+        </div>
+        <div class="chips"><span>다들 믿던 상식을 뒤집기</span><span>빈칸 공식 2개</span></div>
+        <p class="skill-desc">“어?” 하고 손가락을 멈추게 하는 무기예요. 다들 당연하게 믿는 걸 한 줄만 뒤집어 보세요.</p>
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span class="prompt-label">빈칸 공식 · 대괄호만 내 내용으로</span>
+            <button type="button" class="copy-btn" data-copy-target="pEp20F2" aria-label="반전의 망치 빈칸 공식 복사하기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span class="btn-lbl">복사하기</span>
+            </button>
+          </div>
+          <p class="prompt multiline" id="pEp20F2">[믿었던 것]이 틀렸습니다!
+[의외의 것]이 [상황] 필수템인 이유</p>
+        </div>
+        <p class="skill-desc"><b>예시</b> · 가계부 열심히 쓸수록 돈이 더 안 모이는 이유 / 수건은 접어서 넣을수록 냄새가 빨리 생깁니다</p>
+        <p class="fine">주의 · 뒤집는 건 표현만, 사실은 그대로.</p>
+      </div>
+<div class="skill">
+        <div class="skill-top">
+          <span class="skill-num">03</span>
+          <div class="skill-name">
+            <h3>고통의 창</h3>
+          </div>
+        </div>
+        <div class="chips"><span>하면 손해 보는 것 짚기</span><span>빈칸 공식 2개</span></div>
+        <p class="skill-desc">실수·손해를 짚어 “내 이야기다” 싶게 하는 무기예요. 대신 겁만 주고 끝내지 마세요.</p>
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span class="prompt-label">빈칸 공식 · 대괄호만 내 내용으로</span>
+            <button type="button" class="copy-btn" data-copy-target="pEp20F3" aria-label="고통의 창 빈칸 공식 복사하기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span class="btn-lbl">복사하기</span>
+            </button>
+          </div>
+          <p class="prompt multiline" id="pEp20F3">[상황] 때 이거 절대 쓰지 마
+[유행방법]? 제발 따라 하지 마세요</p>
+        </div>
+        <p class="skill-desc"><b>예시</b> · 냉장고 정리할 때 이건 절대 하지 마세요 / 세탁기 청소? 제발 그 방법만은 따라 하지 마세요</p>
+        <p class="fine">주의 · 겁만 주지 말고 해결책도 같이 주기.</p>
+      </div>
+<div class="skill">
+        <div class="skill-top">
+          <span class="skill-num">04</span>
+          <div class="skill-name">
+            <h3>비밀의 미끼</h3>
+          </div>
+        </div>
+        <div class="chips"><span>살짝 감추고 답은 주기</span><span>빈칸 공식 2개</span></div>
+        <p class="skill-desc">핵심을 살짝 감춰 끝까지 보게 만드는 무기예요. 감추기만 하고 답을 안 주면 안 돼요.</p>
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span class="prompt-label">빈칸 공식 · 대괄호만 내 내용으로</span>
+            <button type="button" class="copy-btn" data-copy-target="pEp20F4" aria-label="비밀의 미끼 빈칸 공식 복사하기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span class="btn-lbl">복사하기</span>
+            </button>
+          </div>
+          <p class="prompt multiline" id="pEp20F4">[잘나가는 사람]이 절대 안 알려 주는 것
+[가게·계정] [무엇]의 비밀</p>
+        </div>
+        <p class="skill-desc"><b>예시</b> · 잘나가는 인스타툰 계정이 절대 알려 주지 않는 첫 장의 비밀 / 팔로워가 적어도 광고 제안을 받는 계정의 비밀</p>
+        <p class="fine">주의 · 비밀만 던지고 답을 안 주면 안 돼요. 답은 꼭 주기.</p>
+      </div>
+<div class="skill">
+        <div class="skill-top">
+          <span class="skill-num">05</span>
+          <div class="skill-name">
+            <h3>권위의 방패</h3>
+          </div>
+        </div>
+        <div class="chips"><span>직접 해본 경험을 앞에</span><span>빈칸 공식 2개</span></div>
+        <p class="skill-desc">직접 해본 경험과 증거로 믿을 이유를 먼저 보여 주는 무기예요. 지어낸 경력은 바로 들통나요.</p>
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span class="prompt-label">빈칸 공식 · 대괄호만 내 내용으로</span>
+            <button type="button" class="copy-btn" data-copy-target="pEp20F5" aria-label="권위의 방패 빈칸 공식 복사하기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span class="btn-lbl">복사하기</span>
+            </button>
+          </div>
+          <p class="prompt multiline" id="pEp20F5">[분야] [숫자]년 차가 추천하는 [이것]
+[유명인]이 [기간]을 찾아 헤맨 [이것]</p>
+        </div>
+        <p class="skill-desc"><b>예시</b> · 마케터 20년 차가 추천하는 후킹 제목 3가지 / 팀장 10년 차가 이직 전에 꼭 보라는 3가지</p>
+        <p class="fine">주의 · 근거 없는 권위는 바로 들통나요. 실제 경험만.</p>
+      </div>
+
+      <h3 class="sub-h">3 · 내 주제에 맞는 번호 고르는 표</h3>
+      <div class="role-card">
+        <h3>내 영상에 이런 게 있으면 이 번호</h3>
+        <p class="lead2">다섯 개를 다 쓸 필요 없어요. 제일 자신 있는 하나만 골라 보세요.</p>
+        <div class="table-scroll">
+          <table class="role-table">
+            <thead><tr><th>내 영상에 이런 게 있으면</th><th>고를 번호</th><th>이런 느낌</th></tr></thead>
+            <tbody>
+              <tr><td>보여 줄 숫자가 실제로 있다</td><td class="r-role">① 숫자의 칼</td><td>“3가지”, “0원”, “5단계”</td></tr>
+              <tr class="human"><td>다들 반대로 생각하는 포인트가 있다</td><td class="r-role">② 반전의 망치</td><td>“무료인데 더 좋은 이유”</td></tr>
+              <tr><td>하면 손해 보는 실수·주의점이 있다</td><td class="r-role">③ 고통의 창</td><td>“이 설정 그대로 쓰면 안 되는 이유”</td></tr>
+              <tr><td>끝까지 봐야 알려 주는 답이 있다</td><td class="r-role">④ 비밀의 미끼</td><td>“유료로 사도 안 풀리는 것”</td></tr>
+              <tr><td>직접 해본 경험이 있다</td><td class="r-role">⑤ 권위의 방패</td><td>“직접 써 본 사람이 고른 1가지”</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 class="sub-h">4 · 직접 해본 예시 — 목소리 복제 영상에 넣어 본 제목 5개</h3>
+      <div class="role-card">
+        <h3>주제 하나로 받은 제목 5개</h3>
+        <p class="lead2">“내 목소리 복제” 주제를 위 긴 버전 문장에 넣어 클로드에게 받은 결과예요.</p>
+        <div class="table-scroll">
+          <table class="role-table">
+            <thead><tr><th>번호</th><th>패턴</th><th>빈칸 공식</th><th>클로드가 지어 준 제목</th></tr></thead>
+            <tbody>
+              <tr><td><b>1</b></td><td class="r-role">숫자의 칼</td><td>[숫자]가지만 지켜도 [목표]</td><td>3가지만 알아도 내 AI 목소리, 수익 영상에 쓴다</td></tr>
+              <tr class="human"><td><b>2</b></td><td class="r-role">반전의 망치</td><td>[믿었던 것]이 틀렸습니다!</td><td><b>이 목소리, 제가 말한 게 아니에요</b></td></tr>
+              <tr><td><b>3</b></td><td class="r-role">고통의 창</td><td>[상황] 때 이거 절대 쓰지 마</td><td>수익 영상 만들 때 이 AI 목소리는 쓰지 마세요</td></tr>
+              <tr><td><b>4</b></td><td class="r-role">비밀의 미끼</td><td>[가게·계정][무엇]의 비밀</td><td>유료로 사도 안 풀리는 AI 목소리 앱의 비밀</td></tr>
+              <tr><td><b>5</b></td><td class="r-role">권위의 방패</td><td>[분야] [숫자]년 차가 추천하는 [이것]</td><td>직접 복제해 본 사람이 고른 AI 목소리 1가지</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">5번은 연차를 지어낼 수 없어서 “직접 해본 경험”으로 바꿨어요. 최종 선택은 <b>2번 반전의 망치</b> → “이 목소리, 제가 말한 게 아니에요”.</p>
+      </div>
+
+      <h3 class="sub-h">5 · 제목을 바꾸기 전과 후</h3>
+      <div class="role-card">
+        <h3>공개 사례 — 인스타그램 @toonttogi 님 공개 게시물</h3>
+        <p class="lead2">한 공개 게시물에서 보여 준 전·후 제목이에요. 조회수 같은 수치는 넣지 않았어요.</p>
+        <div class="table-scroll">
+          <table class="role-table">
+            <thead><tr><th></th><th>제목</th></tr></thead>
+            <tbody>
+              <tr><td class="r-role">바꾸기 전</td><td>아니, 유부남이 왜 내 손을 잡냐고!</td></tr>
+              <tr class="human"><td class="r-role">바꾼 뒤</td><td><b>함께 선을 넘은 직장 상사와의 · · ·</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">원본 이미지에서 읽을 수 있는 부분까지만 적었어요. 제목을 바꾸면 결과가 좋아진다고 단정하지 않아요. 사람들이 왜 그 제목을 눌렀는지 이해하고 내 콘텐츠에 맞게 쓰는 게 먼저예요.</p>
+      </div>
+      <div class="role-card">
+        <h3>내 영상 — 목소리 복제 영상 제목</h3>
+        <p class="lead2">2번 반전의 망치로 바꾼 제목이에요.</p>
+        <div class="table-scroll">
+          <table class="role-table">
+            <thead><tr><th></th><th>제목</th></tr></thead>
+            <tbody>
+              <tr><td class="r-role">바꾸기 전</td><td>내 목소리 복제, 돈 안 내고 상업용까지?</td></tr>
+              <tr class="human"><td class="r-role">바꾼 뒤</td><td><b>이 목소리, 제가 말한 게 아니에요</b> (2번 반전의 망치)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 class="sub-h">6 · 올리기 전 체크 5개</h3>
+      <ul class="principles">
+        <li><span class="pno">1</span><span class="ptxt"><span class="pt">영상에 없는 숫자는 뺐나요?</span><span class="pd">본문에 없는 과장된 숫자는 빼기. 실제로 나오는 숫자만 써요.</span></span></li>
+        <li><span class="pno">2</span><span class="ptxt"><span class="pt">사실은 그대로인가요?</span><span class="pd">뒤집는 건 표현만, 사실은 그대로.</span></span></li>
+        <li><span class="pno">3</span><span class="ptxt"><span class="pt">겁만 주고 끝나지 않나요?</span><span class="pd">겁만 주지 말고 해결책도 같이.</span></span></li>
+        <li><span class="pno">4</span><span class="ptxt"><span class="pt">비밀만 던지고 답이 없나요?</span><span class="pd">비밀만 던지고 답을 안 주면 안 돼요. 답은 꼭 주기.</span></span></li>
+        <li><span class="pno">5</span><span class="ptxt"><span class="pt">근거 없는 경력이 없나요?</span><span class="pd">근거 없는 권위는 바로 들통나요. 실제 경험만.</span></span></li>
+      </ul>
+
+      <h3 class="sub-h">7 · 마음에 안 들 때 다시 부탁하는 문장 3개</h3>
+<div class="skill">
+        <div class="skill-top">
+          <span class="skill-num">↻</span>
+          <div class="skill-name">
+            <h3>클로드에게 다시 부탁하기</h3>
+          </div>
+        </div>
+        <div class="chips"><span>마음에 안 들 때</span><span>한 번에 하나씩</span></div>
+        <p class="skill-desc">제목이 마음에 안 들면 그대로 다시 물어보세요. 아래 문장을 복사해서 붙여 넣으면 돼요.</p>
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span class="prompt-label">더 짧게 다시</span>
+            <button type="button" class="copy-btn" data-copy-target="pEp20Re1" aria-label="다시 부탁 1 복사하기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span class="btn-lbl">복사하기</span>
+            </button>
+          </div>
+          <p class="prompt multiline" id="pEp20Re1">숫자를 빼고 더 짧게, 20자 안으로 다시 3개만 지어 줘.</p>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span class="prompt-label">하나를 골라 다듬기</span>
+            <button type="button" class="copy-btn" data-copy-target="pEp20Re2" aria-label="다시 부탁 2 복사하기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span class="btn-lbl">복사하기</span>
+            </button>
+          </div>
+          <p class="prompt multiline" id="pEp20Re2">이 중 2번을 골라서, 영상 첫 문장으로 쓸 수 있게 15자 안으로 다듬어 줘.</p>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span class="prompt-label">없는 사실 점검</span>
+            <button type="button" class="copy-btn" data-copy-target="pEp20Re3" aria-label="다시 부탁 3 복사하기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span class="btn-lbl">복사하기</span>
+            </button>
+          </div>
+          <p class="prompt multiline" id="pEp20Re3">내 주제에 없는 숫자나 경력이 들어갔는지 하나씩 짚어 줘.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-h">8 · 참고한 게시물 출처</h3>
+      <div class="care">
+        <h3>꼭 알아 두세요</h3>
+        <ul>
+          <li><b>패턴 이름(숫자의 칼·반전의 망치·고통의 창·비밀의 미끼·권위의 방패)과 빈칸 공식, 전·후 제목 사례는 인스타그램 @toonttogi 님의 공개 게시물을 참고했어요.</b> 문구와 그림을 그대로 옮기지 않고, 패턴 이름과 공식만 출처를 밝혀 정리했어요.</li>
+          <li><b>이 공식이 조회수를 높이는지는 우리 채널에서 따로 실험해 보지 않았어요.</b> 한 공개 사례이고, 수치와 효과는 넣지 않았어요.</li>
+          <li><b>잘된 제목을 그대로 베끼지 말고, 빈칸에 내 주제를 넣으세요.</b> 영상에 없는 숫자와 경험은 빼세요.</li>
+        </ul>
+      </div>
+
+      <div class="facts">
+        <span>빈칸 공식 5가지</span>
+        <span>복붙용 클로드 문장</span>
+        <span>전·후 제목 사례</span>
+        <span>체크 5개</span>
+      </div>
+      <p class="note-line">2027년 1월 1일 기준이에요. 클로드 화면과 기능은 업데이트에 따라 달라질 수 있어요.</p>
+
+      <div class="ch-cta">
+        <p class="ch-cta-t">더 많은 AI 팁은</p>
+        <div class="ch-btns">
+          <a class="ch-btn yt" href="https://www.youtube.com/@agkun_ai" target="_blank" rel="noopener noreferrer">▶ YouTube @agkun_ai</a>
+          <a class="ch-btn ig" href="https://www.instagram.com/agkun_ai_lab/" target="_blank" rel="noopener noreferrer">◎ Instagram @agkun_ai_lab</a>
+        </div>
+      </div>
+
+  </section>
+  </main>
+
+  <footer class="cta">
+    <p class="cta-line">다른 AI 활용법이 궁금하다면 <a href="https://www.instagram.com/agkun_ai_lab/" target="_blank" rel="noopener noreferrer">@agkun_ai_lab</a> 팔로우하고 최신 릴스에 댓글 남겨 주세요!</p>
+    <p class="cta-fine">© AGKUN AI Lab · AI 팁 복붙 자료집 · EP 20 · 2027-01-01 기준</p>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" id="copyStatus" aria-live="polite"></p>
+
+<script>
+(function(){
+  'use strict';
+
+  function clean(t){
+    return (t || '').replace(/\u00a0/g, ' ').replace(/\r\n/g, '\n').replace(/[ \t]+\n/g, '\n').trim();
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1900);
+  }
+
+  var COPY_DONE = '복사됐어요!';
+
+  function groupText(group){
+    if (group === 'muse'){
+      var prompts = document.querySelectorAll('#muse8 .step .prompt');
+      var out = ['뮤즈(Muse) 릴스 기획 8단계 프롬프트 — 한 단계씩 순서대로 붙여넣어 주세요.'];
+      Array.prototype.forEach.call(prompts, function(el, i){
+        out.push((i + 1) + '. ' + clean(el.textContent));
+      });
+      return out.join('\n');
+    }
+    var maps = {
+      ep2all: ['pEp2c1', 'pEp2c2', 'pEp2c5'],
+      ep3all: ['pEp3c1', 'pEp3c2', 'pEp3c5']
+    };
+    var ids = maps[group];
+    if (ids){
+      return ids.map(function(id){
+        var el = document.getElementById(id);
+        return el ? clean(el.textContent) : '';
+      }).filter(Boolean).join('\n');
+    }
+    return '';
+  }
+
+  function buildCopyText(btn){
+    var targetId = btn.getAttribute('data-copy-target');
+    if (targetId){
+      var el = document.getElementById(targetId);
+      return el ? clean(el.textContent) : '';
+    }
+    var group = btn.getAttribute('data-copy-group');
+    return group ? groupText(group) : '';
+  }
+
+  function markCopied(btn, ok){
+    var status = document.getElementById('copyStatus');
+    if (!ok){
+      if (status) status.textContent = '복사 실패 — 내용을 길게 눌러 직접 복사해 주세요';
+      showToast('복사 실패 — 길게 눌러 직접 복사해 주세요');
+      return;
+    }
+    if (status) status.textContent = '복사됨';
+    showToast(COPY_DONE);
+    var lbl = btn.querySelector('.btn-lbl');
+    if (!lbl || btn.classList.contains('copied')) return;
+    btn.dataset.prev = lbl.textContent;
+    lbl.textContent = COPY_DONE;
+    btn.classList.add('copied');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){
+      lbl.textContent = btn.dataset.prev;
+      btn.classList.remove('copied');
+    }, 1900);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy-target], [data-copy-group]'), function(btn){
+    btn.addEventListener('click', function(){
+      var text = buildCopyText(btn);
+      if (!text){
+        markCopied(btn, false);
+        return;
+      }
+      var done = function(ok){ markCopied(btn, ok); };
+      if (navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+      } else {
+        done(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
