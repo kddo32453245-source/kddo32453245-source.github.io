@@ -1,82 +1,82 @@
 {
  "counts": {
-  "fail": 0,
+  "fail": 1,
   "late": 1,
-  "ok": 13
+  "ok": 12
  },
  "pc": "PC2",
  "tasks": {
   "assembler": {
-   "age_min": 6541,
+   "age_min": 6576,
    "last": "2026-12-28 18:55",
    "state": "ok"
   },
   "blender-mv-auto": {
-   "age_min": 455,
+   "age_min": 490,
    "last": "2027-01-02 00:20",
    "state": "late"
   },
   "extras-extras": {
-   "age_min": 266,
+   "age_min": 301,
    "last": "2027-01-02 03:30",
    "state": "ok"
   },
   "extras-kit": {
-   "age_min": 29,
-   "last": "2027-01-02 07:26",
+   "age_min": 4,
+   "last": "2027-01-02 08:26",
    "state": "ok"
   },
   "extras-links": {
-   "age_min": 166,
+   "age_min": 201,
    "last": "2027-01-02 05:10",
    "state": "ok"
   },
   "extras-live": {
-   "age_min": 51,
-   "last": "2027-01-02 07:05",
+   "age_min": 26,
+   "last": "2027-01-02 08:05",
    "state": "ok"
   },
   "ig-uploader": {
-   "age_min": 0,
-   "last": "2027-01-02 07:55",
+   "age_min": 1,
+   "last": "2027-01-02 08:29",
    "state": "ok"
   },
   "metrics": {
-   "age_min": 506,
+   "age_min": 541,
    "last": "2027-01-01 23:30",
    "state": "ok"
   },
   "own-views": {
-   "age_min": 51,
-   "last": "2027-01-02 07:05",
-   "state": "ok"
+   "age_min": 26,
+   "last": "2027-01-02 08:05",
+   "state": "fail"
   },
   "postman": {
    "age_min": 5,
-   "last": "2027-01-02 07:50",
+   "last": "2027-01-02 08:25",
    "state": "ok"
   },
   "roblox-auto": {
-   "age_min": 1,
-   "last": "2027-01-02 07:55",
+   "age_min": 2,
+   "last": "2027-01-02 08:29",
    "state": "ok"
   },
   "stock": {
-   "age_min": 826,
+   "age_min": 861,
    "last": "2027-01-01 18:10",
    "state": "ok"
   },
   "worker": {
    "age_min": 5,
-   "last": "2027-01-02 07:50",
+   "last": "2027-01-02 08:25",
    "state": "ok"
   },
   "yt-uploader": {
-   "age_min": 0,
-   "last": "2027-01-02 07:55",
+   "age_min": 1,
+   "last": "2027-01-02 08:29",
    "state": "ok"
   }
  },
- "ts": 1798844156,
- "updated": "2027-01-02 07:55"
+ "ts": 1798846256,
+ "updated": "2027-01-02 08:30"
 }
