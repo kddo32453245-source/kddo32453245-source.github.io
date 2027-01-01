@@ -1,0 +1,15 @@
+# Lowpoly 24H 라이브 송출 허용 목록 — 한 줄에 작품 key 하나 (날짜·확장자 없음)
+#   예: appalachia-02  ← upload id 'yt-20270101-lowpoly-appalachia-02' 의 key
+# 규칙
+#  - 여기 있는 작품 중 '@LowpolyTownStories 업로드 성공(status ok) + 공개 시각이 지난' 것만 조각으로 만들어 송출한다.
+#  - 미공개(예약 시각 전) 작품은 조각으로 만들지 않는다 → 미공개 유출 0.
+#  - 하드 블랙리스트(폐기): candle · mirror · r2 · r3 · chicken → allow 에 있어도 절대 제외.
+#  - upload_done 에 새 Lowpoly 공개 성공 건이 생기면 sync 가 auto_since 이후 건만 이 파일 아래에 자동 추가한다.
+# auto_since=2027-01-02T00:00:00+09:00
+#
+# ── 초기 5편: 2027-01-01 완주·예약 확정 「Roblox Studio 30fps」 신작 ──
+appalachia-02
+waterpark-02
+reststop-01
+polaroid-01
+laketown-01
