@@ -1,87 +1,87 @@
 {
  "counts": {
-  "fail": 2,
+  "fail": 1,
   "late": 2,
-  "ok": 11
+  "ok": 12
  },
  "pc": "PC2",
  "tasks": {
   "assembler": {
-   "age_min": 7166,
+   "age_min": 7201,
    "last": "2026-12-28 18:55",
    "state": "ok"
   },
   "blender-mv-auto": {
-   "age_min": 1081,
+   "age_min": 1115,
    "last": "2027-01-02 00:20",
    "state": "late"
   },
   "extras-extras": {
-   "age_min": 891,
+   "age_min": 926,
    "last": "2027-01-02 03:30",
    "state": "ok"
   },
   "extras-kit": {
-   "age_min": 24,
-   "last": "2027-01-02 17:56",
+   "age_min": 29,
+   "last": "2027-01-02 18:27",
    "state": "ok"
   },
   "extras-links": {
-   "age_min": 791,
+   "age_min": 826,
    "last": "2027-01-02 05:10",
    "state": "ok"
   },
   "extras-live": {
-   "age_min": 16,
+   "age_min": 51,
    "last": "2027-01-02 18:05",
    "state": "ok"
   },
   "ig-uploader": {
-   "age_min": 1,
-   "last": "2027-01-02 18:19",
-   "state": "fail"
+   "age_min": 0,
+   "last": "2027-01-02 18:55",
+   "state": "ok"
   },
   "lowpoly-live-sync": {
-   "age_min": 446,
+   "age_min": 480,
    "last": "2027-01-02 10:55",
    "state": "late"
   },
   "metrics": {
-   "age_min": 1131,
+   "age_min": 1166,
    "last": "2027-01-01 23:30",
    "state": "ok"
   },
   "own-views": {
-   "age_min": 16,
+   "age_min": 51,
    "last": "2027-01-02 18:05",
    "state": "fail"
   },
   "postman": {
    "age_min": 5,
-   "last": "2027-01-02 18:16",
+   "last": "2027-01-02 18:50",
    "state": "ok"
   },
   "roblox-auto": {
-   "age_min": 2,
-   "last": "2027-01-02 18:19",
+   "age_min": 1,
+   "last": "2027-01-02 18:55",
    "state": "ok"
   },
   "stock": {
-   "age_min": 1451,
+   "age_min": 1486,
    "last": "2027-01-01 18:10",
    "state": "ok"
   },
   "worker": {
    "age_min": 5,
-   "last": "2027-01-02 18:16",
+   "last": "2027-01-02 18:50",
    "state": "ok"
   },
   "yt-uploader": {
-   "age_min": 1,
-   "last": "2027-01-02 18:20",
+   "age_min": 0,
+   "last": "2027-01-02 18:55",
    "state": "ok"
   }
  },
- "ts": 1798881669,
- "updated": "2027-01-02 18:21"
+ "ts": 1798883756,
+ "updated": "2027-01-02 18:55"
 }
