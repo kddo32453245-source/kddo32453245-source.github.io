@@ -1,87 +1,87 @@
 {
  "counts": {
-  "fail": 2,
+  "fail": 0,
   "late": 1,
-  "ok": 12
+  "ok": 14
  },
  "pc": "PC2",
  "tasks": {
   "assembler": {
-   "age_min": 6641,
+   "age_min": 6676,
    "last": "2026-12-28 18:55",
    "state": "ok"
   },
   "blender-mv-auto": {
-   "age_min": 556,
+   "age_min": 591,
    "last": "2027-01-02 00:20",
    "state": "late"
   },
   "extras-extras": {
-   "age_min": 366,
+   "age_min": 401,
    "last": "2027-01-02 03:30",
    "state": "ok"
   },
   "extras-kit": {
-   "age_min": 9,
-   "last": "2027-01-02 09:26",
+   "age_min": 14,
+   "last": "2027-01-02 09:56",
    "state": "ok"
   },
   "extras-links": {
-   "age_min": 266,
+   "age_min": 301,
    "last": "2027-01-02 05:10",
    "state": "ok"
   },
   "extras-live": {
-   "age_min": 31,
-   "last": "2027-01-02 09:05",
+   "age_min": 6,
+   "last": "2027-01-02 10:05",
    "state": "ok"
   },
   "ig-uploader": {
-   "age_min": 0,
-   "last": "2027-01-02 09:36",
+   "age_min": 1,
+   "last": "2027-01-02 10:09",
    "state": "ok"
   },
   "lowpoly-live-sync": {
-   "age_min": 7,
+   "age_min": 42,
    "last": "2027-01-02 09:29",
    "state": "ok"
   },
   "metrics": {
-   "age_min": 606,
+   "age_min": 641,
    "last": "2027-01-01 23:30",
    "state": "ok"
   },
   "own-views": {
-   "age_min": 31,
-   "last": "2027-01-02 09:05",
-   "state": "fail"
+   "age_min": 6,
+   "last": "2027-01-02 10:05",
+   "state": "ok"
   },
   "postman": {
    "age_min": 5,
-   "last": "2027-01-02 09:30",
+   "last": "2027-01-02 10:05",
    "state": "ok"
   },
   "roblox-auto": {
-   "age_min": 1,
-   "last": "2027-01-02 09:35",
+   "age_min": 2,
+   "last": "2027-01-02 10:09",
    "state": "ok"
   },
   "stock": {
-   "age_min": 926,
+   "age_min": 961,
    "last": "2027-01-01 18:10",
    "state": "ok"
   },
   "worker": {
    "age_min": 5,
-   "last": "2027-01-02 09:30",
+   "last": "2027-01-02 10:05",
    "state": "ok"
   },
   "yt-uploader": {
-   "age_min": 0,
-   "last": "2027-01-02 09:36",
-   "state": "fail"
+   "age_min": 1,
+   "last": "2027-01-02 10:09",
+   "state": "ok"
   }
  },
- "ts": 1798850176,
- "updated": "2027-01-02 09:36"
+ "ts": 1798852258,
+ "updated": "2027-01-02 10:10"
 }
